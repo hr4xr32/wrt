@@ -56,7 +56,7 @@ pub(super) async fn bootstrap(app: &App, user: Option<&User>) -> Result<Data> {
     for (name, sql) in [
         (
             "categories",
-            "SELECT to_jsonb(cat) FROM categories cat WHERE enabled ORDER BY position",
+            "SELECT to_jsonb(cat)-'positions' FROM category_paths cat WHERE enabled ORDER BY positions",
         ),
         (
             "plans",
@@ -183,10 +183,11 @@ pub(super) async fn page(
     let mut selection = None;
     let mut offer_links = Vec::new();
     let mut pager = Data::Null;
-    let cats: Vec<Data> =
-        scalar("SELECT to_jsonb(cat) FROM categories cat WHERE enabled ORDER BY position")
-            .fetch_all(&app.db)
-            .await?;
+    let cats: Vec<Data> = scalar(
+        "SELECT to_jsonb(cat)-'positions' FROM category_paths cat WHERE enabled ORDER BY positions",
+    )
+    .fetch_all(&app.db)
+    .await?;
     let menu: Vec<Data> = scalar("SELECT to_jsonb(page)-'body' FROM pages page WHERE menu")
         .fetch_all(&app.db)
         .await?;
@@ -262,7 +263,8 @@ pub(super) async fn page(
             .fetch_all(&app.db)
             .await?;
             entry["prices"] = json!(prices);
-            offer_links = landing::offer_links(&entry, city_key);
+            offer_links = landing::category_links(category(entry.text("category"))?);
+            offer_links.extend(landing::offer_links(&entry, city_key));
             query("UPDATE listings SET views=views+1 WHERE id=$1")
                 .bind(id)
                 .execute(&app.db)
@@ -315,6 +317,25 @@ pub(super) async fn page(
     {
         selection = Some(landing::browse(&app.db, cars, &[]).await?);
     }
+    let current = category(filters.text("category")).ok();
+    let search_links = current.map(landing::category_links).unwrap_or_default();
+    let branch_query = {
+        let mut branch_query = url::form_urlencoded::Serializer::new(String::new());
+        for key in [
+            "fits",
+            "fits_year",
+            "fits_engine",
+            "fits_axle",
+            "city",
+            "sort",
+        ] {
+            let value = filters.text(key);
+            if !value.is_empty() {
+                branch_query.append_pair(key, value);
+            }
+        }
+        branch_query.finish()
+    };
     let mut slides = Vec::new();
     if mode == "home"
         && let Some(items) = results["items"].as_array()
@@ -352,7 +373,7 @@ pub(super) async fn page(
         .unwrap()
         .render(context! {
             mode, entry, results, title, description, indexed, canonical, cats, menu, payload, slides,
-            selection, offer_links, pager, site_name, metrika,
+            selection, offer_links, pager, site_name, metrika, current, search_links, branch_query,
             demo => app.demo, filtered => uri.query().is_some(),
             schema => (!schema.is_null()).then(|| schema.to_string().replace('<', "\\u003c")),
         });
@@ -376,7 +397,7 @@ pub(super) async fn robots(State(app): State<Shared>) -> String {
 pub(super) async fn sitemap(State(app): State<Shared>) -> Result<Response> {
     let mut paths: Vec<String> = scalar(
         "SELECT '/' UNION ALL SELECT '/catalog'
-         UNION ALL SELECT '/category/'||slug FROM categories WHERE enabled
+         UNION ALL SELECT '/category/'||slug FROM category_paths WHERE enabled
          UNION ALL SELECT '/page/'||slug FROM pages WHERE indexed
          UNION ALL SELECT '/company/'||id FROM companies WHERE enabled
          UNION ALL SELECT '/offer/'||id FROM public_offers LIMIT 50000",

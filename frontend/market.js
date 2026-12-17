@@ -19,6 +19,7 @@ import {
   select,
   empty,
   category,
+  isProduct,
   specs,
   applyFieldRules,
   roles,
@@ -116,11 +117,11 @@ export function market() {
     cat = category(filters.category),
     transport = cat?.vehicle
   find('#city').textContent = filters.city || 'Вся Россия'
-  const active = all('[data-cat]').find((node) => node.dataset.cat === (cat?.parent_slug || filters.category))
+  const active = all('[data-cat]').find((node) => node.dataset.cat === (cat?.root_slug || filters.category))
   if (active) {
     active.classList.add('active')
     active.setAttribute('aria-current', 'page')
-    active.parentElement.scrollLeft = Math.max(0, active.offsetLeft - active.parentElement.offsetLeft - 12)
+    active.parentElement.scrollLeft = Math.max(0, active.offsetLeft - 4)
   }
   const field = (key, title, type = 'text') =>
     `<label>${title}<input type="${type}" ${type === 'number' ? 'min="0" inputmode="numeric"' : ''} name="${key}" placeholder="${type === 'number' ? 'Не важно' : key === 'q' ? 'По названию' : 'Все'}" value="${esc(filters[key])}"></label>`
@@ -130,23 +131,7 @@ export function market() {
  <dialog class="extra" aria-label="Все фильтры"><div class="row"> <h2 class="grow">Все фильтры</h2>${button(icon('close'), 'aria-label="Закрыть фильтры"','filter-close')}</div><div class="columns">${fitFilters}${transport ? input('q', 'Название, индекс, описание', filters.q) : ''}${input('city', 'Город', filters.city)}${input('min', 'Цена от, ₽', filters.min, 'number','min="0"')}${transport ? input('to', 'Год до', filters.to, 'number','min="0"') + input('km', 'Пробег до, км', filters.km, 'number','min="0"') : ''}${select('seller_type', 'Продавец', roles, filters.seller_type, 'Все')}${specs(cat, filters)}</div><div class="row filter-actions"><a class="ghost" href="/category/${esc(cat?.slug || 'cars')}">Сбросить</a>${button(icon('heart') + 'Сохранить поиск', 'id="save-search"')}${submit('<span>Применить</span>')}</div></dialog></form>`
   suggest(find('#finder'))
   applyFieldRules(find('#finder'), cat, 'f_')
-  if (cat?.parent_slug) {
-    const parentCat = category(cat.parent_slug)
-    if (parentCat) {
-      find('#finder').insertAdjacentHTML(
-        'afterbegin',
-        `<div class="row subcats"><a class="chip" href="/category/${esc(parentCat.slug)}">← ${esc(parentCat.title)}</a><span class="tag">${esc(cat.title)}</span></div>`,
-      )
-    }
-  }
-  const subcats = (state.categories || []).filter((c) => c.parent_slug === filters.category && c.enabled)
-  if (subcats.length) {
-    find('#finder').insertAdjacentHTML(
-      'afterbegin',
-      `<div class="row subcats">${subcats.map((c) => `<a class="chip" href="/category/${esc(c.slug)}">${esc(c.title)}</a>`).join('')}</div>`,
-    )
-  }
-  if (filters.category === 'tires') {
+  if (cat?.root_slug === 'tires') {
     find('#finder').insertAdjacentHTML(
       'afterend',
       `<div class="row" style="margin-top:8px">${button('Шинно-дисковый калькулятор (PCD / ET / DIA)', 'id="tire-calc-btn"', 'chip')}</div>`,
@@ -195,13 +180,13 @@ export function market() {
       calc()
     })
   }
-  if (filters.fits || (state.garage?.length && ['parts', 'tires'].includes(filters.category))) {
+  if (filters.fits || (state.garage?.length && isProduct(filters.category))) {
     const garage = Object.fromEntries((state.garage || []).map((model) => [model.id, `${model.make} ${model.model}`]))
     if (filters.fits && !Object.hasOwn(garage, filters.fits)) garage[filters.fits] = `Модель № ${filters.fits}`
     find('#finder').insertAdjacentHTML('afterbegin', `<div class="row">${select('fits', 'Совместимость', garage, filters.fits, 'Все модели')}<a href="/catalog" class="chip">Выбрать из каталога</a></div>`)
     on('#finder [name=fits]', 'change', () => find('#finder').requestSubmit())
   }
-  if (['parts', 'tires'].includes(filters.category))
+  if (isProduct(filters.category))
     find('.extra .columns').insertAdjacentHTML(
       'afterbegin',
       '<a class="ghost" href="/catalog">Подобрать по автомобилю</a>',
@@ -215,7 +200,11 @@ export function market() {
   }
   layout(localStorage.getItem('layout') === 'list' ? 'list' : 'grid')
   click('[data-view]', node => { layout(node.dataset.view); localStorage.setItem('layout', node.dataset.view) })
-  const query = () => ({ ...values(find('#finder')), sort: find('[name=sort]').value })
+  const query = () => {
+    const data = { ...values(find('#finder')), sort: find('[name=sort]').value }
+    if (!data.fits) for (const key of ['fits_year', 'fits_axle', 'fits_engine']) delete data[key]
+    return data
+  }
   const extra = find('.extra')
   click('#expand', () => extra.showModal())
   click('.filter-close', () => extra.close())
@@ -343,8 +332,8 @@ export function offer() {
   const item = page.entry,
     id = item.id
   find('#actions').innerHTML =
-    `<div class="stack">${button(icon('chat') + 'Написать продавцу', 'id="message"', 'button accent')}${button('Показать телефон', 'id="contact"', 'button')}${['parts', 'tires'].includes(item.category) ? button(`Заказать · в наличии ${item.stock}`, 'id="reserve"') : ''}<div class="row">${button(icon('heart') + 'Избранное', `data-mark="favorite" data-id="${id}"`, 'chip')}${button(icon('compare') + 'Сравнить', `data-mark="compare" data-id="${id}"`, 'chip')}</div><small>Проверяйте товар при встрече. Не сообщайте коды из SMS.</small>${button('Пожаловаться', 'id="report"', 'muted')}</div>`
-  if (['parts', 'tires'].includes(item.category)) {
+    `<div class="stack">${button(icon('chat') + 'Написать продавцу', 'id="message"', 'button accent')}${button('Показать телефон', 'id="contact"', 'button')}${isProduct(item.category) ? button(`Заказать · в наличии ${item.stock}`, 'id="reserve"') : ''}<div class="row">${button(icon('heart') + 'Избранное', `data-mark="favorite" data-id="${id}"`, 'chip')}${button(icon('compare') + 'Сравнить', `data-mark="compare" data-id="${id}"`, 'chip')}</div><small>Проверяйте товар при встрече. Не сообщайте коды из SMS.</small>${button('Пожаловаться', 'id="report"', 'muted')}</div>`
+  if (isProduct(item.category)) {
     api('compatibility', { listing: id })
       .then((rows) => {
         if (!rows?.length) return
@@ -374,7 +363,8 @@ export function offer() {
     const action = { message: 'send', report: 'report', reserve: 'order' }[node.id]
     const deliveryBlock =
       action === 'order'
-        ? input('quantity', 'Количество', 1, 'number', `min="1" max="${item.stock}"`) +
+        ? `<div><strong>${esc(item.title)}</strong><p class="muted">${money(item.price)} за шт. · В наличии: ${item.stock}</p></div>` +
+          input('quantity', 'Количество', 1, 'number', `required min="1" max="${item.stock}"`) +
           select(
             'delivery_provider',
             'Способ получения',
@@ -385,7 +375,8 @@ export function offer() {
           '<div id="pvz-box" class="stack" hidden></div><input type="hidden" name="pvz_code"><input type="hidden" name="pvz_address">' +
           '<p class="muted">Резерв товара и расчёт доставки. Трек-номер появится в разделе «Заказы».</p>'
         : area('body', action === 'send' ? 'Сообщение' : 'Причина', '', 'required')
-    modal(node.textContent, `<form class="stack" id="act">${deliveryBlock}${submit('Отправить')}</form>`)
+    const order = action === 'order'
+    modal(order ? 'Оформление заказа' : node.textContent, `<form class="stack" id="act">${deliveryBlock}${submit(order ? 'Оформить заказ' : 'Отправить')}</form>`)
     if (action === 'order') {
       const loadPvz = async () => {
         const prov = find('[name=delivery_provider]', dialog).value

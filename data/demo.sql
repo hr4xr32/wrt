@@ -27,3 +27,11 @@ INSERT INTO fitment(listing,model_id,family)
 SELECT item.id,vehicle.id,CASE item.category WHEN 'parts' THEN 'part' ELSE 'tire' END
 FROM listings item CROSS JOIN models vehicle WHERE item.category IN ('parts','tires')
 AND vehicle.kind='car' AND vehicle.make='Volkswagen' AND vehicle.model='Golf';
+
+INSERT INTO categories(slug,title,parent_slug,fields,active_limit,period_limit) VALUES
+ ('brakes','Тормозная система','parts','{}',5,10),
+ ('brake-pads','Тормозные колодки','brakes','{"Ось":["Передняя","Задняя"]}',5,10),
+ ('passenger-tires','Легковые шины','tires','{}',5,10),
+ ('summer-tires','Летние шины','passenger-tires','{}',5,10);
+UPDATE listings SET category='brake-pads' WHERE id=10;
+UPDATE listings SET category='summer-tires' WHERE id=11;

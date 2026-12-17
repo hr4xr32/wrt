@@ -198,7 +198,14 @@ pub(super) async fn command(app: &App, user: &User, action: &str, data: &Data) -
                 .unwrap_or(3)
                 .clamp(0, 30);
             let id = data.int("listing")?;
-            let row=query("UPDATE listings item SET stock=stock-$3 WHERE id=$1 AND stock>=$3 AND uid<>$2 AND category IN ('parts','tires') AND NOT EXISTS(SELECT FROM members m WHERE m.uid=$2 AND m.company=item.company) AND id IN (SELECT id FROM public_offers) RETURNING uid,price").bind(id).bind(uid).bind(quantity).fetch_optional(&mut *conn).await?.ok_or_else(||bad("Товар недоступен"))?;
+            let row = query(
+                "UPDATE listings item SET stock=stock-$3 WHERE id=$1 AND stock>=$3 AND uid<>$2
+                 AND category IN (SELECT slug FROM category_paths WHERE enabled AND root_slug IN ('parts','tires'))
+                 AND NOT EXISTS(SELECT FROM members m WHERE m.uid=$2 AND m.company=item.company)
+                 AND id IN (SELECT id FROM public_offers) RETURNING uid,price",
+            )
+            .bind(id).bind(uid).bind(quantity).fetch_optional(&mut *conn).await?
+            .ok_or_else(||bad("Товар недоступен"))?;
             let price = row.get::<i64, _>("price");
             let commission_amount = ((price.saturating_mul(i64::from(quantity))) * commission_pct
                 / 100)

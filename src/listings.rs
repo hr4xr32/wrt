@@ -105,10 +105,15 @@ pub(super) async fn save(
         None
     };
     let category = data.required("category", 48)?;
-    let info: Data = scalar("SELECT to_jsonb(cat) FROM categories cat WHERE slug=$1 AND enabled")
-        .bind(category)
-        .fetch_one(&mut *conn)
+    query("LOCK TABLE categories IN SHARE MODE")
+        .execute(&mut *conn)
         .await?;
+    let info: Data =
+        scalar("SELECT to_jsonb(cat) FROM category_paths cat WHERE slug=$1 AND enabled")
+            .bind(category)
+            .fetch_optional(&mut *conn)
+            .await?
+            .ok_or_else(|| bad("Выберите доступную категорию"))?;
     let status = match data.text("status") {
         "draft" => "draft",
         "sold" if external.is_some() => "sold",
@@ -231,6 +236,13 @@ pub(super) async fn save(
     } else {
         "INSERT INTO listings(category,title,description,make,model,year,km,vin,city,price,stock,attrs,media,status,search,lat,lon,make_key,model_key,uid,company,external) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21,$22) RETURNING id"
     };
+    let family = match (info.text("root_slug"), attrs.text("Вид")) {
+        ("parts", _) => Some("part"),
+        ("tires", "Диски") => Some("rim"),
+        ("tires", "Комплект") => Some("wheel"),
+        ("tires", _) => Some("tire"),
+        _ => None,
+    };
     let mut insert = scalar(sql)
         .bind(category)
         .bind(title)
@@ -257,15 +269,12 @@ pub(super) async fn save(
         insert.bind(user.id).bind(company).bind(external)
     };
     let saved = insert.fetch_one(&mut *conn).await?;
-    if !data["fits"].is_null()
-        || !data["fitment_details"].is_null()
-        || !matches!(category, "parts" | "tires")
-    {
+    if !data["fits"].is_null() || !data["fitment_details"].is_null() || family.is_none() {
         query("DELETE FROM fitment WHERE listing=$1")
             .bind(saved)
             .execute(&mut *conn)
             .await?;
-        if matches!(category, "parts" | "tires") {
+        if let Some(family) = family {
             if !data["fits"].is_null() {
                 let ids: Vec<i32> = if data["fits"].is_string() {
                     data.text("fits")
@@ -282,7 +291,7 @@ pub(super) async fn save(
                     return Err(bad("До 100 моделей на позицию"));
                 }
                 if !ids.is_empty() {
-                    let matched=query("INSERT INTO fitment(listing,model_id,family) SELECT item.id,vehicle.id,CASE WHEN item.category='parts' THEN 'part' WHEN item.attrs->>'Вид'='Диски' THEN 'rim' WHEN item.attrs->>'Вид'='Комплект' THEN 'wheel' ELSE 'tire' END FROM listings item CROSS JOIN models vehicle WHERE item.id=$1 AND vehicle.id=ANY($2) AND vehicle.approved").bind(saved).bind(&ids).execute(&mut *conn).await?;
+                    let matched=query("INSERT INTO fitment(listing,model_id,family) SELECT $1,id,$3 FROM models WHERE id=ANY($2) AND approved").bind(saved).bind(&ids).bind(family).execute(&mut *conn).await?;
                     if matched.rows_affected() != ids.len() as u64 {
                         return Err(bad("Укажите разные модели из утверждённого каталога"));
                     }
@@ -309,11 +318,7 @@ pub(super) async fn save(
                     }
                     let inserted = query(
                         "INSERT INTO fitment(listing,model_id,family,version_id,year_from,year_to,engine,axle)
-                         SELECT item.id,vehicle.id,
-                                CASE WHEN item.category='parts' THEN 'part' WHEN item.attrs->>'Вид'='Диски' THEN 'rim' WHEN item.attrs->>'Вид'='Комплект' THEN 'wheel' ELSE 'tire' END,
-                                $3,$4,$5,$6,$7
-                         FROM listings item CROSS JOIN models vehicle
-                         WHERE item.id=$1 AND vehicle.id=$2 AND vehicle.approved
+                         SELECT $1,id,$8,$3,$4,$5,$6,$7 FROM models WHERE id=$2 AND approved
                          ON CONFLICT(listing,model_id) DO UPDATE SET
                             version_id=excluded.version_id,year_from=excluded.year_from,year_to=excluded.year_to,
                             engine=excluded.engine,axle=excluded.axle",
@@ -325,6 +330,7 @@ pub(super) async fn save(
                     .bind(year_to)
                     .bind(engine)
                     .bind(axle)
+                    .bind(family)
                     .execute(&mut *conn)
                     .await?;
                     if inserted.rows_affected() == 0 {
@@ -333,6 +339,12 @@ pub(super) async fn save(
                 }
             }
         }
+    } else if id > 0 {
+        query("UPDATE fitment SET family=$2 WHERE listing=$1 AND family<>$2")
+            .bind(saved)
+            .bind(family)
+            .execute(&mut *conn)
+            .await?;
     }
     snapshot(conn, user.id, saved).await?;
     Ok(saved)

@@ -12,3 +12,4 @@ python3 tests/landing.py
 python3 tests/platform_growth.py
 python3 tests/enterprise.py
 python3 tests/discovery.py
+python3 tests/categories.py

@@ -98,7 +98,8 @@ async fn dashboard(app: &App, user: &User) -> Result<Data> {
         (
             "categories",
             "categories",
-            "SELECT to_jsonb(cat) FROM categories cat ORDER BY position",
+            "SELECT to_jsonb(cat) || jsonb_build_object('path',tree.path,'titles',tree.titles)
+             FROM categories cat LEFT JOIN category_paths tree USING(slug) ORDER BY tree.positions,cat.slug",
         ),
         ("ads", "ads", "SELECT to_jsonb(ad) FROM ads ad ORDER BY id"),
         (
@@ -298,13 +299,29 @@ pub(super) async fn command(app: &App, user: &User, action: &str, data: &Data) -
             "count": rows.len(),
         }));
     }
-    if action == "categories_import" {
-        let items: Vec<Data> = serde_json::from_str(data.text("payload"))
-            .map_err(|_| bad("Ожидается JSON-массив категорий"))?;
+    if matches!(action, "category" | "categories_import") {
+        let import = action == "categories_import";
+        let items: Vec<Data> = if import {
+            serde_json::from_str(data.text("payload"))
+                .map_err(|_| bad("Ожидается JSON-массив категорий"))?
+        } else {
+            vec![data.clone()]
+        };
         if items.is_empty() || items.len() > 200 {
             return Err(bad("Нужно от 1 до 200 категорий"));
         }
         let mut tx = app.db.begin().await?;
+        query("LOCK TABLE categories IN SHARE ROW EXCLUSIVE MODE")
+            .execute(&mut *tx)
+            .await?;
+        query("SET CONSTRAINTS categories_parent_slug_fkey DEFERRED")
+            .execute(&mut *tx)
+            .await?;
+        let roots: Data =
+            scalar("SELECT coalesce(jsonb_object_agg(slug,root_slug),'{}') FROM category_paths")
+                .fetch_one(&mut *tx)
+                .await?;
+        let mut seen = std::collections::HashSet::new();
         for item in &items {
             let fields = item["fields"]
                 .as_object()
@@ -322,18 +339,35 @@ pub(super) async fn command(app: &App, user: &User, action: &str, data: &Data) -
                 return Err(bad("Тип поля: text, number или массив вариантов"));
             }
             let item_slug = slug(item)?;
+            if !seen.insert(item_slug) {
+                return Err(bad(&format!("Код категории повторяется: {item_slug}")));
+            }
+            if !item["parent_slug"].is_null() && !item["parent_slug"].is_string() {
+                return Err(bad("Укажите код родительской категории"));
+            }
             let parent_slug = match item.text("parent_slug") {
                 "" => None,
                 p if p == item_slug => {
                     return Err(bad("Категория не может быть родителем сама себе"));
                 }
+                _ if matches!(item_slug, "parts" | "tires") => {
+                    return Err(bad(
+                        "Запчасти и шины должны оставаться корневыми категориями",
+                    ));
+                }
                 p => Some(p.to_owned()),
             };
-            let field_rules = if item["field_rules"].is_object() {
-                item["field_rules"].clone()
-            } else {
-                json!({})
+            let field_rules = match &item["field_rules"] {
+                Data::Null => json!({}),
+                Data::String(raw) if raw.trim().is_empty() => json!({}),
+                Data::String(raw) => {
+                    serde_json::from_str(raw).map_err(|_| bad("Неверный JSON в field_rules"))?
+                }
+                rules => rules.clone(),
             };
+            if !field_rules.is_object() {
+                return Err(bad("field_rules должен быть JSON-объектом"));
+            }
             query(
                 "INSERT INTO categories(slug,title,fields,active_limit,period_limit,vehicle,enabled,parent_slug,field_rules)
                  VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9)
@@ -345,13 +379,45 @@ pub(super) async fn command(app: &App, user: &User, action: &str, data: &Data) -
             .bind(item.int("active_limit")?)
             .bind(item.int("period_limit")?)
             .bind(item.flag("vehicle"))
-            .bind(item.get("enabled").and_then(Data::as_bool).unwrap_or(true))
+            .bind(item.flag("enabled") || (import && item.get("enabled").is_none()))
             .bind(parent_slug)
             .bind(field_rules)
             .execute(&mut *tx)
             .await?;
         }
-        log(&mut tx, user.id, "categories_import", items.len()).await?;
+        if let Some(parent) = scalar::<_,String>("SELECT parent_slug FROM categories child WHERE parent_slug IS NOT NULL AND NOT EXISTS (SELECT FROM categories WHERE slug=child.parent_slug) LIMIT 1")
+            .fetch_optional(&mut *tx).await? {
+            return Err(bad(&format!("Не найдена родительская категория: {parent}")));
+        }
+        if let Some(code) = scalar::<_, String>(
+            "SELECT slug FROM categories EXCEPT SELECT slug FROM category_paths LIMIT 1",
+        )
+        .fetch_optional(&mut *tx)
+        .await?
+        {
+            return Err(bad(&format!(
+                "Цикл в дереве категорий. Проверьте путь к {code}"
+            )));
+        }
+        if let Some(code) = scalar::<_, String>(
+            "SELECT slug FROM category_paths WHERE $1::jsonb->>slug <> root_slug
+             AND (root_slug IN ('parts','tires') OR $1::jsonb->>slug IN ('parts','tires'))
+             AND EXISTS (SELECT FROM listings WHERE category=slug) LIMIT 1",
+        )
+        .bind(roots)
+        .fetch_optional(&mut *tx)
+        .await?
+        {
+            return Err(bad(&format!(
+                "Сначала перенесите объявления из категории {code}: изменится тип товара"
+            )));
+        }
+        if !import {
+            log(&mut tx, user.id, action, slug(data)?).await?;
+            tx.commit().await?;
+            return Ok(json!({"ok": true}));
+        }
+        log(&mut tx, user.id, action, items.len()).await?;
         tx.commit().await?;
         return Ok(json!({"ok": true, "count": items.len()}));
     }
@@ -651,26 +717,6 @@ pub(super) async fn command(app: &App, user: &User, action: &str, data: &Data) -
        .bind(custom_role)
   }
   "company_status"=>query("UPDATE companies SET enabled=$2 WHERE id=$1").bind(data.int("id")?).bind(data.flag("enabled")),
-  "category"=>{
-   let cat_slug = slug(data)?;
-   let fields=data["fields"].as_object().ok_or_else(||bad("Нужен JSON-объект полей"))?;
-   if fields.len()>50||fields.iter().any(|(name,field)|name.len()>100||!(field=="number"||field=="text"||field.as_array().is_some_and(|options|options.iter().all(Data::is_string)))){return Err(bad("Тип поля: text, number или массив вариантов"))}
-   let parent_slug: Option<String> = match data.text("parent_slug") {
-       "" => None,
-       p if p == cat_slug => return Err(bad("Категория не может быть родителем сама себе")),
-       p => Some(p.to_owned()),
-   };
-   let field_rules = if data["field_rules"].is_object() {
-       data["field_rules"].clone()
-   } else if !data.text("field_rules").is_empty() {
-       let parsed: Data = serde_json::from_str(data.text("field_rules")).map_err(|_| bad("Неверный JSON в field_rules"))?;
-       if !parsed.is_object() { return Err(bad("field_rules должен быть JSON-объектом")); }
-       parsed
-   } else {
-       json!({})
-   };
-   query("INSERT INTO categories(slug,title,fields,active_limit,period_limit,vehicle,enabled,parent_slug,field_rules) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9) ON CONFLICT(slug) DO UPDATE SET title=$2,fields=$3,active_limit=$4,period_limit=$5,vehicle=$6,enabled=$7,parent_slug=$8,field_rules=$9").bind(cat_slug).bind(data.required("title",70)?).bind(&data["fields"]).bind(data.int("active_limit")?).bind(data.int("period_limit")?).bind(data.flag("vehicle")).bind(data.flag("enabled")).bind(parent_slug).bind(field_rules)
-  }
   "page"=>query("INSERT INTO pages VALUES($1,$2,$3,$4,$5) ON CONFLICT(slug) DO UPDATE SET title=$2,body=$3,menu=$4,indexed=$5").bind(slug(data)?).bind(data.required("title",150)?).bind(data.required("body",50000)?).bind(data.flag("menu")).bind(data.flag("indexed")),
   "plan"=>query("UPDATE plans SET title=$2,monthly=$3,capacity=$4,seats=$5,branches=$6,feed=$7,analytics=$8 WHERE code=$1").bind(data.text("code")).bind(data.required("title",60)?).bind(data.int("monthly")?).bind(data.int("capacity")?).bind(data.int("seats")?).bind(data.int("branches")?).bind(data.flag("feed")).bind(data.flag("analytics")),
   "service"=>query("UPDATE services SET title=$2,price=$3 WHERE code=$1").bind(data.text("code")).bind(data.required("title",100)?).bind(data.int("price")?),

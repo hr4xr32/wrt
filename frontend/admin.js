@@ -2,6 +2,7 @@
 import {
   find,
   state,
+  categoryOptions,
   screen,
   params,
   esc,
@@ -53,7 +54,7 @@ const actions = {
 const schema = {
   categories: {
     slug: 'Код URL',
-    parent_slug: 'Родительская категория (slug, опционально)',
+    parent_slug: 'Родительская категория',
     title: 'Название',
     fields: 'Поля · JSON',
     field_rules: 'Условные правила полей · JSON',
@@ -151,10 +152,15 @@ function promoRow(item) {
 function discount(item) {
   return item.promo ? `<p>Промокод ${esc(item.promo)} · ${money(item.base_amount)} − ${money(item.discount)} = ${money(item.amount)}</p>` : ''
 }
-function edit(tab, record = {}) {
+function edit(tab, record = {}, rows = []) {
   const fields = Object.entries(schema[tab])
     .map(([key, label]) => {
-      if (flags.includes(key)) return check(key, label, record[key] ?? true)
+      if (flags.includes(key)) return check(key, label, record[key] ?? key !== 'vehicle')
+      if (key === 'parent_slug') {
+        if (['parts', 'tires'].includes(record.slug)) return ''
+        const parents = rows.filter((item) => item.slug !== record.slug && !item.path?.includes(record.slug))
+        return select(key, label, categoryOptions(parents), record.parent_slug, 'Верхний уровень')
+      }
       if (key === 'placement')
         return select(
           key,
@@ -223,6 +229,8 @@ function row(tab, item, index) {
       return `${new Date(item.at).toLocaleString('ru')} · ID ${item.actor} · ${esc(item.action)} · ${esc(item.subject)}`
     case 'ads':
       return `<div class="row"><b class="grow">${esc(item.title)}</b><span class="tag">${esc(item.placement || 'feed')}</span><span>Показы: ${item.impressions || 0} · Клики: ${item.clicks || 0}</span>${editButton}</div><p class="muted">${esc(item.sponsor)} · erid: ${esc(item.erid)}</p>`
+    case 'categories':
+      return `<div class="row"><b class="grow">${esc(item.titles?.join(' › ') || item.title)}</b>${item.enabled ? '' : '<span class="tag">Скрыта</span>'}<span class="muted">${esc(item.slug)}</span>${editButton}</div>`
     default:
       return `<div class="row"><b class="grow">${esc(item.title || item.make + ' ' + item.model)}</b>${esc(item.slug || item.code || item.kind || item.erid)} ${editButton}</div>`
   }
@@ -320,7 +328,7 @@ export async function admin() {
     .join(
       '',
     )}</nav><section class="panel"><h2>${tabs[tab]}</h2><div class="stack">${extra}</div>${tab === 'settings' ? '' : rows.map((record, index) => `<div class="item">${row(tab, record, index)}</div>`).join('') || empty('Записей нет')}</section></div>`
-  click('#add', () => edit(tab))
+  click('#add', () => edit(tab, {}, rows))
   click('#new-promo', issuePromo)
   click('[data-disable-promo]', (node) => {
     const code = node.dataset.disablePromo
@@ -335,7 +343,7 @@ export async function admin() {
       <p>${esc(item.product)} ${item.company ? `· ${item.months} мес.` : ''} · ${item.state === 'pending' ? 'Ожидает оплаты' : status[item.state]}</p>
       ${discount(item)}</div>`).join('') || empty('Счетов ещё нет')}`)
   })
-  click('[data-edit]', (node) => edit(tab, rows[node.dataset.edit]))
+  click('[data-edit]', (node) => edit(tab, rows[node.dataset.edit], rows))
   click('[data-publish]', (node) => action('transition', { id: node.dataset.publish, status: 'published' }))
   click('[data-hide]', (node) => action('transition', { id: node.dataset.hide, status: 'archived' }))
   click('[data-reject]', (node) => {

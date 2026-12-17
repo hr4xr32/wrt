@@ -44,18 +44,27 @@
 {% endif %}
 {% if mode=='search' and selection %}
 <nav class="crumb" aria-label="Путь к разделу">
-  {% for crumb in selection.crumbs %}{% if loop.last %}<span aria-current="page">{{crumb.name}}</span>{% else %}<a href="{{crumb.path}}">{{crumb.name}}</a> / {% endif %}{% endfor %}
+  {% for crumb in selection.crumbs %}{% if loop.last %}<span aria-current="page">{{crumb.name}}</span>{% else %}<a href="{{crumb.path}}{% if not loop.first and branch_query %}?{{branch_query}}{% endif %}">{{crumb.name}}</a> / {% endif %}{% endfor %}
 </nav>
 <h1>{{selection.heading}}</h1>
 {% if filtered %}<p><a class="chip" href="{{selection.path}}">Сбросить фильтры</a></p>
 {% elif results.count %}<p class="muted">Цена: {{selection.low|price}}{% if selection.high != selection.low %} – {{selection.high|price}}{% endif %} ₽</p>{% endif %}
 {% if selection.filters.city %}<p><a class="chip" href="{{selection.country}}">По всей России {{icon('arrow')}}</a></p>{% endif %}
+{% elif mode=='search' and current %}
+<nav class="crumb" aria-label="Путь к разделу"><a href="/">Главная</a> / {% for link in search_links %}<a href="{{link.path}}{% if branch_query %}?{{branch_query}}{% endif %}">{{link.name}}</a> / {% endfor %}<span aria-current="page">Поиск</span></nav>
+{% endif %}
+{% if mode in ['search','home'] and current %}
+{% for child in cats if child.parent_slug == current.slug %}
+{% if loop.first %}<nav class="subcats" aria-label="Подкатегории">{% endif %}
+<a class="ghost" href="/category/{{child.slug}}{% if branch_query %}?{{branch_query}}{% endif %}">{{child.title}}{{icon('right')}}</a>
+{% if loop.last %}</nav>{% endif %}
+{% endfor %}
 {% endif %}
 {% if mode=='home' or mode=='search' %}
 <section class="finder" aria-label="Поиск и фильтры"><div id="filters"></div></section>
 <div id="ads"></div><div class="results-head"><h2>{% if mode=='home' %}Свежие объявления{% else %}Результаты поиска{% endif %} <small>{{results.count}}</small></h2><div class="row" id="sort"></div></div>
 {% elif mode=='offer' %}
-<nav class="crumb" aria-label="Путь к объявлению"><a href="/">Главная</a> / <a href="/category/{{entry.category}}">Объявления</a> / {% for link in offer_links %}<a href="{{link.path}}">{{link.name}}</a> / {% endfor %}<span aria-current="page">{{entry.title}}</span></nav>
+<nav class="crumb" aria-label="Путь к объявлению"><a href="/">Главная</a> / {% for link in offer_links %}<a href="{{link.path}}">{{link.name}}</a> / {% endfor %}<span aria-current="page">{{entry.title}}</span></nav>
 <div class="detail"><section><div class="gallery"><img src="{{image(entry,'large')}}" alt="{{entry.title}}"></div><div class="thumbnails"></div><div class="panel"><h2>Характеристики</h2><dl>{% if entry.year %}<dt>Год выпуска</dt><dd>{{entry.year}}</dd>{% endif %}{% if entry.km is not none %}<dt>Пробег</dt><dd>{{entry.km|price}} км</dd>{% endif %}{% for key,value in entry.attrs|items %}<dt>{{key}}</dt><dd>{{value}}</dd>{% endfor %}</dl><h2>Описание</h2><p class="prose">{{entry.description}}</p></div></section>
 <aside class="panel offer-summary"><div class="eyebrow">№ {{entry.id}} · {{entry.city}}</div><h1>{{entry.title}} {% if entry.year %}· {{entry.year}}{% endif %}</h1><h2 class="offer-price">{{entry.price|price}} ₽</h2>
 {% if entry.prices|length>1 %}<details class="prices"><summary>История цены · {% if entry.price < entry.prices[1].price %}снижение{% else %}повышение{% endif %}</summary>

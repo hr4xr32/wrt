@@ -1,4 +1,4 @@
-/** Shared browser contracts: render escaped data and dispatch same-origin API calls. */
+/** Shared browser contracts: render escaped data, category paths and same-origin API calls. */
 export const find = (selector, root = document) => root.querySelector(selector)
 export const all = (selector, root = document) => [...root.querySelectorAll(selector)]
 export const page = JSON.parse(find('#payload').textContent)
@@ -42,6 +42,11 @@ export const image = (item, size = 'small') =>
       ? `/assets/cars/${item.demo_photo}.webp`
       : '/assets/blank.svg'
 export const category = (slug) => state.categories.find((item) => item.slug === slug)
+export const isProduct = (slug) => ['parts', 'tires'].includes(category(slug)?.root_slug)
+export const categoryOptions = (items) => Object.fromEntries(items.map((item) => {
+  const parents = item.titles?.slice(0, -1).join(' › ')
+  return [item.slug, parents ? `${item.title} · ${parents}` : item.title]
+}))
 export const specs = (cat, source = {}, prefix = 'f_') =>
   Object.entries(cat?.fields || {})
     .map(([label, kind]) => {

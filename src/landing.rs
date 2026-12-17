@@ -113,6 +113,12 @@ pub(super) struct Selection {
     high: Data,
 }
 
+pub(super) fn category_links(cat: &Data) -> Vec<Data> {
+    cat["path"].as_array().into_iter().flatten().enumerate().map(|(index, code)| {
+        json!({"name":cat["titles"][index],"path":format!("/category/{}",code.as_str().unwrap_or_default())})
+    }).collect()
+}
+
 /// Build navigation for a category or a nonempty branch beneath it.
 pub(super) async fn browse(db: &PgPool, cat: &Data, tail: &[&str]) -> Result<Selection> {
     let slug = cat.text("slug");
@@ -128,7 +134,7 @@ pub(super) async fn browse(db: &PgPool, cat: &Data, tail: &[&str]) -> Result<Sel
         category: slug.into(),
         ..Scope::default()
     };
-    crumbs.push(json!({"name":heading,"path":parent.path()}));
+    crumbs.extend(category_links(cat));
     for (key, value) in [
         ("city", &scope.city),
         ("make", &scope.make),

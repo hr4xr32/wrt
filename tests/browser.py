@@ -91,6 +91,19 @@ with sync_playwright() as runner:
     phone.wait_for_selector('#finder [name=fits]')
     assert phone.locator('#finder [name=fits] option:checked').inner_text()=='Volkswagen Golf'
     assert phone.locator('.cards article').count()==1
+    for code in ['brakes','brake-pads']:
+        phone.locator(f'.subcats a[href^="/category/{code}?"]').click()
+        phone.wait_for_selector('[data-cat=parts].active')
+        assert phone.locator('#finder [name=fits] option:checked').inner_text()=='Volkswagen Golf'
+        assert phone.evaluate('document.body.scrollWidth <= innerWidth')
+    assert phone.locator('.crumb a').all_text_contents()==['Главная','Запчасти','Тормозная система']
+    phone.locator('.cards a[href="/offer/10"]').first.click()
+    phone.click('#reserve')
+    phone.wait_for_selector('#act [name=quantity]')
+    assert phone.locator('#act .accent').inner_text()=='Оформить заказ'
+    phone.keyboard.press('Escape')
+    visit(phone,'/category/summer-tires','#tire-calc-btn')
+    assert phone.locator('[data-cat=tires].active').count()==1
     visit(phone,'/account?tab=garage','[data-remove-model]')
     phone.click('[data-remove-model]')
     phone.locator('#content .empty').wait_for()
@@ -190,6 +203,11 @@ with sync_playwright() as runner:
     admin.locator('summary').filter(has_text='GEN42').wait_for()
     for tab in ['pending','complaints','reviews','users','roles','categories','suggestions','companies','plans','services','promos','payments','pages','ads','settings','audit']:
         visit(admin,'/admin?tab='+tab)
+    visit(admin,'/admin?tab=categories','[data-edit]')
+    admin.locator('.row').filter(has_text='brakes').filter(has=admin.locator('[data-edit]')).last.locator('[data-edit]').click()
+    assert admin.input_value('#edit [name=parent_slug]')=='parts'
+    assert admin.locator('#edit option:is([value=brakes],[value=brake-pads])').count()==0
+    admin.keyboard.press('Escape')
     visit(admin,'/admin?tab=users','[data-edit]')
     seller=admin.locator('.row').filter(has_text='70000000006').filter(has_text='Заблокирован')
     seller.locator('[data-edit]').click()

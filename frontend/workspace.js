@@ -20,6 +20,8 @@ import {
   specs,
   applyFieldRules,
   category,
+  isProduct,
+  categoryOptions,
   empty,
   path,
   modal,
@@ -244,26 +246,33 @@ export async function sell() {
     item = items?.find((row) => row.id === (id || copy))
     if (!item) throw new Error('Объявление недоступно')
   }
-  const cat = category(item.category) || state.categories[0]
+  const cat = item.category ? category(item.category) : state.categories[0]
+  if (!cat) throw new Error('Категория недоступна. Обратитесь к администратору.')
   const firms = state.firms.filter((firm) => firm.access !== 'support')
-  screen.innerHTML = `<div class="narrow"><h1>${id ? 'Изменить объявление' : 'Подать объявление'}</h1><form class="stack" id="publish"><div class="panel formgrid">${select('category', 'Категория', Object.fromEntries(state.categories.map((item) => [item.slug, item.title])), cat.slug, '')}${select('company', 'От чьего имени', Object.fromEntries(firms.map((firm) => [firm.id, firm.name])), company || '', 'Лично', id ? 'disabled' : '')}<div class="wide">${input('title', 'Название объявления', item.title, 'text', 'required maxlength="140"')}</div>${input('make', 'Марка / производитель', item.make)}${input('model', 'Модель', item.model)}<div class="wide row"><small>Нет в списке? Введите название вручную.</small>${button('Предложить модель', 'id="suggest-model"', 'chip')}</div><div class="formgrid wide" id="vehicle">${input('year', 'Год', item.year, 'number')}${input('km', 'Пробег, км', item.km, 'number')}${input('vin', 'VIN · не публикуется', copy ? '' : item.vin)}</div></div><div class="panel"><h3>Характеристики</h3><div class="formgrid" id="specs"></div></div><div class="panel" id="photos"></div><div class="panel formgrid">${area('description', 'Описание', item.description)}${input('price', 'Цена, ₽', item.price, 'number', 'min="0"')}${input('stock', 'В наличии', item.stock ?? 1, 'number', 'min="0"')}${input('city', 'Город', item.city)}<p class="muted">Контакты: чат и телефон профиля. Для карты укажите примерные координаты, не домашний адрес.</p>${input('lat', 'Широта', item.lat, 'number', 'step="any"')}${input('lon', 'Долгота', item.lon, 'number', 'step="any"')}<div class="wide muted" id="limits"></div><div class="row wide">${submit('Отправить на проверку')}${submit('В черновики', 'ghost draft')}</div></div></form></div>`
+  screen.innerHTML = `<div class="narrow"><h1>${id ? 'Изменить объявление' : 'Подать объявление'}</h1><form class="stack" id="publish"><div class="panel formgrid">${select('category', 'Категория', categoryOptions(state.categories), cat.slug, '')}${select('company', 'От чьего имени', Object.fromEntries(firms.map((firm) => [firm.id, firm.name])), company || '', 'Лично', id ? 'disabled' : '')}<div class="wide">${input('title', 'Название объявления', item.title, 'text', 'required maxlength="140"')}</div>${input('make', 'Марка / производитель', item.make)}${input('model', 'Модель', item.model)}<div class="wide row"><small>Нет в списке? Введите название вручную.</small>${button('Предложить модель', 'id="suggest-model"', 'chip')}</div><div class="formgrid wide" id="vehicle">${input('year', 'Год', item.year, 'number')}${input('km', 'Пробег, км', item.km, 'number')}${input('vin', 'VIN · не публикуется', copy ? '' : item.vin)}</div></div><div class="panel"><h3>Характеристики</h3><div class="formgrid" id="specs"></div></div><div class="panel" id="photos"></div><div class="panel formgrid">${area('description', 'Описание', item.description)}${input('price', 'Цена, ₽', item.price, 'number', 'min="0"')}${input('stock', 'В наличии', item.stock ?? 1, 'number', 'min="0"')}${input('city', 'Город', item.city)}<p class="muted">Контакты: чат и телефон профиля. Для карты укажите примерные координаты, не домашний адрес.</p>${input('lat', 'Широта', item.lat, 'number', 'step="any"')}${input('lon', 'Долгота', item.lon, 'number', 'step="any"')}<div class="wide muted" id="limits"></div><div class="row wide">${submit('Отправить на проверку')}${submit('В черновики', 'ghost draft')}</div></div></form></div>`
+  const categoryField = find('#publish [name=category]')
+  categoryField.setAttribute('aria-describedby', 'category-path')
+  categoryField.insertAdjacentHTML('afterend', '<small id="category-path"></small>')
   function fields() {
     const current = category(find('[name=category]').value)
+    find('#category-path').textContent = current.titles.length > 1 ? current.titles.join(' › ') : ''
     find('#vehicle').hidden = !current.vehicle
     find('#pick-version').hidden = current.slug !== 'cars'
-    find('#specs').innerHTML = specs(current, current.slug === item.category ? item.attrs : {}, 'attr_')
+    const previous = Object.fromEntries(new FormData(find('#publish')))
+    const attrs = Object.fromEntries(Object.keys(current.fields).map((key) => [key, previous[`attr_${key}`] ?? item.attrs?.[key]]))
+    find('#specs').innerHTML = specs(current, attrs, 'attr_')
     applyFieldRules(find('#specs'), current, 'attr_')
     find('#limits').textContent =
       `Бесплатно для частных продавцов: ${current.active_limit} активных, до ${current.period_limit} за 30 дней. При превышении используется оплаченная публикация.`
   }
   const fitments =
-    item.id && ['parts', 'tires'].includes(item.category)
+    item.id && isProduct(item.category)
       ? await api('compatibility', { listing: item.id })
       : []
   find('#specs').insertAdjacentHTML('afterend', '<div id="fitment" class="stack"></div>')
   function compatibility() {
     const panel = find('#fitment')
-    panel.hidden = !['parts', 'tires'].includes(find('[name=category]').value)
+    panel.hidden = !isProduct(find('[name=category]').value)
     const fmtFit = (m) => {
       const parts = [`${m.make} ${m.model}`]
       if (m.year_from || m.year_to) parts.push(`${m.year_from || ''}–${m.year_to || ''}`)

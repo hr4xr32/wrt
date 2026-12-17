@@ -303,6 +303,7 @@ pub(super) async fn save(
                         || engine.chars().count() > 80
                         || year_from.is_some_and(|y| !(1885..=2030).contains(&y))
                         || year_to.is_some_and(|y| !(1885..=2030).contains(&y))
+                        || matches!((year_from,year_to), (Some(start),Some(end)) if start>end)
                     {
                         return Err(bad("Проверьте параметры расширенной применяемости"));
                     }
@@ -459,7 +460,7 @@ pub(super) async fn transition(conn: &mut PgConnection, user: &User, data: &Data
             FROM searches CROSS JOIN public_offers item JOIN listings source ON source.id=item.id WHERE item.id=$1
             AND (searches.make_key='' OR searches.make_key=source.make_key)
             AND (searches.model_key='' OR searches.model_key=source.model_key)
-            AND (coalesce(filters->>'category','')='' OR filters->>'category'=item.category)
+            AND (coalesce(filters->>'category','')='' OR item.category IN (SELECT category_tree(filters->>'category')))
             AND (coalesce(filters->>'city','')='' OR lower(filters->>'city')=lower(item.city))
             AND (coalesce(filters->>'seller_type','')='' OR filters->>'seller_type'=item.seller_type)
             AND NOT EXISTS (SELECT FROM regexp_split_to_table(coalesce(filters->>'term',''),' ') word WHERE item.search NOT LIKE '%'||word||'%')
@@ -467,7 +468,8 @@ pub(super) async fn transition(conn: &mut PgConnection, user: &User, data: &Data
             AND (filters->>'start' IS NULL OR item.year>=(filters->>'start')::int)
             AND (filters->>'end' IS NULL OR item.year<=(filters->>'end')::int)
             AND (filters->>'mileage' IS NULL OR item.km<=(filters->>'mileage')::int)
-            AND (filters->>'vehicle' IS NULL OR EXISTS(SELECT FROM fitment WHERE listing=item.id AND model_id=(filters->>'vehicle')::int))
+            AND (filters->>'vehicle' IS NULL OR EXISTS(SELECT FROM fitment part WHERE listing=item.id AND model_id=(filters->>'vehicle')::int
+                 AND fits_vehicle(part,(filters->>'vehicle_year')::int,filters->>'fits_axle',filters->>'fits_engine')))
             AND (filters->>'radius_km' IS NULL OR (item.lat IS NOT NULL AND item.lon IS NOT NULL
                 AND 6371.0 * 2.0 * asin(sqrt(least(1.0,
                     power(sin(radians(item.lat - (filters->>'center_lat')::float8) / 2.0), 2)
@@ -555,6 +557,33 @@ pub(super) async fn command(app: &App, user: &User, action: &str, data: &Data) -
             if !filters.is_object() || filters.to_string().len() > 3000 {
                 return Err(bad("Проверьте параметры"));
             }
+            if let Some(map) = filters.as_object_mut() {
+                map.retain(|key, value| {
+                    (key.starts_with("f_")
+                        || matches!(
+                            key.as_str(),
+                            "q" | "make"
+                                | "model"
+                                | "category"
+                                | "seller_type"
+                                | "max"
+                                | "min"
+                                | "from"
+                                | "to"
+                                | "km"
+                                | "city"
+                                | "fits"
+                                | "fits_year"
+                                | "fits_axle"
+                                | "fits_engine"
+                                | "lat"
+                                | "lon"
+                                | "radius"
+                        ))
+                        && !value.is_null()
+                        && value != ""
+                });
+            }
             filters["term"] = json!(
                 catalog::normalize(filters.text("q"))
                     .split_whitespace()
@@ -562,13 +591,14 @@ pub(super) async fn command(app: &App, user: &User, action: &str, data: &Data) -
                     .collect::<Vec<_>>()
                     .join(" ")
             );
+            filters["ceiling"] = json!(catalog::price_bound(&filters, "max")?);
+            filters["floor"] = json!(catalog::price_bound(&filters, "min")?);
             for (source, target) in [
-                ("max", "ceiling"),
-                ("min", "floor"),
                 ("from", "start"),
                 ("to", "end"),
                 ("km", "mileage"),
                 ("fits", "vehicle"),
+                ("fits_year", "vehicle_year"),
             ] {
                 filters[target] = json!(filters.number(source));
             }

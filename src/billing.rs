@@ -735,10 +735,19 @@ pub(super) async fn invoice_doc(
 /// Process due auto-renewing company subscriptions (called by scheduler and admin tick).
 pub(super) async fn process_auto_renewals(app: &App) -> Result<Data> {
     let due: Vec<Data> = scalar(
-        "SELECT jsonb_build_object('id',id,'owner',owner,'plan',plan,'name',name)
-         FROM companies
-         WHERE enabled AND auto_renew AND valid_until <= now() + interval '1 day'
-         ORDER BY id LIMIT 50",
+        "WITH due AS (
+             SELECT c.id,c.owner,c.plan,c.valid_until FROM companies c
+             LEFT JOIN renewal_cycles r ON r.company=c.id AND r.period_end=c.valid_until
+             WHERE enabled AND auto_renew AND valid_until <= now() + interval '1 day'
+               AND (r.checked_at IS NULL OR r.checked_at < now() - interval '30 minutes')
+             ORDER BY r.checked_at NULLS FIRST,c.id LIMIT 50 FOR UPDATE OF c SKIP LOCKED
+         ), claimed AS (
+             INSERT INTO renewal_cycles(company,period_end) SELECT id,valid_until FROM due
+             ON CONFLICT(company,period_end) DO UPDATE SET checked_at=now()
+             WHERE renewal_cycles.checked_at < now() - interval '30 minutes'
+             RETURNING company,request
+         ) SELECT jsonb_build_object('id',id,'owner',owner,'plan',plan,'request',request)
+           FROM due JOIN claimed ON company=id",
     )
     .fetch_all(&app.db)
     .await?;
@@ -748,14 +757,13 @@ pub(super) async fn process_auto_renewals(app: &App) -> Result<Data> {
         let cid = firm.int("id")?;
         let owner = firm.int("owner")?;
         let plan = firm.text("plan");
-        let req_id = Uuid::new_v4().to_string();
         let actor = User {
             id: owner,
             role: "user".into(),
             perms: Vec::new(),
         };
         let payload = json!({
-            "request": req_id,
+            "request": firm["request"],
             "product": plan,
             "company": cid,
             "annual": false,

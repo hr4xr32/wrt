@@ -59,6 +59,16 @@ async function start() {
       await (await import('./deals.js'))[page.mode]()
     else await (await import('./workspace.js'))[page.mode]()
   }
+  const sidebar = find('.sidebar')
+  if (sidebar) {
+    const current = find('a.active', sidebar)
+    current?.setAttribute('aria-current', 'page')
+    const label = current?.textContent || 'Разделы кабинета'
+    const links = all('a', sidebar).map(link =>
+      `<a href="${esc(link.getAttribute('href'))}" ${link === current ? 'aria-current="page"' : ''}><span>${esc(link.textContent)}</span>${icon('right')}</a>`).join('')
+    sidebar.insertAdjacentHTML('afterbegin',button(`${icon('grid')}<span>${esc(label)}</span>${icon('down')}`, 'id="sections" aria-haspopup="dialog"', 'mobile'))
+    click('#sections', () => modal(page.mode === 'admin' ? 'Разделы CMS' : 'Разделы кабинета', `<nav class="mobile-menu-list">${links}</nav>`))
+  }
   marks()
 }
 start().catch((reason) => {

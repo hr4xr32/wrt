@@ -43,8 +43,23 @@ with sync_playwright() as runner:
     exe=os.environ.get('PLAYWRIGHT_CHROMIUM') or (None if os.path.exists(runner.chromium.executable_path) else shutil.which('chromium'))
     browser=runner.chromium.launch(executable_path=exe,args=['--no-sandbox'])
     phone=login(browser,'70000000009')
+    phone.click('#sections')
+    phone.click('.mobile-menu-list [href="/account?tab=garage"]')
+    phone.wait_for_url('**/account?tab=garage')
+    phone.wait_for_selector('#content')
+    assert 'Мой гараж' in phone.inner_text('#sections')
     visit(phone,'/','#finder')
+    phone.click('[data-slide="1"]')
+    assert phone.inner_text('#position')=='02'
+    phone.click('[data-view=list]')
+    assert phone.locator('.cards.list-view').count()==1
+    phone.click('[data-view=grid]')
+    phone.click('#expand')
+    phone.locator('dialog.extra[open]').wait_for()
+    phone.keyboard.press('Escape')
+    assert phone.evaluate('document.activeElement.id')=='expand'
     phone.fill('#finder [name=make]','BMW')
+    phone.locator('.bar .accent').filter(has_text='Найти · 1').wait_for()
     phone.click('#finder .accent')
     phone.wait_for_url('**/search?**')
     assert phone.locator('.cards article').count()==1
@@ -112,6 +127,9 @@ with sync_playwright() as runner:
     phone.click('#success')
     phone.get_by_text('Оплачено',exact=True).first.wait_for()
     visit(phone,'/offer/1','#message')
+    phone.click('#zoom')
+    phone.locator('.viewer img').wait_for()
+    phone.keyboard.press('Escape')
     phone.click('#message')
     phone.fill('#act [name=body]','Добрый день! Можно осмотреть?')
     phone.click('#act button')
@@ -180,7 +198,7 @@ with sync_playwright() as runner:
     with admin.expect_request('**/api/access') as change:
         admin.click('#edit button')
     assert 'days' not in change.value.post_data_json
-    seller.filter(has_text='moderator').wait_for()
+    seller.filter(has_text='Модератор').wait_for()
     visit(admin,'/admin?tab=categories','#add')
     admin.click('#add')
     admin.fill('#edit [name=slug]','accessories')
@@ -282,7 +300,8 @@ with sync_playwright() as runner:
     target_row.filter(has_text='e2e_auditor').wait_for()
 
     auditor=login(browser,'70000000009')
-    auditor.wait_for_selector('a[href="/admin"]')
+    auditor.click('#sections')
+    auditor.wait_for_selector('.mobile-menu-list a[href="/admin"]')
     visit(auditor,'/admin?tab=pages','.sidebar')
     assert auditor.locator('.sidebar a[href="/admin?tab=audit"]').count()==1
     assert auditor.locator('.sidebar a[href="/admin?tab=roles"]').count()==0

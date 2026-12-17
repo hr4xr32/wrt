@@ -13,23 +13,23 @@ const styles = `<style>
   .insights h2,.insights h3 {margin:0}
   .insights .figures {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
   .insights .figure {background:var(--canvas);color:var(--ink);border-radius:14px;text-align:left;padding:14px;line-height:1.3}
-  .insights .figure[aria-pressed=true] {background:var(--ink);color:white}
-  .insights .figure[aria-pressed=true] b {color:var(--lime)}
+  .insights .figure[aria-pressed=true] {background:#442b20;color:var(--ink)}
+  .insights .figure[aria-pressed=true] b {color:var(--accent)}
   .insights .figure b {display:block;font-size:clamp(18px,3vw,30px);margin-top:6px}
   .insights .chart {display:flex;gap:2px;align-items:end;height:100px;margin-top:18px;border-bottom:1px solid var(--line);
     background:repeating-linear-gradient(0deg,transparent 0 32px,var(--canvas) 32px 33px)}
   .insights .chart span {flex:1;position:relative;max-height:100%;background:var(--accent);border-radius:4px 4px 0 0}
   .insights .chart small {position:absolute;bottom:100%;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:11px}
-  .insights .chart span:last-child {background:#7aab14}
+  .insights .chart span:last-child {background:var(--signal)}
   .insights .chart .unknown {background:var(--line)}
   .insights summary {cursor:pointer;font-weight:800}
   .insights table {table-layout:fixed}
   .insights th,.insights td {min-width:0;text-align:right;padding:10px 4px}
   .insights :is(th,td):first-child {text-align:left;width:38%}
   .insights .lead-stage {border-radius:8px;padding:4px 10px;background:var(--canvas)}
-  .insights .lead-stage.new {background:#effad6;color:var(--accent)}
+  .insights .lead-stage.new {background:#372a23;color:var(--accent)}
   .insights .lead-stage.working {background:#fff2d6;color:#57431b}
-  .insights .lead-stage.won {background:var(--accent);color:white}
+  .insights .lead-stage.won {background:var(--accent);color:var(--black)}
   .insights .preview-note {white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   @media(max-width:580px){
     .insights [data-report] h2,.insights .lead-actions .grow {flex-basis:100%}

@@ -100,13 +100,15 @@ function setBackgroundInert(flag) {
     node.inert = flag
   }
 }
-dialog?.addEventListener('close', () => {
+function restoreFocus() {
+  if (dialog.open) return
   setBackgroundInert(false)
   if (lastFocus && lastFocus.isConnected && typeof lastFocus.focus === 'function') {
     lastFocus.focus({ preventScroll: true })
   }
   lastFocus = null
-})
+}
+dialog?.addEventListener('close', restoreFocus)
 export function toast(message) {
   const node = find('#toast')
   node.textContent = message
@@ -115,15 +117,19 @@ export function toast(message) {
   timer = setTimeout(() => node.classList.remove('on'), 3400)
 }
 export function error(reason) {
-  if (dialog.open) {
-    find('.error', dialog)?.remove()
-    const node = document.createElement('p')
-    node.className = 'error'
-    node.setAttribute('role', 'alert')
-    node.textContent = reason.message
-    dialog.append(node)
-    node.scrollIntoView()
-  } else toast(reason.message)
+  showError(find('dialog[open]') || find('main'), reason)
+}
+function showError(root, reason) {
+  find('.error', root)?.remove()
+  const node = document.createElement('div')
+  node.className = 'error wide'
+  node.setAttribute('role', 'alert')
+  node.textContent = reason.message || 'Не удалось выполнить действие. Повторите попытку.'
+  node.insertAdjacentHTML('beforeend',button(icon('close'), 'aria-label="Скрыть ошибку"','dismiss'))
+  find('button', node).onclick = () => node.remove()
+  if (root.matches('main')) root.prepend(node)
+  else root.append(node)
+  node.scrollIntoView({ block: 'nearest' })
 }
 export function modal(title, html) {
   if (!dialog.open) {
@@ -131,13 +137,17 @@ export function modal(title, html) {
   }
   dialog.setAttribute('aria-label', title)
   dialog.innerHTML = `${button('×', 'aria-label="Закрыть"', 'close')}<h2>${esc(title)}</h2>${html}`
-  find('.close', dialog).onclick = () => dialog.close()
+  find('.close', dialog).onclick = () => {
+    dialog.close()
+    restoreFocus()
+  }
+  dialog.scrollTop = 0
   if (!dialog.open) {
     setBackgroundInert(true)
     dialog.showModal()
   }
   requestAnimationFrame(() => {
-    const target = find('input:not([type="hidden"]):not([hidden]), select:not([hidden]), textarea:not([hidden]), .mobile-menu-list a, .close', dialog)
+    const target = find('input:not([type="hidden"]):not([hidden]), select:not([hidden]), textarea:not([hidden]), .mobile-menu-list a', dialog) || find('.close', dialog)
     target?.focus?.({ preventScroll: true })
   })
 }
@@ -172,9 +182,12 @@ export function form(selector, callback, root = document) {
       event.preventDefault()
       const sender = event.submitter
       const fields = values(node)
+      find('.error', node)?.remove()
       if (sender) sender.disabled = true
       try {
         await callback(fields, node, sender)
+      } catch (reason) {
+        showError(find('dialog[open]') || (node.isConnected ? node : find('main')), reason)
       } finally {
         if (sender) sender.disabled = false
       }

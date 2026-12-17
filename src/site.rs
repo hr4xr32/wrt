@@ -52,6 +52,7 @@ pub(super) async fn secure(mut response: Response) -> Response {
 /// Supply public dictionaries and the current member's own UI context.
 pub(super) async fn bootstrap(app: &App, user: Option<&User>) -> Result<Data> {
     let mut data = json!({"demo":app.demo,"user":null});
+    data["push_key"] = json!(notifications::public_key());
     for (name, sql) in [
         (
             "categories",
@@ -253,6 +254,14 @@ pub(super) async fn page(
             .fetch_one(&app.db)
             .await?;
             entry = item;
+            let prices: Vec<Data> = scalar(
+                "SELECT jsonb_build_object('price',price,'date',recorded_at)
+                 FROM public_prices WHERE listing=$1 ORDER BY id DESC LIMIT 20",
+            )
+            .bind(id)
+            .fetch_all(&app.db)
+            .await?;
+            entry["prices"] = json!(prices);
             offer_links = landing::offer_links(&entry, city_key);
             query("UPDATE listings SET views=views+1 WHERE id=$1")
                 .bind(id)
@@ -306,6 +315,25 @@ pub(super) async fn page(
     {
         selection = Some(landing::browse(&app.db, cars, &[]).await?);
     }
+    let mut slides = Vec::new();
+    if mode == "home"
+        && let Some(items) = results["items"].as_array()
+    {
+        slides.extend(
+            items
+                .iter()
+                .filter(|item| !item["demo_photo"].is_null() || !item["media"][0].is_null()),
+        );
+        if app.demo {
+            slides.sort_by_key(|item| match item.number("demo_photo") {
+                Some(7) => 0,
+                Some(11) => 1,
+                Some(23) => 2,
+                _ => 3,
+            });
+        }
+        slides.truncate(3);
+    }
     let payload = json!({"mode":mode,"filters":filters,"entry":entry,"results":results})
         .to_string()
         .replace('<', "\\u003c");
@@ -323,7 +351,7 @@ pub(super) async fn page(
         .get_template("site.html")
         .unwrap()
         .render(context! {
-            mode, entry, results, title, description, indexed, canonical, cats, menu, payload,
+            mode, entry, results, title, description, indexed, canonical, cats, menu, payload, slides,
             selection, offer_links, pager, site_name, metrika,
             demo => app.demo, filtered => uri.query().is_some(),
             schema => (!schema.is_null()).then(|| schema.to_string().replace('<', "\\u003c")),

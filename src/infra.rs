@@ -342,57 +342,13 @@ pub(super) async fn status(app: &App) -> Data {
     } else {
         env::var("EMAIL_PROVIDER").unwrap_or_else(|_| "disabled".into())
     };
-    let vapid = env::var("VAPID_PUBLIC_KEY").is_ok_and(|v| !v.trim().is_empty());
+    let vapid = notifications::public_key().is_some();
     json!({
         "redis": {"configured": app.redis.configured(), "connected": redis_ok},
         "search": {"engine": app.search.code(), "configured": app.search.configured(), "connected": search_ok},
         "email": {"active": email_provider, "configured": app.demo || env::var("EMAIL_WEBHOOK_URL").is_ok_and(|v| !v.trim().is_empty())},
         "push": {"vapid_configured": vapid},
     })
-}
-
-/// Queue email/push records in notification_log whenever a user alert is inserted.
-pub(super) async fn enqueue_channels(
-    conn: &mut PgConnection,
-    uid: i32,
-    body: &str,
-    link: &str,
-) -> Result<()> {
-    let prefs: Option<(String, bool, bool)> = scalar(
-        "SELECT (email, email_alerts, push_alerts) FROM accounts WHERE id=$1 AND NOT deleted",
-    )
-    .bind(uid)
-    .fetch_optional(&mut *conn)
-    .await?;
-    let Some((email, email_alerts, push_alerts)) = prefs else {
-        return Ok(());
-    };
-    if email_alerts && !email.is_empty() {
-        query("INSERT INTO notification_log(uid,channel,recipient,body,link,status) VALUES($1,'email',$2,$3,$4,'queued')")
-            .bind(uid)
-            .bind(&email)
-            .bind(body)
-            .bind(link)
-            .execute(&mut *conn)
-            .await?;
-    }
-    if push_alerts {
-        let endpoints: Vec<String> =
-            scalar("SELECT endpoint FROM push_subscriptions WHERE uid=$1 LIMIT 10")
-                .bind(uid)
-                .fetch_all(&mut *conn)
-                .await?;
-        for ep in endpoints {
-            query("INSERT INTO notification_log(uid,channel,recipient,body,link,status) VALUES($1,'push',$2,$3,$4,'queued')")
-                .bind(uid)
-                .bind(&ep)
-                .bind(body)
-                .bind(link)
-                .execute(&mut *conn)
-                .await?;
-        }
-    }
-    Ok(())
 }
 
 /// Handle authenticated push subscription and notification preference APIs.
@@ -415,6 +371,15 @@ pub(super) async fn notifications_command(
             Ok(json!({"ok": true, "email_alerts": email_alerts, "push_alerts": push_alerts}))
         }
         "push_subscribe" => {
+            if !app.demo
+                && (notifications::public_key().is_none()
+                    || data.text("p256dh").is_empty()
+                    || data.text("auth").is_empty())
+            {
+                return Err(bad(
+                    "Проверьте настройки шлюза Web Push и подписку браузера",
+                ));
+            }
             let endpoint = data.required("endpoint", 1024)?;
             if !endpoint.starts_with("https://") && !(app.demo && endpoint.starts_with("http://")) {
                 return Err(bad("Требуется HTTPS endpoint подписки Web Push"));
@@ -443,7 +408,7 @@ pub(super) async fn notifications_command(
         }
         "notification_log" => {
             let rows: Vec<Data> = scalar(
-                "SELECT to_jsonb(n) FROM notification_log n WHERE uid=$1 ORDER BY id DESC LIMIT 50",
+                "SELECT (to_jsonb(n)-'recipient') || jsonb_build_object('recipient',CASE WHEN n.channel='push' THEN 'Браузер' ELSE n.recipient END) FROM notification_log n WHERE uid=$1 ORDER BY id DESC LIMIT 50",
             )
             .bind(user.id)
             .fetch_all(&app.db)
@@ -455,53 +420,6 @@ pub(super) async fn notifications_command(
             Ok(json!({"items": rows, "push_subscriptions": subs}))
         }
         _ => Err(absent()),
-    }
-}
-
-/// Optional background dispatcher for queued email notifications when EMAIL_WEBHOOK_URL is configured.
-pub(super) async fn run_notifications(app: Shared) {
-    loop {
-        tokio::time::sleep(Duration::from_secs(15)).await;
-        let Ok(webhook) = env::var("EMAIL_WEBHOOK_URL") else {
-            continue;
-        };
-        if webhook.trim().is_empty() || app.demo {
-            continue;
-        }
-        let rows: Vec<Data> = match scalar(
-            "SELECT to_jsonb(n) FROM notification_log n WHERE channel='email' AND status='queued' ORDER BY id LIMIT 20",
-        )
-        .fetch_all(&app.db)
-        .await
-        {
-            Ok(r) => r,
-            Err(_) => continue,
-        };
-        let key = env::var("EMAIL_API_KEY").unwrap_or_default();
-        let from = env::var("EMAIL_FROM").unwrap_or_else(|_| "noreply@takt.local".into());
-        for row in rows {
-            let id = row["id"].as_i64().unwrap_or(0);
-            let mut req = app.http.post(&webhook).json(&json!({
-                "from": from,
-                "to": row.text("recipient"),
-                "subject": "Уведомление ТАКТ",
-                "text": row.text("body"),
-                "link": format!("{}{}", app.origin, row.text("link")),
-            }));
-            if !key.is_empty() {
-                req = req.bearer_auth(&key);
-            }
-            let status = if req.send().await.is_ok_and(|r| r.status().is_success()) {
-                "sent"
-            } else {
-                "failed"
-            };
-            let _ = query("UPDATE notification_log SET status=$2 WHERE id=$1")
-                .bind(id)
-                .bind(status)
-                .execute(&app.db)
-                .await;
-        }
     }
 }
 

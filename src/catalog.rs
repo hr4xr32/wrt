@@ -475,19 +475,15 @@ async fn search_inner(db: &PgPool, data: &Data, ext_ids: Option<&[i32]>) -> Resu
         "WITH matches AS NOT MATERIALIZED (SELECT offer.* FROM public_offers offer WHERE true",
     );
     if let Some(vehicle) = data.number("fits") {
-        sql.push(" AND id IN (SELECT listing FROM fitment WHERE model_id=")
-            .push_bind(vehicle);
-        let axle = data.text("fits_axle");
-        if matches!(axle, "front" | "rear" | "all") {
-            sql.push(" AND (axle='' OR axle=").push_bind(axle).push(")");
-        }
-        if let Some(fy) = data.number("fits_year") {
-            sql.push(" AND coalesce(year_from,0)<=")
-                .push_bind(fy)
-                .push(" AND coalesce(year_to,9999)>=")
-                .push_bind(fy);
-        }
-        sql.push(")");
+        sql.push(" AND id IN (SELECT listing FROM fitment part WHERE model_id=")
+            .push_bind(vehicle)
+            .push(" AND fits_vehicle(part,")
+            .push_bind(data.number("fits_year"))
+            .push(",")
+            .push_bind(data.text("fits_axle"))
+            .push(",")
+            .push_bind(data.text("fits_engine"))
+            .push("))");
     }
     if let Some(ids) = ext_ids {
         sql.push(" AND id = ANY(").push_bind(ids.to_vec()).push(")");
@@ -508,11 +504,9 @@ async fn search_inner(db: &PgPool, data: &Data, ext_ids: Option<&[i32]>) -> Resu
     }
     if !data.text("category").is_empty() {
         let cat = data.text("category");
-        sql.push(" AND (lower(category)=lower(")
+        sql.push(" AND category IN (SELECT category_tree(")
             .push_bind(cat)
-            .push(") OR category IN (SELECT slug FROM categories WHERE lower(parent_slug)=lower(")
-            .push_bind(cat)
-            .push(")))");
+            .push("))");
     }
     for key in ["city", "seller_type"] {
         if !data.text(key).is_empty() {
@@ -521,9 +515,12 @@ async fn search_inner(db: &PgPool, data: &Data, ext_ids: Option<&[i32]>) -> Resu
                 .push(")");
         }
     }
+    for (key, condition) in [("min", "price>="), ("max", "price<=")] {
+        if let Some(amount) = price_bound(data, key)? {
+            sql.push(" AND ").push(condition).push_bind(amount);
+        }
+    }
     for (key, condition) in [
-        ("min", "price>="),
-        ("max", "price<="),
         ("from", "year>="),
         ("to", "year<="),
         ("km", "km<="),
@@ -556,10 +553,26 @@ async fn search_inner(db: &PgPool, data: &Data, ext_ids: Option<&[i32]>) -> Resu
             .push(")))>=")
             .push_bind((f64::from(radius.clamp(1, 20000)) / 6371.0).cos());
     }
+    if data.flag("count_only") {
+        sql.push(") SELECT jsonb_build_object('count',count(*)) FROM matches");
+        return Ok(sql.build_query_scalar().fetch_one(db).await?);
+    }
     sql.push(format!("), page AS (SELECT * FROM matches ORDER BY {order},id DESC LIMIT 24 OFFSET "))
         .push_bind(offset)
         .push(") SELECT jsonb_build_object('count',(SELECT count(*) FROM matches), 'items',coalesce(jsonb_agg(to_jsonb(page)-'search'),'[]'::jsonb)) FROM page");
     Ok(sql.build_query_scalar().fetch_one(db).await?)
+}
+
+pub(super) fn price_bound(data: &Data, key: &str) -> Result<Option<i64>> {
+    if data[key].is_null() || data[key] == "" {
+        return Ok(None);
+    }
+    data[key]
+        .as_i64()
+        .or_else(|| data.text(key).parse().ok())
+        .filter(|amount| *amount >= 0)
+        .map(Some)
+        .ok_or_else(|| bad("Укажите цену целым числом в рублях"))
 }
 
 #[cfg(test)]

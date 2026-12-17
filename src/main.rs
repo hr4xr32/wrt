@@ -11,6 +11,7 @@ mod guard;
 mod infra;
 mod listings;
 mod media;
+mod notifications;
 mod oauth;
 mod pdf;
 mod site;
@@ -171,7 +172,6 @@ async fn notify(conn: &mut PgConnection, uid: i32, body: &str, link: &str) -> Re
         .bind(link)
         .execute(&mut *conn)
         .await?;
-    infra::enqueue_channels(conn, uid, body, link).await?;
     Ok(())
 }
 async fn api(
@@ -314,7 +314,7 @@ async fn main() {
             .unwrap(),
     });
     tokio::spawn(companies::run_sync(shared.clone()));
-    tokio::spawn(infra::run_notifications(shared.clone()));
+    tokio::spawn(notifications::run(shared.clone()));
     tokio::spawn(billing::run_auto_renew(shared.clone()));
     tokio::spawn(infra::run_jobs(shared.clone()));
     let routes = Router::new()

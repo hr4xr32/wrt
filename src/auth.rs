@@ -419,6 +419,8 @@ pub(super) async fn account(app: &App, user: &User, action: &str, data: &Data) -
                 "DELETE FROM searches WHERE uid=$1",
                 "DELETE FROM garage WHERE uid=$1",
                 "DELETE FROM saved WHERE uid=$1",
+                "DELETE FROM push_subscriptions WHERE uid=$1",
+                "DELETE FROM notification_log WHERE uid=$1",
             ] {
                 query(sql).bind(user.id).execute(&mut *tx).await?;
             }

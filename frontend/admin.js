@@ -210,7 +210,7 @@ function row(tab, item, index) {
     case 'reviews':
       return `<p>Компания № ${item.company} · ${item.rating}/5 · ${esc(item.body)}</p>${button('Одобрить', `data-rate="${index}" data-approve`)} ${button('Удалить', `data-rate="${index}"`)}`
     case 'users':
-      return `<div class="row"><b class="grow">${esc(item.name)} · ${esc(item.phone)}</b>${esc(item.role)}${item.custom_role ? ` <span class="tag">${esc(item.custom_role)}</span>` : ''} ${item.blocked ? 'Заблокирован' : ''} ${item.id === state.user.id ? 'Вы' : editButton}</div>`
+      return `<div class="row"><b class="grow">${esc(item.name)} · ${esc(item.phone)}</b>${esc({admin:'Администратор',moderator:'Модератор',member:'Пользователь'}[item.role] || item.role)}${item.custom_role ? ` <span class="tag">${esc(item.custom_role)}</span>` : ''} ${item.blocked ? 'Заблокирован' : ''} ${item.id === state.user.id ? 'Вы' : editButton}</div>`
     case 'roles':
       return `<div class="row"><b class="grow">${esc(item.title)}</b><span class="tag">${esc(item.code)}</span>${button('Изменить', `data-role-edit="${index}"`, 'chip')}${button('Удалить', `data-role-del="${esc(item.code)}"`, 'chip')}</div><p class="muted">${(item.permissions || []).map(esc).join(', ') || 'нет прав'}</p>`
     case 'companies':

@@ -108,7 +108,8 @@ export async function account() {
     ${check('push_alerts', 'Получать Push-уведомления в браузере', user.push_alerts ?? true)}
     ${submit('Сохранить каналы')}
   </form>
-  <div class="row">${button('Подписаться на Web Push', 'id="push-sub"', 'chip')}${button('Журнал отправок', 'id="notify-log"', 'chip')}</div>
+  <div class="row">${button(state.demo ? 'Тестовая подписка' : 'Подписаться на Web Push', 'id="push-sub"', 'chip')}${button('Отписаться', 'id="push-remove"', 'chip')}${button('Журнал отправок', 'id="notify-log"', 'chip')}</div>
+  ${state.demo ? '<small>Демо: сообщения сохраняются в журнале без отправки.</small>' : !state.push_key ? '<small>Для отправки нужен шлюз Web Push. Обратитесь к администратору.</small>' : ''}
 </div>
 <div class="panel row">${button('Скачать мои данные (152-ФЗ)', 'id="export-data"', 'ghost')}${button('Выйти из аккаунта', 'id="logout"')}${button('Удалить аккаунт', 'id="delete"', 'danger')}</div>`,
     )
@@ -116,29 +117,42 @@ export async function account() {
       await api('notify_prefs', fields)
       toast('Настройки уведомлений сохранены')
     })
-    click('#push-sub', async () => {
-      let endpoint = `${location.origin}/push/demo-${state.user.id}`
-      let p256dh = ''
-      let auth = ''
-      if ('serviceWorker' in navigator && 'PushManager' in window && !state.demo) {
-        const reg = await navigator.serviceWorker.register('/assets/sw.js')
-        const sub = await reg.pushManager.getSubscription()
-        if (sub) {
-          const j = sub.toJSON()
-          endpoint = j.endpoint
-          p256dh = j.keys?.p256dh || ''
-          auth = j.keys?.auth || ''
+    find('#push-sub').disabled = !state.demo && !state.push_key
+    click('#push-sub,#push-remove', async (node) => {
+      const remove = node.id === 'push-remove'
+      let subscription
+      if (!state.demo) {
+        if (!('serviceWorker' in navigator && 'PushManager' in window)) throw new Error('Откройте сайт по HTTPS в браузере с поддержкой Web Push.')
+        const registration = await navigator.serviceWorker.register('/assets/sw.js')
+        subscription = await registration.pushManager.getSubscription()
+        if (!subscription && remove) return toast('На этом устройстве нет подписки')
+        if (!subscription) {
+          const key = atob(state.push_key.replace(/-/g, '+').replace(/_/g, '/'))
+          try {
+            subscription = await registration.pushManager.subscribe({
+              userVisibleOnly: true, applicationServerKey: Uint8Array.from(key, char => char.charCodeAt(0)),
+            })
+          } catch {
+            throw new Error('Разрешите уведомления для сайта и повторите подписку.')
+          }
         }
       }
-      await api('push_subscribe', { endpoint, p256dh, auth })
-      toast('Подписка на Push-уведомления сохранена')
+      const endpoint = subscription?.endpoint || `${location.origin}/push/demo-${state.user.id}`
+      if (remove) {
+        await api('push_unsubscribe', { endpoint })
+        await subscription?.unsubscribe()
+        return toast('Подписка отключена')
+      }
+      await api('push_subscribe', { endpoint, ...subscription?.toJSON().keys })
+      toast(state.demo ? 'Тестовая подписка сохранена' : 'Уведомления подключены')
     })
     click('#notify-log', async () => {
       const log = await api('notification_log')
+      const labels = {sent:'Принято шлюзом', queued:state.demo?'Тестовая запись':'В очереди', sending:'Отправляется', cancelled:'Отменено', failed:'Ошибка доставки'}
       modal(
         'Журнал Email / Push',
         `<p class="muted">Активных Push-подписок: ${log.push_subscriptions}</p>` +
-          (log.items.map((n) => `<div class="item"><b>${esc(n.channel.toUpperCase())}</b> · ${esc(n.status)} · ${esc(n.recipient)}<p>${esc(n.body)}</p></div>`).join('') || empty('Отправок пока нет')),
+          (log.items.map((row) => `<div class="item"><b>${esc(row.channel.toUpperCase())}</b> · ${esc(labels[row.status] || row.status)} · ${esc(row.recipient)}<p>${esc(row.body)}</p><small>${day(row.at)} · Попыток: ${row.attempts}</small></div>`).join('') || empty('Отправок пока нет')),
       )
     })
     form('#profile', async (fields) => {
@@ -197,7 +211,8 @@ export async function account() {
       url,
       'Мои поиски',
       `<div class="panel"><h3>Подписки</h3>${
-        state.searches
+        state.searches.map(row => ({ ...row, filters: Object.fromEntries(Object.entries(row.filters).filter(([key]) =>
+          !['term', 'ceiling', 'floor', 'start', 'end', 'mileage', 'vehicle', 'vehicle_year', 'center_lat', 'center_lon', 'radius_km'].includes(key))) }))
           .map(
             (row) =>
               `<div class="item row"><a class="grow" href="${esc(path('/search', row.filters))}">${esc(

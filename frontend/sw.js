@@ -15,6 +15,7 @@ self.addEventListener('push', (event) => {
 
 self.addEventListener('notificationclick', (event) => {
   event.notification.close()
-  const target = event.notification.data?.url || '/account?tab=alerts'
-  event.waitUntil(self.clients.openWindow(target))
+  const fallback = '/account?tab=alerts'
+  const target = new URL(event.notification.data?.url || fallback, self.location.origin)
+  event.waitUntil(self.clients.openWindow(target.origin === self.location.origin ? target.href : fallback))
 })

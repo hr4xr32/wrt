@@ -68,7 +68,7 @@ impl Scope {
     async fn inventory(&self, db: &PgPool) -> Result<Data> {
         let sql = format!(
             "WITH stock AS ({INVENTORY}
-                AND offer.category=$1 AND ($2='' OR keys.make_key=$2)
+                AND offer.category IN (SELECT category_tree($1)) AND ($2='' OR keys.make_key=$2)
                 AND ($3='' OR keys.model_key=$3) AND ($4='' OR lower(offer.city)=$4))
              SELECT to_jsonb(summary) FROM (
                 SELECT min(make) AS make, min(model) AS model, min(city) AS city,

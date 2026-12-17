@@ -64,6 +64,7 @@ export async function messages() {
   const id = +params.get('dialog')
   let revision = 0
   screen.innerHTML = `<h1>Сообщения</h1><div class="layout"><div class="panel" id="list"></div><div class="panel stack">${id ? `<div class="row"><a id="listing"></a><div class="spacer"></div>${button('Блокировать', 'id="block"', 'chip')}${button('Разблокировать', 'id="unblock"', 'chip')}</div><div class="thread" aria-live="polite"></div><form id="send" class="stack">${area('body', 'Сообщение')}<div class="row"><label class="grow">Фото<input type="file" accept="image/*" name="photo"></label>${submit('Отправить')}</div></form>` : empty('Выберите диалог или напишите продавцу из объявления')}</div></div>`
+  if (id) find('#listing').insertAdjacentHTML('beforebegin','<a href="/messages" class="mobile back-chat">← Все диалоги</a>')
   async function refresh() {
     const requested = ++revision
     const rows = id ? await api('read', { dialog: id }) : []

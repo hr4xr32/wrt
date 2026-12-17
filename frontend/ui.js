@@ -59,25 +59,35 @@ export const specs = (cat, source = {}, prefix = 'f_') =>
 export function applyFieldRules(root, cat, prefix = 'f_') {
   const rules = cat?.field_rules
   if (!root || !rules || typeof rules !== 'object') return
-  const entries = Object.entries(rules)
-  if (!entries.length) return
+  const inputs = name => {
+    const selector = CSS.escape(prefix + name)
+    const group = root.querySelector(`[data-field="${selector}"]`)
+    return group ? all('input,select',group) : all(`[name="${selector}"]`,root)
+  }
+  const sources = new Map(Object.values(rules).map(rule => [rule.field,inputs(rule.field)]))
+  function active(name,seen = new Set()) {
+    if (!Object.hasOwn(rules,name)) return true
+    if (seen.has(name)) return false
+    seen.add(name)
+    const rule = rules[name]
+    const field = sources.get(rule.field).find(input => !['radio','checkbox'].includes(input.type) || input.checked)
+    return active(rule.field,seen) && (!rule.in?.length || (field && rule.in.includes(field.value)))
+  }
   const update = () => {
-    for (const [target, rule] of entries) {
-      const targetInput = root.querySelector(`[name="${CSS.escape(prefix + target)}"]`)
-      const sourceInput = root.querySelector(`[name="${CSS.escape(prefix + rule.field)}"]`)
-      if (!targetInput || !sourceInput) continue
-      const allowed = Array.isArray(rule.in) ? rule.in : []
-      const val = sourceInput.value
-      const visible = !allowed.length || (val !== '' && allowed.includes(val))
-      const wrapper = targetInput.closest('label') || targetInput
-      wrapper.hidden = !visible
-      if (!visible) targetInput.value = ''
+    for (const name of Object.keys(rules)) {
+      const visible = !!active(name)
+      for (const field of inputs(name)) {
+        const wrapper = field.closest('.criterion') || field.closest('label') || field
+        wrapper.hidden = !visible
+        field.disabled = !visible
+        if (visible) continue
+        if (field.type === 'radio' || field.type === 'checkbox') field.checked = field.value === ''
+        else field.value = ''
+      }
     }
   }
-  const controllers = new Set(entries.map(([, r]) => r.field))
-  for (const field of controllers) {
-    const sourceInput = root.querySelector(`[name="${CSS.escape(prefix + field)}"]`)
-    if (sourceInput) sourceInput.addEventListener('change', update)
+  for (const fields of sources.values()) {
+    for (const field of fields) field.addEventListener('input',update)
   }
   update()
 }

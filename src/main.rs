@@ -6,6 +6,7 @@ mod billing;
 mod catalog;
 mod companies;
 mod deals;
+mod forms;
 mod geo;
 mod guard;
 mod infra;

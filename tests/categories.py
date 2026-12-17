@@ -95,8 +95,53 @@ def test_product(admin):
     print('OK: nested product types, fitting, clone, alerts, reservation, cancellation and hidden branches')
 
 
+def test_forms(admin):
+    seller, moderator = Client(9), Client(2)
+    choices = dict(choices=True, root='cars', category='cars')
+    assert 'Camry' in seller.call('models', make='Тойота', q='Cam', **choices)
+    assert 'XV70' in seller.call('models', make='Toyota', model='Camry', **choices)
+    both = dict(category='cars',make='BMW',model='M5',alt_make='Audi',alt_model='R8')
+    assert seller.call('search',**both)['count'] == 2
+    assert seller.call('search',**both,**{'f_Поколение':'другое'})['count'] == 1
+    assert not seller.call('search',**both,alt_generation='другое',**{'f_Поколение':'другое'})['count']
+    seller.call('subscribe',filters=both)
+    assert both in [row['filters'] for row in seller.call('init')['searches']]
+    bounds = {'lo_Объём, л':'4', 'hi_Мощность, л.с.':'600', 'km_min':38000, 'km':39000}
+    assert seller.call('search', category='cars', photo='on', **bounds)['count'] == 1
+    assert not seller.call('search', category='cars', **(bounds | {'lo_Объём, л':5}))['count']
+    for invalid in [{'lo_Объём, л':3, 'hi_Объём, л':2}, {'hi_Объём, л':'NaN'},
+                    {'min':10, 'max':9}, {'km_min':19,'km':18}, {'from':2019,'to':2018}]:
+        seller.call('search', expected=400, **invalid)
+        seller.call('subscribe', expected=400, filters=invalid)
+    required = dict(place='extra', required=True)
+    parent = node('snow','tires',form_settings={'f_Шипы':required})
+    child = node('snow-xl','snow')
+    admin.call('categories_import',payload=json.dumps([child,parent]))
+    for action in ['category','categories_import']:
+        for invalid in [dict(form_settings={'make':dict(place='off', required=False)}),
+                        dict(form_settings={'f_Лишнее':required}),
+                        dict(field_rules={'Сезон':dict(field='Шипы', **{'in':['Да']})})]:
+            item = child | invalid
+            admin.call(action, expected=400, **(item if action=='category' else dict(payload=json.dumps([item]))))
+    product = dict(title='Шины XL',category='snow-xl',price=10000,city='Тула',attrs={'Сезон':'Зима'})
+    listing = seller.call('save',status='draft',**product)['id']
+    seller.call('save',expected=400,id=listing,**product)
+    seller.call('save',id=listing,**(product | {'attrs':{'Сезон':'Лето'}}))
+    admin.call('category',**child,form_settings={'description':dict(place='off',required=True)})
+    moderator.call('transition',expected=400,id=listing,status='published')
+    product.update(description='Новый комплект',attrs={'Сезон':'Зима','Шипы':'Да'})
+    admin.call('category',**child,form_settings={'photo':required})
+    seller.call('save',expected=400,id=listing,**product)
+    admin.call('category',**child,form_settings={})
+    seller.call('save',id=listing,**product)
+    moderator.call('transition',id=listing,status='published')
+    assert not seller.call('search',photo=True,id=listing)['count']
+    print('OK: dependent choices, ranges, inherited conditional requirements, drafts and revalidation')
+
+
 if __name__ == '__main__':
     with demo():
         admin = Client(1)
         test_tree(admin)
         test_product(admin)
+        test_forms(admin)

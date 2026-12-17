@@ -272,6 +272,31 @@ pub(super) async fn change(app: &App, user: &User, action: &str, data: &Data) ->
 }
 /// Search current and historical models by name, aliases and equipment kind.
 pub(super) async fn models(app: &App, data: &Data) -> Result<Data> {
+    if data.flag("choices") {
+        let kinds = match data.text("root") {
+            "cars" => vec!["car"],
+            "moto" => vec!["motorcycle", "moped"],
+            "commercial" => vec!["truck", "van", "bus"],
+            "parts" => vec!["part"],
+            "tires" => vec!["wheel", "tire"],
+            "special" => vec!["special"],
+            "water" => vec!["water"],
+            "services" => vec!["service"],
+            _ => vec![],
+        };
+        let make = data.text("make");
+        let model = data.text("model");
+        let choices:Vec<String>=scalar("WITH options AS (
+            SELECT CASE WHEN $1='' THEN entry.make WHEN $2='' THEN entry.model ELSE version.details->>'generation' END AS choice
+            FROM models entry LEFT JOIN vehicle_versions version ON $2<>'' AND version.model_id=entry.id AND version.enabled
+            WHERE entry.approved AND entry.kind=ANY($3) AND ($1='' OR lower(entry.make) IN (lower($1),$6)) AND ($2='' OR lower(entry.model) IN (lower($2),$7))
+            UNION SELECT CASE WHEN $1='' THEN make WHEN $2='' THEN model ELSE attrs->>'Поколение' END
+            FROM public_offers WHERE ($4='' OR category IN (SELECT category_tree($4))) AND ($1='' OR lower(make) IN (lower($1),$6)) AND ($2='' OR lower(model) IN (lower($2),$7)))
+            SELECT choice FROM options WHERE choice<>'' AND (strpos(lower(choice),lower($5))>0 OR ($8<>'' AND strpos(lower(choice),$8)>0)) ORDER BY choice LIMIT 120")
+            .bind(make).bind(model).bind(kinds).bind(data.text("category")).bind(data.text("q"))
+            .bind(normalize(make)).bind(normalize(model)).bind(normalize(data.text("q"))).fetch_all(&app.db).await?;
+        return Ok(json!(choices));
+    }
     let term = normalize(data.text("q"));
     let rows:Vec<Data>=scalar("SELECT to_jsonb(entry)-'search'-'proposer'||jsonb_build_object('versions',(SELECT count(*) FROM vehicle_versions v WHERE v.model_id=entry.id AND enabled)) FROM models entry WHERE approved AND ($1='' OR search LIKE '%'||$1||'%' OR id IN (SELECT model_id FROM vehicle_versions WHERE enabled AND term LIKE '%'||$1||'%')) AND ($2='' OR kind=$2) AND ($3='' OR lower(make)=lower($3)) ORDER BY make,model,id LIMIT 80 OFFSET $4").bind(term).bind(data.text("kind")).bind(data.text("make")).bind(data.number("offset").unwrap_or(0).max(0)).fetch_all(&app.db).await?;
     Ok(json!(rows))
@@ -451,6 +476,59 @@ pub(super) async fn search(db: &PgPool, data: &Data) -> Result<Data> {
     search_inner(db, data, None).await
 }
 
+pub(super) fn ranges(data: &Data) -> Result<Data> {
+    let mut bounds = json!({});
+    let invalid = || bad("Проверьте границы диапазона: «от» не должно превышать «до»");
+    if !data.text("alt_make").is_empty()
+        && (normalize(data.text("make")).is_empty() || normalize(data.text("alt_make")).is_empty())
+        || !data.text("alt_model").is_empty() && data.text("alt_make").is_empty()
+        || !data.text("alt_generation").is_empty() && data.text("alt_model").is_empty()
+    {
+        return Err(bad("Для второго автомобиля укажите марки, затем модели"));
+    }
+    for (key, value) in data.as_object().into_iter().flatten() {
+        if value == "" || !(key.starts_with("lo_") || key.starts_with("hi_")) {
+            continue;
+        }
+        let number = value
+            .as_f64()
+            .or_else(|| data.text(key).parse().ok())
+            .filter(|number| number.is_finite() && *number >= 0.0 && *number <= 1e12)
+            .ok_or_else(invalid)?;
+        bounds[key] = json!(number);
+    }
+    for (key, value) in bounds.as_object().unwrap() {
+        if let Some(name) = key.strip_prefix("lo_")
+            && bounds[format!("hi_{name}")]
+                .as_f64()
+                .is_some_and(|upper| upper < value.as_f64().unwrap())
+        {
+            return Err(invalid());
+        }
+    }
+    for (lower, upper) in [("from", "to"), ("km_min", "km")] {
+        for key in [lower, upper] {
+            if !data[key].is_null()
+                && data[key] != ""
+                && !data.number(key).is_some_and(|val| val >= 0)
+            {
+                return Err(invalid());
+            }
+        }
+        if let (Some(start), Some(end)) = (data.number(lower), data.number(upper))
+            && start > end
+        {
+            return Err(invalid());
+        }
+    }
+    if let (Some(start), Some(end)) = (price_bound(data, "min")?, price_bound(data, "max")?)
+        && start > end
+    {
+        return Err(invalid());
+    }
+    Ok(bounds)
+}
+
 async fn search_inner(db: &PgPool, data: &Data, ext_ids: Option<&[i32]>) -> Result<Data> {
     let order = match data.text("sort") {
         "low" => "price",
@@ -474,6 +552,15 @@ async fn search_inner(db: &PgPool, data: &Data, ext_ids: Option<&[i32]>) -> Resu
     let mut sql = sqlx::QueryBuilder::new(
         "WITH matches AS NOT MATERIALIZED (SELECT offer.* FROM public_offers offer WHERE true",
     );
+    let bounds = ranges(data)?;
+    if bounds != json!({}) {
+        sql.push(" AND matches_ranges(attrs,")
+            .push_bind(bounds)
+            .push(")");
+    }
+    if data.flag("photo") {
+        sql.push(" AND (demo_photo IS NOT NULL OR cardinality(media)>0)");
+    }
     if let Some(vehicle) = data.number("fits") {
         sql.push(" AND id IN (SELECT listing FROM fitment part WHERE model_id=")
             .push_bind(vehicle)
@@ -492,15 +579,36 @@ async fn search_inner(db: &PgPool, data: &Data, ext_ids: Option<&[i32]>) -> Resu
             sql.push(" AND search LIKE ").push_bind(format!("%{word}%"));
         }
     }
-    for key in ["make", "model"] {
-        let term = normalize(data.text(key));
-        if !term.is_empty() {
-            sql.push(format!(
-                " AND id IN (SELECT id FROM listings WHERE status='published' AND {key}_key="
-            ))
-            .push_bind(term)
-            .push(")");
+    let alternative = !data.text("alt_make").is_empty();
+    if alternative {
+        filters.as_object_mut().unwrap().remove("Поколение");
+    }
+    if alternative || !data.text("make").is_empty() || !data.text("model").is_empty() {
+        sql.push(" AND id IN (SELECT id FROM listings WHERE status='published' AND (");
+        for (make, model, generation) in [
+            ("make", "model", "f_Поколение"),
+            ("alt_make", "alt_model", "alt_generation"),
+        ] {
+            if make == "alt_make" {
+                if !alternative {
+                    break;
+                }
+                sql.push(" OR ");
+            }
+            sql.push("(true");
+            for (field, column) in [(make, "make_key"), (model, "model_key")] {
+                let term = normalize(data.text(field));
+                if !term.is_empty() {
+                    sql.push(format!(" AND {column}=")).push_bind(term);
+                }
+            }
+            if alternative && !data.text(generation).is_empty() {
+                sql.push(" AND attrs->>'Поколение'=")
+                    .push_bind(data.text(generation));
+            }
+            sql.push(")");
         }
+        sql.push("))");
     }
     if !data.text("category").is_empty() {
         let cat = data.text("category");
@@ -524,6 +632,7 @@ async fn search_inner(db: &PgPool, data: &Data, ext_ids: Option<&[i32]>) -> Resu
         ("from", "year>="),
         ("to", "year<="),
         ("km", "km<="),
+        ("km_min", "km>="),
         ("company", "company="),
         ("id", "id="),
         ("except", "id<>"),

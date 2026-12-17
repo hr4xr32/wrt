@@ -50,14 +50,14 @@ def stable_layout(page):
         if path.startswith('/search'):
             params=page.locator('#finder').evaluate('form => Object.fromEntries(new FormData(form))')
             assert params['city']=='Москва' and params['sort']=='low'
-            page.fill('.bar [name=model]', 'M5')
+            page.fill('.basic [name=model]', 'M5')
         cards=page.locator('section.cards').first
         top=cards.bounding_box()['y']
         pending.pop().continue_()
         page.wait_for_selector(ready+':enabled')
         assert abs(cards.bounding_box()['y']-top)<1,path
         if path.startswith('/search'):
-            assert page.input_value('.bar [name=model]')=='M5'
+            assert page.input_value('.basic [name=model]')=='M5'
             assert page.input_value('#finder [name=city]')=='Москва'
             assert page.input_value('#sort select')=='low'
     page.unroute('**/api/init')
@@ -75,9 +75,9 @@ def responsive_header(page):
         for selector in ['header nav','.logo','.categories']:
             assert page.locator(selector).evaluate('el => el.scrollWidth <= el.clientWidth + 1'),(selector,width)
         assert page.locator('.categories .active').is_visible()
-        assert page.locator('#browse').is_visible()==(width!=1440)
+        assert page.locator('.categories a:visible').count()==page.locator('.categories a').count()
         assert page.evaluate('document.documentElement.scrollWidth === innerWidth')
-    assert page.locator('.categories a:visible').count()==1
+    assert page.locator('.categories a[aria-label] svg').count()>=8
 
 
 def storefront(page):
@@ -85,13 +85,13 @@ def storefront(page):
     assert page.locator('.finder .categories').count()==1
     assert page.locator('.hero .feature:visible').count()==1
     assert page.locator('.hero .panorama.current img').evaluate('async image => { await image.decode(); return image.naturalWidth > 0 }')
-    assert page.locator('.finder').evaluate('node => getComputedStyle(node).backgroundColor')=='rgb(255, 255, 255)'
-    assert page.locator('.bar .accent').evaluate('node => getComputedStyle(node).backgroundColor')=='rgb(193, 250, 74)'
+    assert page.locator('.finder').evaluate('node => getComputedStyle(node).backgroundColor')=='rgb(237, 240, 242)'
+    assert page.locator('.search-actions .accent').evaluate('node => getComputedStyle(node).backgroundColor')=='rgb(16, 20, 24)'
     hero=page.locator('.hero').bounding_box()
     finder=page.locator('.finder').bounding_box()
     link=page.locator('.hero .feature:visible').bounding_box()
     assert link['y']+link['height'] < finder['y'] < hero['y']+hero['height']
-    assert page.locator('.bar label input').count()==4
+    assert page.locator('.basic .interval input').count()==6
     for control in ['[data-slide="1"]','.feature:visible','#expand','[data-view=grid]','#sort a']:
         box=page.locator(control).bounding_box()
         assert box['width']>=44 and box['height']>=44,(control,box)
@@ -121,24 +121,43 @@ with sync_playwright() as runner:
     phone.locator('.feature:visible').press('ArrowLeft')
     assert phone.locator('.feature:focus').get_attribute('href')==first
     assert phone.locator('.panorama.current img').get_attribute('src')==first_photo
-    phone.click('#browse')
-    assert phone.locator('.mobile-menu-list a').count()==phone.locator('.categories a').count()
-    assert phone.locator('.mobile-menu-list [aria-current]').get_attribute('href')=='/category/cars'
-    phone.keyboard.press('Escape')
-    phone.wait_for_selector('#browse:focus')
+    assert phone.locator('.categories [aria-current]').get_attribute('href')=='/category/cars'
+    assert phone.locator('.categories a').evaluate_all('links=>links.every(link=>!link.innerText.trim() && link.ariaLabel && link.offsetHeight>=44)')
     filters=phone.locator('#expand').bounding_box()
-    search=phone.locator('.bar .accent').bounding_box()
-    assert filters['y']==search['y'] and search['x']>=filters['x']+filters['width']+8
+    search=phone.locator('.search-actions .accent').bounding_box()
+    assert search['y']>=filters['y']+filters['height']+8 and search['height']>=48
     phone.click('[data-view=list]')
     assert phone.locator('.cards.list-view').count()==1
     phone.click('[data-view=grid]')
     phone.click('#expand')
-    phone.locator('dialog.extra[open]').wait_for()
-    assert phone.evaluate('document.querySelector(".extra").offsetHeight===innerHeight')
+    phone.locator('#advanced:visible').wait_for()
+    assert phone.locator('#expand').get_attribute('aria-expanded')=='true'
     phone.keyboard.press('Escape')
     assert phone.evaluate('document.activeElement.id')=='expand'
+    assert phone.locator('#advanced').is_hidden()
+    assert phone.is_disabled('#finder [name=model]')
+    phone.fill('#finder [name=make]','Тойота')
+    phone.locator('[role=option]').filter(has_text='Toyota').first.click()
+    phone.fill('#finder [name=model]','Camry')
+    phone.locator('[role=option]:visible').filter(has_text='Camry').first.wait_for()
+    phone.keyboard.press('ArrowDown')
+    phone.keyboard.press('Enter')
+    phone.fill('#finder [name="f_Поколение"]','XV70')
     phone.fill('#finder [name=make]','BMW')
-    phone.locator('.bar .accent').filter(has_text='Найти · 1').wait_for()
+    assert not phone.input_value('#finder [name=model]') and phone.is_disabled('#finder [name="f_Поколение"]')
+    phone.click('#add-car')
+    assert phone.is_disabled('[name=alt_model]')
+    phone.fill('[name=alt_make]','Audi')
+    phone.fill('[name=alt_model]','R8')
+    phone.locator('.search-actions .accent').filter(has_text='Показать · 2').wait_for()
+    phone.keyboard.press('Escape')
+    phone.click('#remove-car')
+    assert phone.is_hidden('#other-car') and not phone.input_value('[name=alt_model]')
+    phone.fill('#finder [name=min]','10')
+    phone.fill('#finder [name=max]','1')
+    assert not phone.locator('#finder').evaluate('form => form.checkValidity()')
+    phone.fill('#finder [name=max]','')
+    phone.locator('.search-actions .accent').filter(has_text='Показать · 1').wait_for()
     phone.click('#finder .accent')
     phone.wait_for_url('**/search?**')
     assert phone.locator('.cards article').count()==1
@@ -176,7 +195,8 @@ with sync_playwright() as runner:
     assert phone.locator('.cards article').count()==1
     for code in ['brakes','brake-pads']:
         phone.locator(f'.subcats a[href^="/category/{code}?"]').click()
-        phone.wait_for_selector('[data-cat=parts].active')
+        phone.wait_for_selector('#finder[data-root=parts] [name=fits]')
+        assert not phone.locator('.categories').count()
         assert phone.locator('#finder [name=fits] option:checked').inner_text()=='Volkswagen Golf'
         assert phone.evaluate('document.body.scrollWidth <= innerWidth')
     assert phone.locator('.crumb a').all_text_contents()==['Главная','Запчасти','Тормозная система']
@@ -186,7 +206,13 @@ with sync_playwright() as runner:
     assert phone.locator('#act .accent').inner_text()=='Оформить заказ'
     phone.keyboard.press('Escape')
     visit(phone,'/category/summer-tires','#tire-calc-btn')
-    assert phone.locator('[data-cat=tires].active').count()==1
+    assert phone.locator('#finder[data-root=tires]').count()==1 and not phone.locator('.categories').count()
+    phone.click('#expand')
+    assert phone.is_disabled('[name="f_Шипы"]')
+    phone.select_option('[name="f_Сезон"]','Зима')
+    phone.select_option('[name="f_Шипы"]','Да')
+    phone.select_option('[name="f_Сезон"]','Лето')
+    assert phone.is_disabled('[name="f_Шипы"]') and not phone.input_value('[name="f_Шипы"]')
     visit(phone,'/account?tab=garage','[data-remove-model]')
     phone.click('[data-remove-model]')
     phone.locator('#content .empty').wait_for()
@@ -196,24 +222,33 @@ with sync_playwright() as runner:
     assert 'offset' not in phone.url
     phone.wait_for_selector('.cards article')
     visit(phone,'/sell','#publish')
+    phone.click('#publish .accent')
+    assert phone.is_visible('#publish [name=title][aria-invalid]') and phone.is_disabled('#publish [name=model]')
+    phone.fill('#publish [name=title]','Toyota Camry')
     phone.fill('#publish [name=make]','Toyota')
     phone.fill('#publish [name=model]','Camry')
+    phone.fill('#publish [name=year]','2019')
+    phone.click('#publish .accent')
     phone.fill('#publish [name="attr_Объём, л"]','3.5')
+    phone.click('#prev-step')
     phone.click('#pick-version')
     phone.locator('details.version').filter(has_text='XV70').first.locator('summary').click()
     phone.locator('[data-apply-version]:visible').first.click()
     assert phone.input_value('#publish [name="attr_Объём, л"]')=='3.5'
     assert phone.input_value('#publish [name="attr_Поколение"]')=='XV70'
     phone.fill('#publish [name=make]','')
-    phone.fill('#publish [name=model]','')
+    assert phone.is_disabled('#publish [name=model]') and not phone.input_value('#publish [name=model]')
     phone.select_option('#publish [name=category]','parts')
     phone.fill('#publish [name=title]','Комплект колодок')
+    for _ in range(3): phone.click('#publish .accent')
+    phone.click('#publish .accent')
+    assert phone.is_visible('#publish [name=price][aria-invalid]')
     phone.fill('#publish [name=price]','4500')
     phone.fill('#publish [name=city]','Тула')
     phone.click('#publish .draft')
     phone.wait_for_url('**/account')
     phone.click('a[href^="/sell?id="]')
-    phone.click('#publish .accent')
+    for _ in range(4): phone.click('#publish .accent')
     phone.wait_for_url('**/account')
     phone.get_by_text('На проверке',exact=False).first.wait_for()
     for path in ['/catalog','/category/tires','/category/special','/offer/1','/offer/10','/offer/12','/company/1','/company/2','/favorites','/compare','/billing','/account?tab=profile','/account?tab=searches','/account?tab=alerts','/messages','/orders','/map','/office']:
@@ -292,6 +327,26 @@ with sync_playwright() as runner:
     assert admin.input_value('#edit [name=parent_slug]')=='parts'
     assert admin.locator('#edit option:is([value=brakes],[value=brake-pads])').count()==0
     admin.keyboard.press('Escape')
+    admin.locator('.row').filter(has_text='services').last.locator('[data-configure]').click()
+    admin.select_option('[data-config=make] select','off')
+    assert admin.input_value('[data-config=model] select')=='off'
+    admin.click('#new-field summary')
+    admin.fill('#field-editor [name=new_name]','Гарантия')
+    admin.click('#append-field')
+    admin.select_option('[data-config="f_Гарантия"] select','basic')
+    admin.check('[data-config="f_Гарантия"] input')
+    with admin.expect_navigation(): admin.click('#field-editor .accent')
+    visit(phone,'/category/services','.basic [name="f_Гарантия"]')
+    assert not phone.locator('#finder [name=make]').count()
+    visit(phone,'/sell','#publish')
+    phone.select_option('#publish [name=category]','services')
+    phone.fill('#publish [name=title]','Диагностика')
+    phone.press('#publish [name=title]','Enter')
+    phone.click('#publish .accent')
+    phone.wait_for_selector('[name="attr_Гарантия"][aria-invalid]')
+    phone.fill('[name="attr_Гарантия"]','12 месяцев')
+    phone.click('#publish .accent')
+    phone.wait_for_selector('#photos')
     visit(admin,'/admin?tab=users','[data-edit]')
     seller=admin.locator('.row').filter(has_text='70000000006').filter(has_text='Заблокирован')
     seller.locator('[data-edit]').click()

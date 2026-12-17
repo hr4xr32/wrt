@@ -1,6 +1,49 @@
 {% macro icon(name) %}<svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#{{ name }}"/></svg>{% endmacro %}
-{% macro quick_field(name, label, placeholder, numeric=false) %}
-<label><span>{{label}}</span><input name="{{name}}" {% if numeric %}type="number" min="0" inputmode="numeric"{% else %}type="text"{% endif %} placeholder="{{placeholder}}" value="{{filters[name] or ''}}"></label>
+{% macro search_field(field, details) %}
+{% set key=field.key %}{% set value=filters[key] or '' %}
+{% set label=field.label %}{% set kind=field.kind %}
+<div class="criterion kind-{{kind}}{% if key in ['f_Коробка','f_Двигатель'] and not details %} short{% endif %}{% if key=='q' and details %} wide{% endif %}" data-field="{{key}}">
+{% if kind=='range' %}
+  {% set pair={'price':['min','max'],'year':['from','to'],'km':['km_min','km']}[key] or ['lo_' ~ label,'hi_' ~ label] %}
+  {% if details %}<span>{{label}}</span>{% endif %}
+  <div class="interval" role="group" aria-label="{{label}}">{% for name in pair %}
+    {% set edge='от' if loop.first else 'до' %}
+    <input type="number" name="{{name}}" aria-label="{{label}} {{edge}}" value="{{filters[name] or ''}}" placeholder="{% if loop.first and not details %}{{label}} · {% endif %}{{edge}}" min="{{1885 if key=='year' else 0}}" {% if key=='year' %}max="2030"{% endif %} {% if key=='f_Объём, л' %}step="any" inputmode="decimal"{% else %}inputmode="numeric"{% endif %}>
+  {% endfor %}</div>
+{% elif kind=='check' %}
+  {% set positive='on' if key=='photo' else 'Да' %}
+  <label class="check"><input type="checkbox" name="{{key}}" value="{{positive}}" {% if value==positive %}checked{% endif %}>{{'Возможен обмен' if key=='f_Обмен' else label}}</label>
+{% elif kind=='color' %}
+  <fieldset class="swatches"><legend>{{label}}</legend>
+    {% for name,paint in [('Любой',''),('Белый','#fff'),('Чёрный','#191919'),('Серый','#73787d'),('Серебристый','#c6cbd0'),('Коричневый','#915733'),('Красный','#e73336'),('Оранжевый','#ff812b'),('Жёлтый','#ffda37'),('Зелёный','#0b9e5d'),('Голубой','#37b8eb'),('Синий','#185de1'),('Фиолетовый','#9037c4')] %}
+    <label title="{{name}}"><input type="radio" name="{{key}}" aria-label="{{name}}" value="{{name if paint else ''}}" {% if value==name or (not value and not paint) %}checked{% endif %}>{% if paint %}<i style="background-color:{{paint}}"></i>{% else %}Любой{% endif %}</label>
+    {% endfor %}
+  </fieldset>
+{% elif kind in ['seller','segments'] %}
+  {% set choices=[['private','Частник'],['dealer','Дилер'],['shop','Магазин'],['service','Сервис']] if kind=='seller' else [] %}
+  <fieldset><legend>{{label}}</legend><div class="segments">
+    <label><input type="radio" name="{{key}}" value="" {% if not value %}checked{% endif %}>Любой</label>
+    {% if kind=='seller' %}{% for option,title in choices %}<label><input type="radio" name="{{key}}" value="{{option}}" {% if value==option %}checked{% endif %}>{{title}}</label>{% endfor %}
+    {% else %}{% for option in field.options %}<label><input type="radio" name="{{key}}" value="{{option}}" {% if value==option %}checked{% endif %}>{{option}}</label>{% endfor %}{% endif %}
+  </div></fieldset>
+{% else %}
+  {% set title='КПП' if key=='f_Коробка' else 'Топливо' if key=='f_Двигатель' else label %}
+  <label><span {% if not details %}class="visually-hidden"{% endif %}>{{title}}</span>
+  {% if kind=='select' %}<select name="{{key}}" aria-label="{{title}}"><option value="">{{'Неважно' if details else title}}</option>
+    {% for option in field.options %}<option {% if value==option %}selected{% endif %}>{{option}}</option>{% endfor %}</select>
+  {% else %}<input name="{{key}}" type="{{kind}}" value="{{value}}" aria-label="{{title}}" {% if kind=='number' %}step="any" inputmode="decimal"{% endif %} placeholder="{{'По названию или описанию' if key=='q' and details else 'Неважно' if details else title}}" {% if (key=='model' and not filters.make) or (key=='f_Поколение' and not filters.model) %}disabled{% endif %}>
+  {% endif %}</label>
+{% endif %}
+{% if alternative and key=='f_Поколение' %}<button type="button" class="variant-toggle" id="add-car" aria-controls="other-car" aria-expanded="{{'true' if filters.alt_make else 'false'}}" title="Добавить автомобиль" aria-label="Добавить автомобиль" disabled>{{icon('plus')}}</button>{% endif %}
+</div>
+{% if alternative and key=='f_Поколение' %}
+<div class="search-grid wide" id="other-car" {% if not filters.alt_make %}hidden{% endif %}>
+  {% for name,title in [('alt_make','Или марка'),('alt_model','Модель'),('alt_generation','Поколение')] %}
+  <div class="criterion"><label><input name="{{name}}" placeholder="{{title}}" aria-label="Второй автомобиль · {{title}}" value="{{filters[name] or ''}}" {% if not filters.alt_make or (name=='alt_generation' and not filters.alt_model) %}disabled{% endif %}></label>
+  {% if loop.last %}<button type="button" class="variant-toggle" id="remove-car" aria-label="Убрать второй автомобиль" title="Убрать второй автомобиль">{{icon('close')}}</button>{% endif %}</div>
+  {% endfor %}
+</div>
+{% endif %}
 {% endmacro %}
 {% macro image(item,size='small') -%}
 {% if item.media %}/photo/{{item.media[0]}}/{{size}}{% elif item.demo_photo %}/assets/cars/{{item.demo_photo}}.webp{% else %}/assets/blank.svg{% endif %}
@@ -65,27 +108,25 @@
 {% endif %}
 {% if mode=='home' or mode=='search' %}
 <section class="finder" aria-label="Поиск и фильтры">
-<div class="category-bar">
-  <nav class="categories" aria-label="Категории">{% for cat in cats if not cat.parent_slug %}
-    <a href="/category/{{cat.slug}}" data-cat="{{cat.slug}}" {% if current and cat.slug==current.root_slug %}class="active" aria-current="page"{% endif %}>{{icon(cat.slug if cat.slug in ['cars','moto','commercial','special','parts','tires','services','water'] else 'grid')}}{{cat.title}}</a>
-  {% endfor %}</nav>
-  <button type="button" id="browse" aria-label="Все категории" aria-haspopup="dialog" title="Все категории" hidden>{{icon('grid')}}<span>Все категории</span></button>
-</div>
+{% if mode=='home' %}
+<nav class="categories" aria-label="Категории">{% for cat in cats if not cat.parent_slug %}
+  <a href="/category/{{cat.slug}}" data-cat="{{cat.slug}}" title="{{cat.title}}" aria-label="{{cat.title}}" {% if current and cat.slug==current.root_slug %}class="active" aria-current="page"{% endif %}>{{icon(cat.slug if cat.slug in ['cars','moto','commercial','special','parts','tires','services','water'] else 'grid')}}</a>
+{% endfor %}</nav>
+{% endif %}
 <div id="filters">
-  <form id="finder" action="/search" method="get">
+  <form id="finder" action="/search" method="get" data-root="{{current.root_slug or ''}}">
     <input type="hidden" name="category" value="{{filters.category or ''}}">
-    {% for key,value in filters|items if key not in ['category','make','model','max','offset',('from' if current and current.vehicle else 'q')] %}
-    <input type="hidden" data-fallback name="{{key}}" value="{{value}}">
-    {% endfor %}
-    <div class="bar">
-      {{quick_field('make', 'Марка' if current and current.vehicle else 'Бренд', 'Любая' if current and current.vehicle else 'Любой')}}
-      {{quick_field('model','Модель','Любая')}}
-      {{quick_field('max','Цена до, ₽','Без лимита',true)}}
-      {% if current and current.vehicle %}{{quick_field('from','Год от','Любой',true)}}{% else %}{{quick_field('q','Поиск','По названию')}}{% endif %}
-      <div class="search-actions">
-        <button type="button" class="ghost" id="expand" aria-label="Все фильтры" title="Все фильтры" aria-haspopup="dialog" disabled>{{icon('sliders')}}<span>Все фильтры</span></button>
-        <button class="button accent" type="submit">{{icon('search')}}<span aria-live="polite">Найти</span></button>
+    {% if filters.sort %}<input type="hidden" data-fallback name="sort" value="{{filters.sort}}">{% endif %}
+    {% for key in ['radius','lat','lon','company'] if filters[key] %}<input type="hidden" name="{{key}}" value="{{filters[key]}}">{% endfor %}
+    <div class="search-grid basic">{% for field in controls if field.place=='basic' %}{{search_field(field,false)}}{% endfor %}</div>
+    <div id="advanced" class="search-grid extra" hidden>{% for field in controls if field.place=='extra' %}{{search_field(field,true)}}{% endfor %}</div>
+    <div class="search-actions">
+      <div class="search-tools">
+        <a href="{{'/category/' ~ current.slug if current and mode!='home' else '/'}}" class="reset-filters">Сбросить</a>
+        <button type="button" id="save-search" title="Сохранить поиск" aria-label="Сохранить поиск" disabled>{{icon('heart')}}</button>
       </div>
+      <button type="button" id="expand" aria-expanded="false" aria-controls="advanced" {% if not advanced and not filters.fits and not (current and current.root_slug in ['parts','tires']) %}hidden{% endif %} disabled><span>Расширенный поиск</span>{{icon('down')}}</button>
+      <button class="button accent" type="submit"><span aria-live="polite">Показать объявления</span></button>
     </div>
   </form>
   {% if current and current.root_slug=='tires' %}<button type="button" class="chip" id="tire-calc-btn">Шинно-дисковый калькулятор (PCD / ET / DIA)</button>{% endif %}

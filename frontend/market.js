@@ -20,7 +20,6 @@ import {
   empty,
   category,
   isProduct,
-  specs,
   applyFieldRules,
   roles,
   card,
@@ -82,37 +81,112 @@ function carousel() {
   click('[data-slide]', (node) => change(+node.dataset.slide))
   gestures(find('.hero'), change)
 }
-export function suggest(root) {
-  const make = find('[name=make]', root),
-    model = find('[name=model]', root)
-  if (!make || !model) return
-  make.setAttribute('list', 'makes')
-  model.setAttribute('list', 'models')
-  root.insertAdjacentHTML('beforeend', '<datalist id="makes"></datalist><datalist id="models"></datalist>')
-  let wait
-  let generation = 0
-  async function lookup() {
-    const request = ++generation
-    const rows = await api('models', { q: make.value + ' ' + model.value })
-    if (request !== generation || !root.isConnected) return
-    find('#makes', root).innerHTML = [...new Set(rows.map((row) => row.make))]
-      .map((value) => `<option value="${esc(value)}"></option>`)
-      .join('')
-    find('#models', root).innerHTML = rows
-      .map((row) => `<option value="${esc(row.model)}">${esc(row.make)}</option>`)
-      .join('')
+export function suggest(root, alternative = false) {
+  const make = alternative ? root.elements.alt_make : root.elements.make
+  const model = alternative ? root.elements.alt_model : root.elements.model
+  const generation = () => alternative ? root.elements.alt_generation : root.elements.namedItem(root.id === 'finder' ? 'f_Поколение' : 'attr_Поколение')
+  const refresh = (source) => {
+    if (model) {
+      if (source === make) model.value = ''
+      model.disabled = !make?.value.trim() || make.disabled
+      model.title = model.disabled ? 'Сначала выберите марку' : ''
+    }
+    const next = generation()
+    if (next) {
+      if (source === make || source === model) next.value = ''
+      next.disabled = !model?.value.trim() || model.disabled
+      next.title = next.disabled ? 'Сначала выберите модель' : ''
+    }
+    const version = find('#pick-version', root)
+    if (version) version.disabled = !model?.value.trim() || model.disabled
   }
-  on(
-    '[name=make],[name=model]',
-    'input',
-    () => {
-      generation++
-      clearTimeout(wait)
-      wait = setTimeout(lookup, 220)
-    },
-    root,
-  )
-  on('[name=make],[name=model]', 'focus', lookup, root)
+  const popup = document.createElement('div')
+  popup.id = root.id + (alternative ? '-alt' : '') + '-choices'
+  popup.className = 'choices'
+  popup.setAttribute('role', 'listbox')
+  popup.hidden = true
+  let owner, timer, request = 0, selected = -1
+  function close() {
+    clearTimeout(timer)
+    request++
+    popup.hidden = true
+    owner?.setAttribute('aria-expanded', 'false')
+    owner?.removeAttribute('aria-activedescendant')
+    selected = -1
+  }
+  const choose = option => {
+    owner.value = option.textContent
+    owner.dispatchEvent(new Event('input', {bubbles:true}))
+    owner.dispatchEvent(new Event('change', {bubbles:true}))
+    close()
+  }
+  popup.addEventListener('pointerdown', event => event.preventDefault())
+  popup.addEventListener('click', event => {
+    event.preventDefault()
+    if (event.target.matches('[role=option]')) choose(event.target)
+  })
+  function position() {
+    if (popup.hidden) return
+    const rect = owner.parentElement.getBoundingClientRect()
+    const viewport = window.visualViewport
+    const top = viewport?.offsetTop || 0
+    const below = top + (viewport?.height || innerHeight) - rect.bottom - (find('.bottom')?.offsetHeight || 0) - 12
+    const above = rect.top - top - 12
+    const upward = below < 180 && above > below
+    popup.classList.toggle('above',upward)
+    popup.style.maxHeight = `${Math.min(244,Math.max(88,upward ? above : below))}px`
+  }
+  window.visualViewport?.addEventListener('resize',position)
+  window.addEventListener('scroll',position,{passive:true})
+  function lookup(field, delay = 0) {
+    close()
+    owner = field
+    const serial = request
+    const slug = root.elements.category.value
+    const query = {choices:true, category:slug, root:root.dataset.root || category(slug)?.root_slug, q:field.value.trim()}
+    if (field !== make) query.make = make.value.trim()
+    if (field === generation()) query.model = model.value.trim()
+    timer = setTimeout(async () => {
+      const rows = await api('models', query).catch(() => [])
+      if (request !== serial || !rows.length || document.activeElement !== field) return
+      field.parentElement.append(popup)
+      popup.innerHTML = rows.map((name, index) => `<div id="${popup.id}-${index}" role="option">${esc(name)}</div>`).join('')
+      popup.hidden = false
+      position()
+      field.setAttribute('aria-expanded', 'true')
+    }, delay)
+  }
+  function connect() {
+    refresh()
+    for (const field of [make, model, generation()]) {
+      if (!field || field.tagName !== 'INPUT' || field.hasAttribute('aria-controls')) continue
+      field.autocomplete = 'off'
+      field.setAttribute('role','combobox')
+      field.setAttribute('aria-autocomplete','list')
+      field.setAttribute('aria-controls',popup.id)
+      field.setAttribute('aria-expanded','false')
+      field.parentElement.classList.add('suggestion')
+      field.addEventListener('focus', () => lookup(field))
+      field.addEventListener('click', () => { if (popup.hidden) lookup(field) })
+      field.addEventListener('blur', close)
+      field.addEventListener('input', () => { refresh(field); lookup(field, 180) })
+      field.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && !popup.hidden) { event.stopPropagation(); close(); return }
+        if (event.key === 'Enter' && selected >= 0) { event.preventDefault(); choose(popup.children[selected]); return }
+        if (!['ArrowDown','ArrowUp'].includes(event.key)) return
+        event.preventDefault()
+        if (popup.hidden) return lookup(field)
+        const count = popup.children.length
+        selected = (selected + (event.key === 'ArrowDown' ? 1 : -1) + count) % count
+        const current = popup.children[selected]
+        for (const option of popup.children) option.setAttribute('aria-selected',String(option === current))
+        field.setAttribute('aria-activedescendant', current.id)
+        current.scrollIntoView({block:'nearest'})
+      })
+    }
+  }
+  connect()
+  return connect
 }
 export function storefront() {
   if (page.mode === 'home') carousel()
@@ -121,33 +195,29 @@ export function storefront() {
   city.textContent = filters.city || 'Вся Россия'
   city.parentElement.title = `Выбрать город: ${city.textContent}`
   find('#sort a').href = path('/map', filters)
-  const categories = find('.categories')
-  const active = find('[aria-current]', categories)
-  const sections = all('a', categories)
-  const browse = find('#browse')
-  function fitCategories() {
-    const compact = matchMedia('(max-width: 580px)').matches
-    sections.forEach(link => { link.hidden = compact && link !== active })
-    browse.hidden = !compact && categories.scrollWidth <= categories.parentElement.clientWidth
-    if (compact || browse.hidden) return
-    const gap = parseFloat(getComputedStyle(categories).columnGap)
-    let space = categories.clientWidth - (active ? active.offsetWidth + gap : 0)
-    const overflow = sections.filter(link => {
-      if (link === active) return false
-      if (link.offsetWidth > space) return true
-      space -= link.offsetWidth + gap
-      return false
+  const finder = find('#finder')
+  suggest(finder)
+  const addCar = find('#add-car')
+  if (addCar) {
+    const row = find('#other-car')
+    const connect = suggest(finder,true)
+    const update = open => {
+      addCar.disabled = !finder.elements.make.value.trim()
+      row.hidden = !open || addCar.disabled
+      addCar.setAttribute('aria-expanded',String(!row.hidden))
+      finder.elements.alt_make.disabled = row.hidden
+      if (row.hidden) for (const input of all('input',row)) input.value = ''
+      connect()
+    }
+    update(!row.hidden)
+    finder.elements.make.addEventListener('input',() => update(!row.hidden))
+    click('#add-car', () => { update(true); finder.elements.alt_make.focus() })
+    click('#remove-car', () => {
+      update(false)
+      addCar.focus()
+      finder.dispatchEvent(new Event('input'))
     })
-    overflow.forEach(link => { link.hidden = true })
   }
-  const resize = new ResizeObserver(fitCategories)
-  resize.observe(categories.parentElement)
-  document.fonts.ready.then(fitCategories)
-  click('#browse', () => {
-    const links = sections.map(link =>
-      `<a href="${esc(link.getAttribute('href'))}" ${link === active ? 'aria-current="page"' : ''}>${find('svg', link).outerHTML}<span>${esc(link.textContent)}</span>${icon('right')}</a>`)
-    modal('Все категории', `<nav class="mobile-menu-list">${links.join('')}</nav>`)
-  })
   function layout(mode) {
     find('.cards').classList.toggle('list-view', mode === 'list')
     all('[data-view]').forEach(node => node.setAttribute('aria-pressed', String(node.dataset.view === mode)))
@@ -157,10 +227,17 @@ export function storefront() {
   const selected = Object.entries(filters).filter(([key, value]) => value && !['category','sort','offset','lat','lon'].includes(key))
   if (selected.length) {
     const titles = {make:'Марка',model:'Модель',from:'Год от',to:'Год до',min:'Цена от',max:'Цена до',city:'Город',km:'Пробег до',fits:'Модель №',fits_year:'Год',fits_engine:'Мотор',fits_axle:'Ось',radius:'Радиус',q:'Поиск',seller_type:'Продавец'}
+    Object.assign(titles,{alt_make:'Или марка',alt_model:'Вторая модель',alt_generation:'Второе поколение'})
     find('#filters').insertAdjacentHTML('beforeend', `<div class="row applied">${selected.map(([key,value]) => {
       const rest = {...filters, offset:'', [key]:''}
       if (key === 'fits') Object.assign(rest,{fits_year:'', fits_axle:'', fits_engine:''})
-      const label = `${titles[key] || key.replace(/^f_/, '')}: ${roles[value] || ({front:'передняя',rear:'задняя',all:'все'})[value] || value}`
+      if (key === 'make') rest.model = ''
+      if (key === 'make' || key === 'model') rest['f_Поколение'] = ''
+      if (key === 'make' && filters.alt_make) Object.assign(rest,{make:filters.alt_make,model:filters.alt_model,'f_Поколение':filters.alt_generation,alt_make:''})
+      if (key === 'make' || key === 'alt_make') rest.alt_model = ''
+      if (['make','alt_make','alt_model'].includes(key)) rest.alt_generation = ''
+      const title = titles[key] || (key === 'km_min' ? 'Пробег от' : key.replace(/^f_/, '').replace(/^lo_(.*)/,'$1 от').replace(/^hi_(.*)/,'$1 до'))
+      const label = key === 'photo' ? 'С фото' : `${title}: ${roles[value] || ({front:'передняя',rear:'задняя',all:'все'})[value] || value}`
       return `<a class="chip" aria-label="Убрать ${esc(label)}" href="${esc(path('/search', rest))}">${esc(label)} ${icon('close')}</a>`
     }).join('')}</div>`)
   }
@@ -168,14 +245,12 @@ export function storefront() {
 
 export function market() {
   all('#finder [data-fallback]').forEach(node => node.remove())
-  const filters = page.filters,
-    cat = category(filters.category),
-    transport = cat?.vehicle
-  const fitFilters = filters.fits ? input('fits_year', 'Год автомобиля', filters.fits_year, 'number', 'min="1885" max="2030"') + input('fits_engine', 'Двигатель автомобиля', filters.fits_engine) + select('fits_axle', 'Ось', {front:'Передняя',rear:'Задняя',all:'Все оси'}, filters.fits_axle, 'Любая') : ''
-  find('#finder').insertAdjacentHTML('beforeend', `<dialog class="extra" aria-label="Все фильтры"><div class="row"> <h2 class="grow">Все фильтры</h2>${button(icon('close'), 'aria-label="Закрыть фильтры"','filter-close')}</div><div class="columns">${fitFilters}${transport ? input('q', 'Название, индекс, описание', filters.q) : ''}${input('city', 'Город', filters.city)}${input('min', 'Цена от, ₽', filters.min, 'number','min="0"')}${transport ? input('to', 'Год до', filters.to, 'number','min="0"') + input('km', 'Пробег до, км', filters.km, 'number','min="0"') : ''}${select('seller_type', 'Продавец', roles, filters.seller_type, 'Все')}${specs(cat, filters)}</div><div class="row filter-actions"><a class="ghost" href="/category/${esc(cat?.slug || 'cars')}">Сбросить</a>${button(icon('heart') + 'Сохранить поиск', 'id="save-search"')}${submit('<span>Применить</span>')}</div></dialog>`)
-  find('#expand').disabled = false
-  suggest(find('#finder'))
-  applyFieldRules(find('#finder'), cat, 'f_')
+  const filters = page.filters, cat = category(filters.category)
+  const finder = find('#finder'), extra = find('#advanced'), toggle = find('#expand')
+  if (filters.fits) extra.insertAdjacentHTML('afterbegin', input('fits_year','Год автомобиля',filters.fits_year,'number','min="1885" max="2030"') + input('fits_engine','Двигатель автомобиля',filters.fits_engine) + select('fits_axle','Ось',{front:'Передняя',rear:'Задняя',all:'Все оси'},filters.fits_axle,'Любая'))
+  toggle.disabled = false
+  find('#save-search').disabled = false
+  applyFieldRules(finder, cat, 'f_')
   if (cat?.root_slug === 'tires') {
     click('#tire-calc-btn', () => {
       modal(
@@ -228,27 +303,42 @@ export function market() {
     on('#finder [name=fits]', 'change', () => find('#finder').requestSubmit())
   }
   if (isProduct(filters.category))
-    find('.extra .columns').insertAdjacentHTML(
+    extra.insertAdjacentHTML(
       'afterbegin',
       '<a class="ghost" href="/catalog">Подобрать по автомобилю</a>',
     )
   const query = () => {
     const data = { ...values(find('#finder')), sort: find('[name=sort]').value }
     if (!data.fits) for (const key of ['fits_year', 'fits_axle', 'fits_engine']) delete data[key]
-    return data
+    return Object.fromEntries(Object.entries(data).filter(([,value]) => value !== ''))
   }
-  const extra = find('.extra')
-  click('#expand', () => extra.showModal())
-  click('.filter-close', () => extra.close())
-  extra.addEventListener('click', event => {
-    if (event.target !== extra) return
-    const { left, right, top, bottom } = extra.getBoundingClientRect()
-    if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) extra.close()
+  function expand(open) {
+    extra.hidden = !open
+    toggle.setAttribute('aria-expanded', String(open))
+    find('span',toggle).textContent = open ? 'Обычный поиск' : 'Расширенный поиск'
+  }
+  click('#expand', (node,event) => {
+    expand(extra.hidden)
+    if (extra.hidden) toggle.scrollIntoView({block:'nearest'})
+    else {
+      if (!event.detail) extra.querySelector('input:not(:disabled), select, a')?.focus({preventScroll:true})
+      extra.firstElementChild?.scrollIntoView({block:'nearest'})
+    }
   })
-  find('#finder').addEventListener('invalid', event => {
-    if (extra.contains(event.target) && !extra.open) extra.showModal()
-    else if (!extra.contains(event.target) && extra.open) extra.close()
+  finder.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !extra.hidden) { expand(false); toggle.focus() }
+  })
+  finder.addEventListener('invalid', event => {
+    if (extra.contains(event.target)) expand(true)
   }, true)
+  for (const pair of all('.interval',finder)) {
+    const [lower,upper] = all('input',pair)
+    const checkBounds = () => {
+      upper.setCustomValidity(lower.valueAsNumber > upper.valueAsNumber ? 'Значение «до» меньше «от»' : '')
+    }
+    checkBounds()
+    pair.addEventListener('input', checkBounds)
+  }
   let timer, version = 0
   on('#finder', 'input', () => {
     clearTimeout(timer)
@@ -257,12 +347,10 @@ export function market() {
       try {
         const result = await api('search', { ...query(), count_only: true })
         if (request !== version) return
-        find('.bar .accent span').textContent = `Найти · ${result.count}`
-        find('.extra .accent span').textContent = `Показать · ${result.count}`
+        find('.search-actions .accent span').textContent = result.count ? `Показать · ${result.count.toLocaleString('ru')}` : 'Нет объявлений'
       } catch {
         if (request !== version) return
-        find('.bar .accent span').textContent = 'Найти'
-        find('.extra .accent span').textContent = 'Применить'
+        find('.search-actions .accent span').textContent = 'Показать объявления'
       }
     }, 320)
   })
@@ -275,13 +363,11 @@ export function market() {
     )
     location.assign(url)
   })
-  on('[name=sort]', 'change', () => location.assign(path('/search', query())))
+  on('[name=sort]', 'change', () => { if (finder.reportValidity()) location.assign(path('/search', query())) })
   find('[name=sort]').disabled = false
   click('#save-search', async () => {
-    if (!state.user) extra.close()
-    if (!requireLogin()) return
+    if (!finder.reportValidity() || !requireLogin()) return
     await api('subscribe', { filters: query() })
-    extra.close()
     toast('Поиск сохранён в кабинете')
   })
   find('#ads').innerHTML = state.ads

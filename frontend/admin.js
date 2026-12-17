@@ -152,6 +152,71 @@ function promoRow(item) {
 function discount(item) {
   return item.promo ? `<p>Промокод ${esc(item.promo)} · ${money(item.base_amount)} − ${money(item.discount)} = ${money(item.amount)}</p>` : ''
 }
+function configureFields(record) {
+  const controls = [...record.controls]
+  for (const [key, label] of [['description','Описание'],['vin','VIN']]) {
+    if (key !== 'vin' || record.vehicle) controls.push({key,label,place:'off',required:record.inherited[key]?.required,listingOnly:true})
+  }
+  const fields = {...record.fields}
+  const settings = {...record.form_settings}
+  function row(field, index) {
+    const locked = field.key === 'price' || field.key === 'city' || (record.vehicle && ['make','model','year'].includes(field.key))
+    const searchable = !field.listingOnly
+    const mandatory = !['seller_type','q'].includes(field.key)
+    return `<div class="config-row" data-config="${esc(field.key)}"><b>${esc(field.label)}</b>
+      ${searchable ? select('place'+index,`Поиск: ${field.label}`,{basic:'Основной',extra:'Расширенный',off:'Не показывать'},field.place,'') : '<small>Только при подаче</small>'}
+      ${locked ? '<small>Обязательно</small>' : mandatory ? check('required'+index,'Обязательно',field.required) : '<small>Только поиск</small>'}</div>`
+  }
+  modal('Поиск и подача', `<form id="field-editor" class="stack"><b>${esc(record.titles.join(' › '))}</b>
+    <p class="muted">Выберите, где показывать фильтр. «Обязательно» не даст продавцу пропустить поле. Скрытие из поиска не удаляет данные объявлений.</p>
+    <details id="new-field"><summary>Добавить характеристику</summary><div class="formgrid">
+      ${input('new_name','Название','','text','maxlength="48"')}${select('new_type','Тип',{text:'Текст',number:'Число',list:'Список'},'text','')}
+      <label class="wide" hidden>Варианты через точку с запятой<input name="choices" placeholder="Лето; Зима"></label>
+      ${button('Добавить в форму','id="append-field"')}</div></details>
+    <div id="controls">${controls.map(row).join('')}</div>${submit('Сохранить настройки')}</form>`)
+  const editor = find('#field-editor')
+  const placements = new Map(controls.map((field,index) => [field.key, editor.elements['place'+index]]))
+  const dependencies = [['make','model'],['model','f_Поколение']]
+  for (const [target,rule] of Object.entries(record.rules)) dependencies.push(['f_'+rule.field,'f_'+target])
+  function align(key, seen = new Set()) {
+    if (seen.has(key)) return
+    seen.add(key)
+    for (const [parent,child] of dependencies) {
+      const source = placements.get(parent), target = placements.get(child)
+      if (!source || !target || source.selectedIndex <= target.selectedIndex) continue
+      if (parent === key) { target.value = source.value; align(child,seen) }
+      if (child === key) { source.value = target.value; align(parent,seen) }
+    }
+  }
+  for (const [key,control] of placements) if (control) control.onchange = () => align(key)
+  editor.elements.new_type.onchange = () => { editor.elements.choices.closest('label').hidden = editor.elements.new_type.value !== 'list' }
+  click('#append-field', () => {
+    const name = editor.elements.new_name.value.trim()
+    const type = editor.elements.new_type.value
+    const choices = [...new Set(editor.elements.choices.value.split(';').map(value=>value.trim()).filter(Boolean))]
+    if (!name || controls.some(field=>field.label.toLowerCase() === name.toLowerCase())) throw new Error('Введите новое название поля')
+    if (type === 'list' && !choices.length) throw new Error('Укажите варианты списка')
+    const field = {key:'f_'+name,label:name,place:'extra',required:false}
+    Object.defineProperty(fields,name,{value:type==='list' ? choices : type, enumerable:true})
+    find('#controls').insertAdjacentHTML('afterbegin',row(field,controls.length))
+    controls.push(field)
+    editor.elements.new_name.value = editor.elements.choices.value = ''
+    find('#new-field').open = false
+    find('#controls select').focus()
+  })
+  form('#field-editor', async data => {
+    if (data.new_name.trim()) throw new Error('Сначала нажмите «Добавить в форму»')
+    controls.forEach((field,index) => {
+      const place = data['place'+index] || 'off'
+      const required = editor.elements['required'+index]?.checked ?? !!field.required
+      if (place !== field.place || required !== !!field.required) settings[field.key] = {place,required}
+    })
+    const {controls: original, inherited, rules, ...category} = record
+    await api('category',{...category,fields,form_settings:settings})
+    location.reload()
+  })
+}
+
 function edit(tab, record = {}, rows = []) {
   const fields = Object.entries(schema[tab])
     .map(([key, label]) => {
@@ -230,7 +295,7 @@ function row(tab, item, index) {
     case 'ads':
       return `<div class="row"><b class="grow">${esc(item.title)}</b><span class="tag">${esc(item.placement || 'feed')}</span><span>Показы: ${item.impressions || 0} · Клики: ${item.clicks || 0}</span>${editButton}</div><p class="muted">${esc(item.sponsor)} · erid: ${esc(item.erid)}</p>`
     case 'categories':
-      return `<div class="row"><b class="grow">${esc(item.titles?.join(' › ') || item.title)}</b>${item.enabled ? '' : '<span class="tag">Скрыта</span>'}<span class="muted">${esc(item.slug)}</span>${editButton}</div>`
+      return `<div class="row"><b class="grow">${esc(item.titles?.join(' › ') || item.title)}</b>${item.enabled ? '' : '<span class="tag">Скрыта</span>'}<span class="muted">${esc(item.slug)}</span>${button('Поиск и подача', `data-configure="${index}"`, 'chip')}${editButton}</div>`
     default:
       return `<div class="row"><b class="grow">${esc(item.title || item.make + ' ' + item.model)}</b>${esc(item.slug || item.code || item.kind || item.erid)} ${editButton}</div>`
   }
@@ -344,6 +409,7 @@ export async function admin() {
       ${discount(item)}</div>`).join('') || empty('Счетов ещё нет')}`)
   })
   click('[data-edit]', (node) => edit(tab, rows[node.dataset.edit], rows))
+  click('[data-configure]', node => configureFields(rows[node.dataset.configure]))
   click('[data-publish]', (node) => action('transition', { id: node.dataset.publish, status: 'published' }))
   click('[data-hide]', (node) => action('transition', { id: node.dataset.hide, status: 'archived' }))
   click('[data-reject]', (node) => {

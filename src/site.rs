@@ -113,7 +113,7 @@ pub(super) async fn bootstrap(app: &App, user: Option<&User>) -> Result<Data> {
             ),
             (
                 "searches",
-                "SELECT jsonb_build_object('id',id,'filters',filters-ARRAY['term','ceiling','floor','start','end','mileage','vehicle','center_lat','center_lon','radius_km']) FROM searches WHERE uid=$1 ORDER BY id DESC LIMIT 50",
+                "SELECT jsonb_build_object('id',id,'filters',filters-ARRAY['term','ceiling','floor','start','end','mileage','vehicle','vehicle_year','center_lat','center_lon','radius_km','alt_make_key','alt_model_key']) FROM searches WHERE uid=$1 ORDER BY id DESC LIMIT 50",
             ),
             ("garage", catalog::GARAGE_MODELS),
         ] {
@@ -324,6 +324,18 @@ pub(super) async fn page(
         selection = Some(landing::browse(&app.db, cars, &[]).await?);
     }
     let current = category(filters.text("category")).ok();
+    let controls = if matches!(mode, "home" | "search") {
+        forms::controls(current.unwrap_or(&Data::Null))
+    } else {
+        Vec::new()
+    };
+    let advanced = controls.iter().any(|field| field["place"] == "extra");
+    let alternative = filters.text("category") == "cars"
+        && ["make", "model", "f_Поколение"].iter().all(|key| {
+            controls.iter().any(|field| {
+                field.text("key") == *key && field["place"] == "basic" && field["kind"] == "text"
+            })
+        });
     let search_links = current.map(landing::category_links).unwrap_or_default();
     let branch_query = {
         let mut branch_query = url::form_urlencoded::Serializer::new(String::new());
@@ -379,7 +391,7 @@ pub(super) async fn page(
         .unwrap()
         .render(context! {
             mode, entry, results, title, description, indexed, canonical, cats, menu, payload, slides,
-            selection, offer_links, pager, site_name, metrika, current, compatibility, filters, search_links, branch_query,
+            selection, offer_links, pager, site_name, metrika, current, controls, advanced, alternative, compatibility, filters, search_links, branch_query,
             demo => app.demo, filtered => uri.query().is_some(),
             schema => (!schema.is_null()).then(|| schema.to_string().replace('<', "\\u003c")),
         });

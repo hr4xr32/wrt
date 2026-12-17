@@ -85,7 +85,10 @@ export function versionPicker(root) {
         if (!entry || entry.value) continue
         if (entry.options && ![...entry.options].some(option=>option.value===value)) continue
         entry.value = value
-        if (entry.value) count++
+        if (entry.value) {
+          entry.dispatchEvent(new Event('input',{bubbles:true}))
+          count++
+        }
       }
       toast(count ? `Заполнено полей: ${count}. Проверьте данные` : 'Нет подходящих пустых полей')
     })

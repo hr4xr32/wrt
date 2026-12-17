@@ -127,7 +127,11 @@ pub(super) async fn save(
         .as_i64()
         .or_else(|| data.text("price").parse().ok())
         .unwrap_or(0);
-    let stock = data.number("stock").unwrap_or(1);
+    let stock = if data["stock"].is_null() {
+        1
+    } else {
+        data.int("stock")?
+    };
     let (make, model, year, km) = (
         data.text("make"),
         data.text("model"),
@@ -204,6 +208,7 @@ pub(super) async fn save(
         }
     }
     if status == "pending" {
+        forms::required(&info, data, &attrs, !media.is_empty())?;
         if city.is_empty()
             || price <= 0
             || stock < 1
@@ -429,6 +434,20 @@ pub(super) async fn transition(conn: &mut PgConnection, user: &User, data: &Data
         .bind(id)
         .fetch_one(&mut *conn)
         .await?;
+        if status == "published" {
+            let info: Data =
+                scalar("SELECT to_jsonb(cat) FROM category_paths cat WHERE slug=$1 AND enabled")
+                    .bind(item.text("category"))
+                    .fetch_optional(&mut *conn)
+                    .await?
+                    .ok_or_else(|| bad("Недоступная категория"))?;
+            forms::required(
+                &info,
+                &item,
+                &item["attrs"],
+                !item["media"][0].is_null() || !item["demo_photo"].is_null(),
+            )?;
+        }
         if status == "published"
             && let Some(company) = item.number("company")
         {
@@ -470,8 +489,12 @@ pub(super) async fn transition(conn: &mut PgConnection, user: &User, data: &Data
         query("INSERT INTO alerts(uid,body,link)
             SELECT DISTINCT searches.uid,'Новое предложение: '||item.title,'/offer/'||item.id
             FROM searches CROSS JOIN public_offers item JOIN listings source ON source.id=item.id WHERE item.id=$1
-            AND (searches.make_key='' OR searches.make_key=source.make_key)
-            AND (searches.model_key='' OR searches.model_key=source.model_key)
+            AND (((searches.make_key='' OR searches.make_key=source.make_key)
+              AND (searches.model_key='' OR searches.model_key=source.model_key)
+              AND (coalesce(filters->>'f_Поколение','')='' OR filters->>'f_Поколение'=item.attrs->>'Поколение'))
+              OR (filters->>'alt_make_key'=source.make_key
+              AND (filters->>'alt_model_key'='' OR filters->>'alt_model_key'=source.model_key)
+              AND (coalesce(filters->>'alt_generation','')='' OR filters->>'alt_generation'=item.attrs->>'Поколение')))
             AND (coalesce(filters->>'category','')='' OR item.category IN (SELECT category_tree(filters->>'category')))
             AND (coalesce(filters->>'city','')='' OR lower(filters->>'city')=lower(item.city))
             AND (coalesce(filters->>'seller_type','')='' OR filters->>'seller_type'=item.seller_type)
@@ -480,6 +503,9 @@ pub(super) async fn transition(conn: &mut PgConnection, user: &User, data: &Data
             AND (filters->>'start' IS NULL OR item.year>=(filters->>'start')::int)
             AND (filters->>'end' IS NULL OR item.year<=(filters->>'end')::int)
             AND (filters->>'mileage' IS NULL OR item.km<=(filters->>'mileage')::int)
+            AND (filters->>'km_min' IS NULL OR item.km>=(filters->>'km_min')::int)
+            AND (coalesce(filters->>'photo','')<>'on' OR item.demo_photo IS NOT NULL OR cardinality(item.media)>0)
+            AND matches_ranges(item.attrs,filters)
             AND (filters->>'vehicle' IS NULL OR EXISTS(SELECT FROM fitment part WHERE listing=item.id AND model_id=(filters->>'vehicle')::int
                  AND fits_vehicle(part,(filters->>'vehicle_year')::int,filters->>'fits_axle',filters->>'fits_engine')))
             AND (filters->>'radius_km' IS NULL OR (item.lat IS NOT NULL AND item.lon IS NOT NULL
@@ -488,7 +514,7 @@ pub(super) async fn transition(conn: &mut PgConnection, user: &User, data: &Data
                     + cos(radians((filters->>'center_lat')::float8)) * cos(radians(item.lat))
                     * power(sin(radians(item.lon - (filters->>'center_lon')::float8) / 2.0), 2)
                 ))) <= (filters->>'radius_km')::float8))
-            AND NOT EXISTS(SELECT FROM jsonb_each_text(filters) entry WHERE left(entry.key,2)='f_' AND entry.value<>'' AND (item.attrs->>substr(entry.key,3)) IS DISTINCT FROM entry.value)")
+            AND NOT EXISTS(SELECT FROM jsonb_each_text(filters) entry WHERE left(entry.key,2)='f_' AND entry.key<>'f_Поколение' AND entry.value<>'' AND (item.attrs->>substr(entry.key,3)) IS DISTINCT FROM entry.value)")
             .bind(id).execute(&mut *conn).await?;
     }
     snapshot(conn, user.id, id).await?;
@@ -572,9 +598,14 @@ pub(super) async fn command(app: &App, user: &User, action: &str, data: &Data) -
             if let Some(map) = filters.as_object_mut() {
                 map.retain(|key, value| {
                     (key.starts_with("f_")
+                        || key.starts_with("lo_")
+                        || key.starts_with("hi_")
                         || matches!(
                             key.as_str(),
                             "q" | "make"
+                                | "alt_make"
+                                | "alt_model"
+                                | "alt_generation"
                                 | "model"
                                 | "category"
                                 | "seller_type"
@@ -583,6 +614,8 @@ pub(super) async fn command(app: &App, user: &User, action: &str, data: &Data) -
                                 | "from"
                                 | "to"
                                 | "km"
+                                | "km_min"
+                                | "photo"
                                 | "city"
                                 | "fits"
                                 | "fits_year"
@@ -595,6 +628,16 @@ pub(super) async fn command(app: &App, user: &User, action: &str, data: &Data) -
                         && !value.is_null()
                         && value != ""
                 });
+            }
+            for (key, bound) in catalog::ranges(&filters)?.as_object().unwrap() {
+                filters[key] = bound.clone();
+            }
+            if filters.flag("photo") {
+                filters["photo"] = json!("on");
+            }
+            if !filters.text("alt_make").is_empty() {
+                filters["alt_make_key"] = json!(catalog::normalize(filters.text("alt_make")));
+                filters["alt_model_key"] = json!(catalog::normalize(filters.text("alt_model")));
             }
             filters["term"] = json!(
                 catalog::normalize(filters.text("q"))

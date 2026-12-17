@@ -98,7 +98,7 @@ async fn dashboard(app: &App, user: &User) -> Result<Data> {
         (
             "categories",
             "categories",
-            "SELECT to_jsonb(cat) || jsonb_build_object('path',tree.path,'titles',tree.titles)
+            "SELECT to_jsonb(cat) || jsonb_build_object('path',tree.path,'titles',tree.titles,'effective',to_jsonb(tree))
              FROM categories cat LEFT JOIN category_paths tree USING(slug) ORDER BY tree.positions,cat.slug",
         ),
         ("ads", "ads", "SELECT to_jsonb(ad) FROM ads ad ORDER BY id"),
@@ -112,7 +112,15 @@ async fn dashboard(app: &App, user: &User) -> Result<Data> {
     for (key, perm, sql) in sections.drain(..) {
         if user.has_perm(perm) {
             has_any = true;
-            let rows: Vec<Data> = scalar(sql).fetch_all(db).await?;
+            let mut rows: Vec<Data> = scalar(sql).fetch_all(db).await?;
+            if key == "categories" {
+                for row in &mut rows {
+                    let effective = row.as_object_mut().unwrap().remove("effective").unwrap();
+                    row["controls"] = json!(forms::controls(&effective));
+                    row["inherited"] = effective["form_settings"].clone();
+                    row["rules"] = effective["field_rules"].clone();
+                }
+            }
             result[key] = json!(rows);
         }
     }
@@ -328,7 +336,8 @@ pub(super) async fn command(app: &App, user: &User, action: &str, data: &Data) -
                 .ok_or_else(|| bad("Нужен JSON-объект полей"))?;
             if fields.len() > 50
                 || fields.iter().any(|(name, field)| {
-                    name.len() > 100
+                    name.trim().is_empty()
+                        || name.len() > 100
                         || !(field == "number"
                             || field == "text"
                             || field
@@ -368,10 +377,14 @@ pub(super) async fn command(app: &App, user: &User, action: &str, data: &Data) -
             if !field_rules.is_object() {
                 return Err(bad("field_rules должен быть JSON-объектом"));
             }
+            let settings = item.get("form_settings");
+            if settings.is_some_and(|value| !value.is_object()) {
+                return Err(bad("Проверьте настройки формы"));
+            }
             query(
-                "INSERT INTO categories(slug,title,fields,active_limit,period_limit,vehicle,enabled,parent_slug,field_rules)
-                 VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9)
-                 ON CONFLICT(slug) DO UPDATE SET title=$2,fields=$3,active_limit=$4,period_limit=$5,vehicle=$6,enabled=$7,parent_slug=$8,field_rules=$9",
+                "INSERT INTO categories(slug,title,fields,active_limit,period_limit,vehicle,enabled,parent_slug,field_rules,form_settings)
+                 VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,coalesce($10,'{}'::jsonb))
+                 ON CONFLICT(slug) DO UPDATE SET title=$2,fields=$3,active_limit=$4,period_limit=$5,vehicle=$6,enabled=$7,parent_slug=$8,field_rules=$9,form_settings=coalesce($10,categories.form_settings)",
             )
             .bind(item_slug)
             .bind(item.required("title", 70)?)
@@ -382,6 +395,7 @@ pub(super) async fn command(app: &App, user: &User, action: &str, data: &Data) -
             .bind(item.flag("enabled") || (import && item.get("enabled").is_none()))
             .bind(parent_slug)
             .bind(field_rules)
+            .bind(settings)
             .execute(&mut *tx)
             .await?;
         }
@@ -411,6 +425,14 @@ pub(super) async fn command(app: &App, user: &User, action: &str, data: &Data) -
             return Err(bad(&format!(
                 "Сначала перенесите объявления из категории {code}: изменится тип товара"
             )));
+        }
+        let categories: Vec<Data> =
+            scalar("SELECT to_jsonb(cat) FROM category_paths cat WHERE path && $1::text[]")
+                .bind(seen.into_iter().collect::<Vec<_>>())
+                .fetch_all(&mut *tx)
+                .await?;
+        for info in categories {
+            forms::validate(&info)?;
         }
         if !import {
             log(&mut tx, user.id, action, slug(data)?).await?;

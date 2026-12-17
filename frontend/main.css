@@ -253,6 +253,7 @@ header nav {
 }
 
 .logo {
+  flex: none;
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -322,6 +323,11 @@ footer a:hover {
 
 .profile {
   margin-inline-start: 2px;
+}
+
+.profile,
+.navlink[data-city] {
+  min-width: 44px;
 }
 
 .profile span,
@@ -426,6 +432,12 @@ header .accent:hover {
   position: absolute;
   inset: 0 0 0 23%;
   z-index: -1;
+  opacity: 0;
+  transition: opacity 360ms var(--ease-out);
+}
+
+.panorama.current {
+  opacity: 1;
 }
 
 .panorama img {
@@ -489,7 +501,11 @@ header .accent:hover {
 }
 
 .hero h1 span {
+  display: inline-block;
   color: var(--lime);
+  transform: skewX(-9deg);
+  transform-origin: left center;
+  padding-inline-start: 0.04em;
 }
 
 .slide-control,
@@ -518,13 +534,13 @@ header .accent:hover {
   height: 3px;
   border-radius: 2px;
   background: rgba(255, 255, 255, 0.28);
-  transition-property: background-color;
-  transition-duration: 240ms;
+  transform: scaleX(0.65);
+  transition: background-color 240ms, transform 240ms var(--ease-icon);
 }
 
-#progress i.current,
-#progress:not(:has(.current)) i:first-child {
+#progress i.current {
   background: var(--lime);
+  transform: scaleX(1);
 }
 
 .feature {
@@ -559,6 +575,11 @@ header .accent:hover {
   color: var(--lime);
   width: 16px;
   height: 16px;
+  transition: transform 200ms var(--ease-icon);
+}
+
+.feature:is(:hover, :focus-visible) .icon {
+  transform: translate(2px, -2px);
 }
 
 /* Main Content Area */
@@ -591,15 +612,43 @@ dialog {
     0 12px 32px -12px rgba(16, 20, 24, 0.08);
 }
 
+.category-bar {
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+  margin-block-end: 20px;
+}
+
+#browse {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  padding-inline: 10px;
+  white-space: nowrap;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  height: 44px;
+  margin-inline-start: 8px;
+  border-radius: var(--radius-sm);
+  color: var(--ink);
+  background: var(--canvas);
+}
+
+#browse:hover {
+  background: var(--soft);
+}
+
 .categories {
   position: relative;
+  flex: 1;
+  min-width: 0;
   display: flex;
   align-items: stretch;
   overflow-x: auto;
   scrollbar-width: none;
   gap: clamp(20px, 2vw, 36px);
-  border-bottom: 1px solid var(--line);
-  margin-block-end: 22px;
 }
 
 .categories::-webkit-scrollbar {
@@ -607,6 +656,7 @@ dialog {
 }
 
 .categories a {
+  flex: none;
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -616,6 +666,15 @@ dialog {
   color: var(--muted);
   font-size: 14px;
   font-weight: 700;
+}
+
+.category-bar:has(#browse:not([hidden])) .categories a.active {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+  height: auto;
+  min-height: 64px;
+  padding-block: 6px;
 }
 
 .categories .icon {
@@ -632,7 +691,7 @@ dialog {
   color: var(--ink);
 }
 
-.categories a.active::after {
+.categories a::after {
   content: '';
   position: absolute;
   inset-block-end: 0;
@@ -640,6 +699,13 @@ dialog {
   height: 3px;
   background: #8cc91c;
   border-radius: 3px 3px 0 0;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 180ms var(--ease-icon);
+}
+
+.categories a:is(.active, :hover, :focus-visible)::after {
+  transform: scaleX(1);
 }
 
 .bar {
@@ -649,11 +715,67 @@ dialog {
   align-items: end;
 }
 
+.search-actions {
+  display: contents;
+}
+
+.bar label {
+  position: relative;
+  gap: 0;
+}
+
+.bar label span {
+  position: absolute;
+  inset: 8px 14px auto;
+  color: var(--muted);
+  font-size: var(--text-xs);
+  line-height: 1.2;
+  pointer-events: none;
+}
+
+.bar label:focus-within span {
+  color: var(--focus-ring);
+}
+
+.bar label input {
+  padding-block: 24px 6px;
+  line-height: 1.35;
+}
+
+.bar input[type='number'] {
+  appearance: textfield;
+}
+
+.bar input::-webkit-inner-spin-button {
+  appearance: none;
+}
+
 .bar .button,
 .bar .ghost,
-.bar input,
-.bar select {
-  min-height: 52px;
+.bar label input {
+  min-height: 56px;
+}
+
+.bar .accent,
+.filter-actions .accent {
+  font-variant-numeric: tabular-nums;
+}
+
+#tire-calc-btn {
+  margin-block-start: 12px;
+}
+
+#finder > .row {
+  margin-block-end: 16px;
+  align-items: end;
+}
+
+.bar .accent .icon {
+  transition: transform 200ms var(--ease-icon);
+}
+
+.bar .accent:is(:hover, :focus-visible) .icon {
+  transform: rotate(-12deg) scale(1.08);
 }
 
 .bar .ghost {
@@ -782,13 +904,21 @@ input[type='radio'] {
 }
 
 .results-head h2 {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
   margin: 0;
 }
 
 .results-head small {
-  font-size: 0.65em;
-  color: var(--muted);
-  margin-inline-start: 6px;
+  padding: 4px 9px;
+  color: var(--ink);
+  background: #e1f5b8;
+  border-radius: 8px;
+  font-size: var(--text-sm);
+  font-weight: 800;
+  letter-spacing: normal;
   font-variant-numeric: tabular-nums;
 }
 
@@ -811,13 +941,38 @@ input[type='radio'] {
   color: var(--muted);
 }
 
+.view-mode {
+  position: relative;
+  isolation: isolate;
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  box-shadow: var(--shadow-border);
+}
+
+.view-mode::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 44px;
+  background: var(--ink);
+  border-radius: inherit;
+  z-index: -1;
+  transition: transform 200ms var(--ease-icon);
+}
+
+.view-mode:has([data-view='list'][aria-pressed='true'])::before {
+  transform: translateX(52px);
+}
+
 .view-mode button.ghost {
   width: 44px;
   padding: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--muted);
 }
 
 .view-mode [aria-pressed='true'].ghost {
-  background: var(--ink);
   color: var(--lime);
 }
 
@@ -842,6 +997,8 @@ input[type='radio'] {
 .card {
   position: relative;
   overflow: hidden;
+  display: flex;
+  flex-direction: column;
   transition-property: transform, box-shadow;
   transition-duration: 220ms;
   transition-timing-function: var(--ease-out);
@@ -865,6 +1022,7 @@ input[type='radio'] {
 
 .shot {
   display: block;
+  flex: none;
   aspect-ratio: 1.48;
   overflow: hidden;
   position: relative;
@@ -947,7 +1105,9 @@ button.compare:hover {
 }
 
 .card-info {
-  display: block;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
   min-width: 0;
   overflow-wrap: anywhere;
   padding: 16px 18px 18px;
@@ -983,7 +1143,8 @@ small,
 }
 
 .city {
-  margin-block-start: 14px;
+  margin-block-start: auto;
+  padding-block-start: 14px;
   padding-inline-end: 34px;
   display: flex;
   align-items: center;
@@ -1016,7 +1177,7 @@ small,
 }
 
 .list-view .card-info {
-  padding: 24px 64px 24px 24px;
+  padding: 24px;
 }
 
 .list-view .heart {
@@ -1259,10 +1420,33 @@ dialog h2:first-child {
 }
 
 .detail .seller {
-  margin-block-end: 4px;
   min-height: 44px;
   white-space: normal;
   overflow-wrap: anywhere;
+}
+
+#actions {
+  margin: 8px 0 0;
+  padding: 0;
+  border: 0;
+  gap: 12px;
+}
+
+#report {
+  min-height: 44px;
+  justify-self: start;
+}
+
+.compatibility {
+  margin-block-start: 16px;
+}
+
+.compatibility .item {
+  padding-block: 8px;
+}
+
+.compatibility p {
+  margin-block-start: 2px;
 }
 
 .crumb {
@@ -1281,6 +1465,17 @@ dialog h2:first-child {
   min-width: 44px;
   min-height: 44px;
   max-width: 100%;
+}
+
+.crumb a::after {
+  content: '';
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-block-start: 1.5px solid;
+  border-inline-end: 1.5px solid;
+  transform: rotate(45deg);
+  margin-inline: 8px 2px;
 }
 
 summary {
@@ -1408,10 +1603,6 @@ dt {
 dd {
   font-weight: 700;
   font-variant-numeric: tabular-nums;
-}
-
-#actions {
-  margin-block-start: 18px;
 }
 
 /* Workspace / Admin Sidebar Layout */
@@ -2216,6 +2407,18 @@ dialog.extra {
   }
 }
 
+@media (800px < width <= 950px) {
+  #city {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+  }
+  .navlink[data-city] {
+    flex: 0 0 44px;
+  }
+}
+
 /* === Mobile Breakpoint (<= 800px) === */
 @media (max-width: 800px) {
   :root {
@@ -2397,7 +2600,10 @@ dialog.extra {
   .categories a {
     height: 52px;
   }
-  .categories {
+  .category-bar:has(#browse:not([hidden])) .categories a.active {
+    min-height: 52px;
+  }
+  .category-bar {
     margin-block-end: 16px;
   }
   .finder {
@@ -2405,12 +2611,6 @@ dialog.extra {
   }
   .bar {
     gap: 10px;
-  }
-  .bar .button,
-  .bar .ghost,
-  .bar input,
-  .bar select {
-    min-height: 48px;
   }
   .home main {
     margin-block-start: -44px;
@@ -2458,7 +2658,7 @@ dialog.extra {
     padding-block-start: 24px;
   }
   .hero h1 {
-    font-size: 34px;
+    font-size: clamp(34px, 9.5vw, 42px);
     line-height: 1.08;
     margin: 12px 0 18px;
   }
@@ -2473,14 +2673,9 @@ dialog.extra {
     object-position: 50% 64%;
   }
   .panorama::after {
-    background: linear-gradient(
-      180deg,
-      #101418 0%,
-      #101418a8 20%,
-      transparent 46%,
-      transparent 62%,
-      #101418 94%
-    );
+    background:
+      radial-gradient(ellipse 85% 45% at 10% 12%, #101418d9 0%, transparent 100%),
+      linear-gradient(180deg, #101418, #10141888 26%, transparent 46% 62%, #101418 94%);
   }
   .slide-control {
     position: absolute;
@@ -2499,8 +2694,9 @@ dialog.extra {
     width: 14px;
   }
 
-  .categories {
-    gap: 16px;
+  .categories:not(:has(.active)) + #browse {
+    width: 100%;
+    margin: 4px 0;
   }
   .categories a {
     font-size: 13px;
@@ -2514,6 +2710,21 @@ dialog.extra {
   .bar {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
+  }
+  .search-actions {
+    display: flex;
+    gap: 10px;
+    grid-column: 1 / -1;
+  }
+  #expand {
+    flex: 0 0 56px;
+    padding: 0;
+  }
+  #expand span {
+    display: none;
+  }
+  .bar .accent {
+    flex: 1;
   }
   .formgrid,
   .columns {
@@ -2592,7 +2803,7 @@ dialog.extra {
     font-size: 12px;
   }
   .city {
-    margin-block-start: 10px;
+    padding-block-start: 10px;
     padding-inline-end: 34px;
   }
   button.compare {
@@ -2749,6 +2960,13 @@ dialog.extra {
 }
 
 @media (max-width: 374px) {
+  .categories:has(.active) + #browse span,
+  .profile .icon {
+    display: none;
+  }
+  .categories:has(.active) + #browse {
+    flex-basis: 44px;
+  }
   .sorting {
     flex-basis: 100%;
   }

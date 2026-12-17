@@ -39,11 +39,52 @@ def member(page,**fields):
     assert response.ok,response.text()
 
 
+def stable_layout(page):
+    pending=[]
+    page.route('**/api/init',pending.append)
+    for path,ready in [('/', '#expand'),('/search?category=cars&make=BMW&sort=low&city=Москва', '#expand'),('/offer/10', '#reserve')]:
+        with page.expect_request('**/api/init'):
+            page.goto(origin+path)
+        page.evaluate('document.fonts.ready')
+        assert page.locator(ready).is_disabled()
+        if path.startswith('/search'):
+            params=page.locator('#finder').evaluate('form => Object.fromEntries(new FormData(form))')
+            assert params['city']=='Москва' and params['sort']=='low'
+            page.fill('.bar [name=model]', 'M5')
+        cards=page.locator('section.cards').first
+        top=cards.bounding_box()['y']
+        pending.pop().continue_()
+        page.wait_for_selector(ready+':enabled')
+        assert abs(cards.bounding_box()['y']-top)<1,path
+        if path.startswith('/search'):
+            assert page.input_value('.bar [name=model]')=='M5'
+            assert page.input_value('#finder [name=city]')=='Москва'
+            assert page.input_value('#sort select')=='low'
+    page.unroute('**/api/init')
+
+
+def responsive_header(page):
+    visit(page,'/','#expand:enabled')
+    page.evaluate('''() => {
+        document.querySelector('#city').textContent='Петропавловск-Камчатский'
+        document.querySelector('#username').textContent='Очень длинное имя покупателя'
+    }''')
+    for width in [320,390,801,820,1024,1440,390]:
+        page.set_viewport_size({'width':width,'height':844})
+        page.evaluate('new Promise(done => requestAnimationFrame(() => requestAnimationFrame(() => done())))')
+        for selector in ['header nav','.logo','.categories']:
+            assert page.locator(selector).evaluate('el => el.scrollWidth <= el.clientWidth + 1'),(selector,width)
+        assert page.locator('.categories .active').is_visible()
+        assert page.locator('#browse').is_visible()==(width!=1440)
+        assert page.evaluate('document.documentElement.scrollWidth === innerWidth')
+    assert page.locator('.categories a:visible').count()==1
+
+
 def storefront(page):
     visit(page,'/','#finder')
     assert page.locator('.finder .categories').count()==1
     assert page.locator('.hero .feature:visible').count()==1
-    assert page.locator('.hero .panorama:visible img').evaluate('async image => { await image.decode(); return image.naturalWidth > 0 }')
+    assert page.locator('.hero .panorama.current img').evaluate('async image => { await image.decode(); return image.naturalWidth > 0 }')
     assert page.locator('.finder').evaluate('node => getComputedStyle(node).backgroundColor')=='rgb(255, 255, 255)'
     assert page.locator('.bar .accent').evaluate('node => getComputedStyle(node).backgroundColor')=='rgb(193, 250, 74)'
     hero=page.locator('.hero').bounding_box()
@@ -59,6 +100,11 @@ def storefront(page):
 with sync_playwright() as runner:
     exe=os.environ.get('PLAYWRIGHT_CHROMIUM') or (None if os.path.exists(runner.chromium.executable_path) else shutil.which('chromium'))
     browser=runner.chromium.launch(executable_path=exe,args=['--no-sandbox'])
+    guest=browser.new_page(viewport={'width':390,'height':844},reduced_motion='reduce')
+    guest.set_default_timeout(5000)
+    stable_layout(guest)
+    responsive_header(guest)
+    guest.close()
     phone=login(browser,'70000000009')
     phone.click('#sections')
     phone.click('.mobile-menu-list [href="/account?tab=garage"]')
@@ -67,15 +113,22 @@ with sync_playwright() as runner:
     assert 'Мой гараж' in phone.inner_text('#sections')
     storefront(phone)
     first=phone.locator('.feature:visible').get_attribute('href')
-    first_photo=phone.locator('.panorama:visible img').get_attribute('src')
+    first_photo=phone.locator('.panorama.current img').get_attribute('src')
     phone.click('[data-slide="1"]')
     assert phone.inner_text('#position')=='02'
     assert first!=phone.locator('.feature:visible').get_attribute('href')
-    assert first_photo!=phone.locator('.panorama:visible img').get_attribute('src')
+    assert first_photo!=phone.locator('.panorama.current img').get_attribute('src')
     phone.locator('.feature:visible').press('ArrowLeft')
     assert phone.locator('.feature:focus').get_attribute('href')==first
-    assert phone.locator('.panorama:visible img').get_attribute('src')==first_photo
-    assert phone.locator('#expand').bounding_box()['width']==phone.locator('.bar').bounding_box()['width']
+    assert phone.locator('.panorama.current img').get_attribute('src')==first_photo
+    phone.click('#browse')
+    assert phone.locator('.mobile-menu-list a').count()==phone.locator('.categories a').count()
+    assert phone.locator('.mobile-menu-list [aria-current]').get_attribute('href')=='/category/cars'
+    phone.keyboard.press('Escape')
+    phone.wait_for_selector('#browse:focus')
+    filters=phone.locator('#expand').bounding_box()
+    search=phone.locator('.bar .accent').bounding_box()
+    assert filters['y']==search['y'] and search['x']>=filters['x']+filters['width']+8
     phone.click('[data-view=list]')
     assert phone.locator('.cards.list-view').count()==1
     phone.click('[data-view=grid]')

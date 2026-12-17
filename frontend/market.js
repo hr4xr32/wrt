@@ -1,4 +1,4 @@
-/** Public discovery, item galleries, vendor pages, maps and buyer actions. */
+/** app.js starts storefront navigation before loading account-specific filters and buyer actions. */
 import { versions } from './versions.js'
 import {
   find,
@@ -70,9 +70,11 @@ function carousel() {
   let index = 0
   function change(step) {
     const focused = links[index] === document.activeElement
-    slides[index].hidden = links[index].hidden = true
+    slides[index].classList.remove('current')
+    links[index].hidden = true
     index = (index + step + slides.length) % slides.length
-    slides[index].hidden = links[index].hidden = false
+    slides[index].classList.add('current')
+    links[index].hidden = false
     if (focused) links[index].focus({ preventScroll: true })
     find('#position').textContent = `0${index + 1}`
     all('#progress i').forEach((dot, position) => dot.classList.toggle('current', position === index))
@@ -112,31 +114,69 @@ export function suggest(root) {
   )
   on('[name=make],[name=model]', 'focus', lookup, root)
 }
-export function market() {
+export function storefront() {
   if (page.mode === 'home') carousel()
+  const filters = page.filters
+  const city = find('#city')
+  city.textContent = filters.city || 'Вся Россия'
+  city.parentElement.title = `Выбрать город: ${city.textContent}`
+  find('#sort a').href = path('/map', filters)
+  const categories = find('.categories')
+  const active = find('[aria-current]', categories)
+  const sections = all('a', categories)
+  const browse = find('#browse')
+  function fitCategories() {
+    const compact = matchMedia('(max-width: 580px)').matches
+    sections.forEach(link => { link.hidden = compact && link !== active })
+    browse.hidden = !compact && categories.scrollWidth <= categories.parentElement.clientWidth
+    if (compact || browse.hidden) return
+    const gap = parseFloat(getComputedStyle(categories).columnGap)
+    let space = categories.clientWidth - (active ? active.offsetWidth + gap : 0)
+    const overflow = sections.filter(link => {
+      if (link === active) return false
+      if (link.offsetWidth > space) return true
+      space -= link.offsetWidth + gap
+      return false
+    })
+    overflow.forEach(link => { link.hidden = true })
+  }
+  const resize = new ResizeObserver(fitCategories)
+  resize.observe(categories.parentElement)
+  document.fonts.ready.then(fitCategories)
+  click('#browse', () => {
+    const links = sections.map(link =>
+      `<a href="${esc(link.getAttribute('href'))}" ${link === active ? 'aria-current="page"' : ''}>${find('svg', link).outerHTML}<span>${esc(link.textContent)}</span>${icon('right')}</a>`)
+    modal('Все категории', `<nav class="mobile-menu-list">${links.join('')}</nav>`)
+  })
+  function layout(mode) {
+    find('.cards').classList.toggle('list-view', mode === 'list')
+    all('[data-view]').forEach(node => node.setAttribute('aria-pressed', String(node.dataset.view === mode)))
+  }
+  layout(localStorage.getItem('layout') === 'list' ? 'list' : 'grid')
+  click('[data-view]', node => { layout(node.dataset.view); localStorage.setItem('layout', node.dataset.view) })
+  const selected = Object.entries(filters).filter(([key, value]) => value && !['category','sort','offset','lat','lon'].includes(key))
+  if (selected.length) {
+    const titles = {make:'Марка',model:'Модель',from:'Год от',to:'Год до',min:'Цена от',max:'Цена до',city:'Город',km:'Пробег до',fits:'Модель №',fits_year:'Год',fits_engine:'Мотор',fits_axle:'Ось',radius:'Радиус',q:'Поиск',seller_type:'Продавец'}
+    find('#filters').insertAdjacentHTML('beforeend', `<div class="row applied">${selected.map(([key,value]) => {
+      const rest = {...filters, offset:'', [key]:''}
+      if (key === 'fits') Object.assign(rest,{fits_year:'', fits_axle:'', fits_engine:''})
+      const label = `${titles[key] || key.replace(/^f_/, '')}: ${roles[value] || ({front:'передняя',rear:'задняя',all:'все'})[value] || value}`
+      return `<a class="chip" aria-label="Убрать ${esc(label)}" href="${esc(path('/search', rest))}">${esc(label)} ${icon('close')}</a>`
+    }).join('')}</div>`)
+  }
+}
+
+export function market() {
+  all('#finder [data-fallback]').forEach(node => node.remove())
   const filters = page.filters,
     cat = category(filters.category),
     transport = cat?.vehicle
-  find('#city').textContent = filters.city || 'Вся Россия'
-  const active = all('[data-cat]').find((node) => node.dataset.cat === (cat?.root_slug || filters.category))
-  if (active) {
-    active.classList.add('active')
-    active.setAttribute('aria-current', 'page')
-    active.parentElement.scrollLeft = Math.max(0, active.offsetLeft - 4)
-  }
-  const field = (key, title, type = 'text') =>
-    `<label>${title}<input type="${type}" ${type === 'number' ? 'min="0" inputmode="numeric"' : ''} name="${key}" placeholder="${type === 'number' ? 'Не важно' : key === 'q' ? 'По названию' : 'Все'}" value="${esc(filters[key])}"></label>`
   const fitFilters = filters.fits ? input('fits_year', 'Год автомобиля', filters.fits_year, 'number', 'min="1885" max="2030"') + input('fits_engine', 'Двигатель автомобиля', filters.fits_engine) + select('fits_axle', 'Ось', {front:'Передняя',rear:'Задняя',all:'Все оси'}, filters.fits_axle, 'Любая') : ''
-  find('#filters').innerHTML =
-    `<form id="finder"><input type="hidden" name="category" value="${esc(filters.category)}"><div class="bar">${field('make', transport ? 'Марка' : 'Бренд')}${field('model', 'Модель')}${field('max', 'Цена до, ₽', 'number')}${transport ? field('from', 'Год от', 'number') : field('q', 'Поиск')}${button(icon('sliders') + 'Все фильтры', 'id="expand" aria-haspopup="dialog"')}${submit(icon('search') + '<span>Найти</span>')}</div>
- <dialog class="extra" aria-label="Все фильтры"><div class="row"> <h2 class="grow">Все фильтры</h2>${button(icon('close'), 'aria-label="Закрыть фильтры"','filter-close')}</div><div class="columns">${fitFilters}${transport ? input('q', 'Название, индекс, описание', filters.q) : ''}${input('city', 'Город', filters.city)}${input('min', 'Цена от, ₽', filters.min, 'number','min="0"')}${transport ? input('to', 'Год до', filters.to, 'number','min="0"') + input('km', 'Пробег до, км', filters.km, 'number','min="0"') : ''}${select('seller_type', 'Продавец', roles, filters.seller_type, 'Все')}${specs(cat, filters)}</div><div class="row filter-actions"><a class="ghost" href="/category/${esc(cat?.slug || 'cars')}">Сбросить</a>${button(icon('heart') + 'Сохранить поиск', 'id="save-search"')}${submit('<span>Применить</span>')}</div></dialog></form>`
+  find('#finder').insertAdjacentHTML('beforeend', `<dialog class="extra" aria-label="Все фильтры"><div class="row"> <h2 class="grow">Все фильтры</h2>${button(icon('close'), 'aria-label="Закрыть фильтры"','filter-close')}</div><div class="columns">${fitFilters}${transport ? input('q', 'Название, индекс, описание', filters.q) : ''}${input('city', 'Город', filters.city)}${input('min', 'Цена от, ₽', filters.min, 'number','min="0"')}${transport ? input('to', 'Год до', filters.to, 'number','min="0"') + input('km', 'Пробег до, км', filters.km, 'number','min="0"') : ''}${select('seller_type', 'Продавец', roles, filters.seller_type, 'Все')}${specs(cat, filters)}</div><div class="row filter-actions"><a class="ghost" href="/category/${esc(cat?.slug || 'cars')}">Сбросить</a>${button(icon('heart') + 'Сохранить поиск', 'id="save-search"')}${submit('<span>Применить</span>')}</div></dialog>`)
+  find('#expand').disabled = false
   suggest(find('#finder'))
   applyFieldRules(find('#finder'), cat, 'f_')
   if (cat?.root_slug === 'tires') {
-    find('#finder').insertAdjacentHTML(
-      'afterend',
-      `<div class="row" style="margin-top:8px">${button('Шинно-дисковый калькулятор (PCD / ET / DIA)', 'id="tire-calc-btn"', 'chip')}</div>`,
-    )
     click('#tire-calc-btn', () => {
       modal(
         'Шинно-дисковый калькулятор',
@@ -192,15 +232,6 @@ export function market() {
       'afterbegin',
       '<a class="ghost" href="/catalog">Подобрать по автомобилю</a>',
     )
-  find('#sort').innerHTML =
-    `<div class="sorting">${icon('sort')}${select('sort', '', { date: 'По дате', low: 'Сначала дешевле', high: 'Сначала дороже', popular: 'По популярности', km: 'По пробегу', smart: 'По актуальности' }, filters.sort || 'smart', '')}</div><a class="ghost" href="${esc(path('/map', filters))}">${icon('map')}<span>На карте</span></a><div class="view-mode">${button(icon('grid'), 'data-view="grid" aria-label="Плитка"')}${button(icon('list'), 'data-view="list" aria-label="Список"')}</div>`
-  find('[name=sort]').setAttribute('aria-label','Сортировка')
-  function layout(mode) {
-    find('.cards').classList.toggle('list-view', mode === 'list')
-    all('[data-view]').forEach(node => node.setAttribute('aria-pressed', String(node.dataset.view === mode)))
-  }
-  layout(localStorage.getItem('layout') === 'list' ? 'list' : 'grid')
-  click('[data-view]', node => { layout(node.dataset.view); localStorage.setItem('layout', node.dataset.view) })
   const query = () => {
     const data = { ...values(find('#finder')), sort: find('[name=sort]').value }
     if (!data.fits) for (const key of ['fits_year', 'fits_axle', 'fits_engine']) delete data[key]
@@ -235,16 +266,6 @@ export function market() {
       }
     }, 320)
   })
-  const selected = Object.entries(filters).filter(([key, value]) => value && !['category','sort','offset','lat','lon'].includes(key))
-  if (selected.length) {
-    const titles = {make:'Марка',model:'Модель',from:'Год от',to:'Год до',min:'Цена от',max:'Цена до',city:'Город',km:'Пробег до',fits:'Модель №',fits_year:'Год',fits_engine:'Мотор',fits_axle:'Ось',radius:'Радиус',q:'Поиск',seller_type:'Продавец'}
-    find('#filters').insertAdjacentHTML('beforeend', `<div class="row applied">${selected.map(([key,value]) => {
-      const rest = {...filters, offset:'', [key]:''}
-      if (key === 'fits') Object.assign(rest,{fits_year:'', fits_axle:'', fits_engine:''})
-      const label = `${titles[key] || key.replace(/^f_/, '')}: ${roles[value] || ({front:'передняя',rear:'задняя',all:'все'})[value] || value}`
-      return `<a class="chip" aria-label="Убрать ${esc(label)}" href="${esc(path('/search', rest))}">${esc(label)} ${icon('close')}</a>`
-    }).join('')}</div>`)
-  }
   form('#finder', () => {
     const url = path('/search', query())
     const history = JSON.parse(localStorage.getItem('queries') || '[]')
@@ -255,6 +276,7 @@ export function market() {
     location.assign(url)
   })
   on('[name=sort]', 'change', () => location.assign(path('/search', query())))
+  find('[name=sort]').disabled = false
   click('#save-search', async () => {
     if (!state.user) extra.close()
     if (!requireLogin()) return
@@ -336,29 +358,6 @@ export function propose() {
 export function offer() {
   const item = page.entry,
     id = item.id
-  find('#actions').innerHTML =
-    `<div class="stack">${button(icon('chat') + 'Написать продавцу', 'id="message"', 'button accent')}${button('Показать телефон', 'id="contact"', 'button')}${isProduct(item.category) ? button(`Заказать · в наличии ${item.stock}`, 'id="reserve"') : ''}<div class="row">${button(icon('heart') + 'Избранное', `data-mark="favorite" data-id="${id}"`, 'chip')}${button(icon('compare') + 'Сравнить', `data-mark="compare" data-id="${id}"`, 'chip')}</div><small>Проверяйте товар при встрече. Не сообщайте коды из SMS.</small>${button('Пожаловаться', 'id="report"', 'muted')}</div>`
-  if (isProduct(item.category)) {
-    api('compatibility', { listing: id })
-      .then((rows) => {
-        if (!rows?.length) return
-        const axleNames = { front: 'Передняя ось', rear: 'Задняя ось', all: 'Все оси' }
-        find('#actions').insertAdjacentHTML(
-          'afterend',
-          `<div class="panel stack"><h3>Применяемость (${rows.length})</h3>${rows
-            .map((r) => {
-              const bits = [
-                r.year_from || r.year_to ? `${r.year_from || ''}–${r.year_to || ''}` : '',
-                r.engine || '',
-                axleNames[r.axle] || '',
-              ].filter(Boolean)
-              return `<div class="item row"><b class="grow">${esc(r.make)} ${esc(r.model)}</b><span class="muted">${esc(bits.join(' · ') || 'Все модификации')}</span></div>`
-            })
-            .join('')}</div>`,
-        )
-      })
-      .catch(() => {})
-  }
   if (item.media.length || item.demo_photo) gallery(item)
   click('#contact', async (node) => {
     if (requireLogin()) node.textContent = '+' + (await api('contact', { id })).phone
@@ -416,6 +415,7 @@ export function offer() {
       else toast('Жалоба передана модератору')
     })
   })
+  find('#actions').disabled = false
 }
 export function company() {
   const item = page.entry,

@@ -30,9 +30,10 @@ dialog?.addEventListener('click', (event) => {
 
 async function start() {
   syncBottomNav()
+  if (find('#finder')) market.storefront()
   Object.assign(state, await api('init'))
   if (state.user) {
-    find('#username').textContent = state.user.name
+    find('#username').title = find('#username').textContent = state.user.name
     if (state.alerts.some((alert) => !alert.seen)) find('.profile').classList.add('unread')
   }
   click('[data-city]', market.city)

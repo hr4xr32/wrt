@@ -1,4 +1,7 @@
 {% macro icon(name) %}<svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#{{ name }}"/></svg>{% endmacro %}
+{% macro quick_field(name, label, placeholder, numeric=false) %}
+<label><span>{{label}}</span><input name="{{name}}" {% if numeric %}type="number" min="0" inputmode="numeric"{% else %}type="text"{% endif %} placeholder="{{placeholder}}" value="{{filters[name] or ''}}"></label>
+{% endmacro %}
 {% macro image(item,size='small') -%}
 {% if item.media %}/photo/{{item.media[0]}}/{{size}}{% elif item.demo_photo %}/assets/cars/{{item.demo_photo}}.webp{% else %}/assets/blank.svg{% endif %}
 {%- endmacro %}
@@ -26,17 +29,17 @@
 <a class="navlink profile" href="/account">{{icon('person')}}<span id="username">Войти</span></a><a href="/sell" class="button accent desktop">{{icon('plus')}}Подать объявление</a><button type="button" id="more" class="mobile navicon" aria-label="Меню" aria-haspopup="dialog">{{icon('menu')}}</button></nav></header>
 {% if mode=='home' %}
 <section class="hero" aria-label="Автомобили в продаже">
-  {% for item in slides %}<div class="panorama" {% if not loop.first %}hidden{% endif %}>
+  {% for item in slides %}<div class="panorama{% if loop.first %} current{% endif %}" aria-hidden="true">
     <img src="{{image(item,'large')}}" alt="" {% if loop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %}>
   </div>{% endfor %}
-  <div class="wrap hero-content"><div class="eyebrow"><span class="pulse" aria-hidden="true"></span> Автомаркет · Россия</div><h1>Найдите свой<br>автомобиль<span>.</span></h1>
+  <div class="wrap hero-content"><div class="eyebrow"><span class="pulse" aria-hidden="true"></span> Автомаркет · Россия</div><h1>Своя машина.<br><span>Свой ритм.</span></h1>
   {% if slides|length>1 %}<div class="slide-control">
     <button type="button" data-slide="-1" aria-label="Предыдущий автомобиль">{{icon('left')}}</button>
     <span id="progress" aria-hidden="true">{% for item in slides %}<i {% if loop.first %}class="current"{% endif %}></i>{% endfor %}</span>
     <button type="button" data-slide="1" aria-label="Следующий автомобиль">{{icon('right')}}</button>
     <span class="visually-hidden" aria-live="polite" aria-atomic="true">Слайд <span id="position">01</span> из {{slides|length}}</span>
   </div>{% endif %}
-  {% for item in slides %}<a class="feature" href="/offer/{{item.id}}" {% if not loop.first %}hidden{% endif %}><span>{% if item.promoted or item.highlighted %}Продвижение · {% endif %}{{item.title}}</span>{{icon('arrow')}}</a>
+  {% for item in slides %}<a class="feature" href="/offer/{{item.id}}" title="{{item.title}}" {% if not loop.first %}hidden{% endif %}><span>{% if item.promoted or item.highlighted %}Продвижение · {% endif %}{{item.title}}</span>{{icon('arrow')}}</a>
   {% else %}<a class="button accent" href="/catalog">Каталог моделей {{icon('arrow')}}</a>{% endfor %}
   </div>
 </section>
@@ -44,14 +47,14 @@
 <main id="main" class="wrap">
 {% if mode=='search' and selection %}
 <nav class="crumb" aria-label="Путь к разделу">
-  {% for crumb in selection.crumbs %}{% if loop.last %}<span aria-current="page">{{crumb.name}}</span>{% else %}<a href="{{crumb.path}}{% if not loop.first and branch_query %}?{{branch_query}}{% endif %}">{{crumb.name}}</a> / {% endif %}{% endfor %}
+  {% for crumb in selection.crumbs %}{% if loop.last %}<span aria-current="page">{{crumb.name}}</span>{% else %}<a href="{{crumb.path}}{% if not loop.first and branch_query %}?{{branch_query}}{% endif %}">{{crumb.name}}</a>{% endif %}{% endfor %}
 </nav>
 <h1>{{selection.heading}}</h1>
 {% if filtered %}<p><a class="chip" href="{{selection.path}}">Сбросить фильтры</a></p>
 {% elif results.count %}<p class="muted">Цена: {{selection.low|price}}{% if selection.high != selection.low %} – {{selection.high|price}}{% endif %} ₽</p>{% endif %}
 {% if selection.filters.city %}<p><a class="chip" href="{{selection.country}}">По всей России {{icon('arrow')}}</a></p>{% endif %}
 {% elif mode=='search' and current %}
-<nav class="crumb" aria-label="Путь к разделу"><a href="/">Главная</a> / {% for link in search_links %}<a href="{{link.path}}{% if branch_query %}?{{branch_query}}{% endif %}">{{link.name}}</a> / {% endfor %}<span aria-current="page">Поиск</span></nav>
+<nav class="crumb" aria-label="Путь к разделу"><a href="/">Главная</a>{% for link in search_links %}<a href="{{link.path}}{% if branch_query %}?{{branch_query}}{% endif %}">{{link.name}}</a>{% endfor %}<span aria-current="page">Поиск</span></nav>
 {% endif %}
 {% if mode in ['search','home'] and current %}
 {% for child in cats if child.parent_slug == current.slug %}
@@ -62,16 +65,70 @@
 {% endif %}
 {% if mode=='home' or mode=='search' %}
 <section class="finder" aria-label="Поиск и фильтры">
-<nav class="categories" aria-label="Категории">{% for cat in cats %}{% if not cat.parent_slug %}<a href="/category/{{cat.slug}}" data-cat="{{cat.slug}}">{{icon(cat.slug if cat.slug in ['cars','moto','commercial','special','parts','tires','services','water'] else 'grid')}}{{cat.title}}</a>{% endif %}{% endfor %}</nav>
-<div id="filters"></div></section>
-<div id="ads"></div><div class="results-head"><h2>{% if mode=='home' %}Свежие объявления{% else %}Результаты поиска{% endif %} <small>{{results.count}}</small></h2><div class="row" id="sort"></div></div>
+<div class="category-bar">
+  <nav class="categories" aria-label="Категории">{% for cat in cats if not cat.parent_slug %}
+    <a href="/category/{{cat.slug}}" data-cat="{{cat.slug}}" {% if current and cat.slug==current.root_slug %}class="active" aria-current="page"{% endif %}>{{icon(cat.slug if cat.slug in ['cars','moto','commercial','special','parts','tires','services','water'] else 'grid')}}{{cat.title}}</a>
+  {% endfor %}</nav>
+  <button type="button" id="browse" aria-label="Все категории" aria-haspopup="dialog" title="Все категории" hidden>{{icon('grid')}}<span>Все категории</span></button>
+</div>
+<div id="filters">
+  <form id="finder" action="/search" method="get">
+    <input type="hidden" name="category" value="{{filters.category or ''}}">
+    {% for key,value in filters|items if key not in ['category','make','model','max','offset',('from' if current and current.vehicle else 'q')] %}
+    <input type="hidden" data-fallback name="{{key}}" value="{{value}}">
+    {% endfor %}
+    <div class="bar">
+      {{quick_field('make', 'Марка' if current and current.vehicle else 'Бренд', 'Любая' if current and current.vehicle else 'Любой')}}
+      {{quick_field('model','Модель','Любая')}}
+      {{quick_field('max','Цена до, ₽','Без лимита',true)}}
+      {% if current and current.vehicle %}{{quick_field('from','Год от','Любой',true)}}{% else %}{{quick_field('q','Поиск','По названию')}}{% endif %}
+      <div class="search-actions">
+        <button type="button" class="ghost" id="expand" aria-label="Все фильтры" title="Все фильтры" aria-haspopup="dialog" disabled>{{icon('sliders')}}<span>Все фильтры</span></button>
+        <button class="button accent" type="submit">{{icon('search')}}<span aria-live="polite">Найти</span></button>
+      </div>
+    </div>
+  </form>
+  {% if current and current.root_slug=='tires' %}<button type="button" class="chip" id="tire-calc-btn">Шинно-дисковый калькулятор (PCD / ET / DIA)</button>{% endif %}
+</div></section>
+<div id="ads"></div><div class="results-head"><h2>{% if mode=='home' %}Сейчас в продаже{% else %}Результаты поиска{% endif %} <small>{{results.count|price}}</small></h2>
+  <div class="row" id="sort">
+    <div class="sorting">{{icon('sort')}}<select name="sort" aria-label="Сортировка" disabled>
+      {% for key,label in [('smart','По актуальности'),('date','По дате'),('low','Сначала дешевле'),('high','Сначала дороже'),('popular','По популярности'),('km','По пробегу')] %}<option value="{{key}}" {% if filters.sort==key %}selected{% endif %}>{{label}}</option>{% endfor %}
+    </select></div>
+    <a class="ghost" href="/map" title="На карте">{{icon('map')}}<span>На карте</span></a>
+    <div class="view-mode" role="group" aria-label="Вид объявлений">
+      <button type="button" class="ghost" data-view="grid" aria-pressed="true" title="Плитка" aria-label="Плитка">{{icon('grid')}}</button>
+      <button type="button" class="ghost" data-view="list" aria-pressed="false" title="Список" aria-label="Список">{{icon('list')}}</button>
+    </div>
+  </div>
+</div>
 {% elif mode=='offer' %}
-<nav class="crumb" aria-label="Путь к объявлению"><a href="/">Главная</a> / {% for link in offer_links %}<a href="{{link.path}}">{{link.name}}</a> / {% endfor %}<span aria-current="page">{{entry.title}}</span></nav>
+<nav class="crumb" aria-label="Путь к объявлению"><a href="/">Главная</a>{% for link in offer_links %}<a href="{{link.path}}">{{link.name}}</a>{% endfor %}<span aria-current="page">{{entry.title}}</span></nav>
 <div class="detail"><section><div class="gallery"><img src="{{image(entry,'large')}}" alt="{{entry.title}}"></div><div class="thumbnails"></div><div class="panel"><h2>Характеристики</h2><dl>{% if entry.year %}<dt>Год выпуска</dt><dd>{{entry.year}}</dd>{% endif %}{% if entry.km is not none %}<dt>Пробег</dt><dd>{{entry.km|price}} км</dd>{% endif %}{% for key,value in entry.attrs|items %}<dt>{{key}}</dt><dd>{{value}}</dd>{% endfor %}</dl><h2>Описание</h2><p class="prose">{{entry.description}}</p></div></section>
 <aside class="panel offer-summary"><div class="eyebrow">№ {{entry.id}} · {{entry.city}}</div><h1>{{entry.title}} {% if entry.year %}· {{entry.year}}{% endif %}</h1><h2 class="offer-price">{{entry.price|price}} ₽</h2>
 {% if entry.prices|length>1 %}<details class="prices"><summary>История цены · {% if entry.price < entry.prices[1].price %}снижение{% else %}повышение{% endif %}</summary>
 <ol>{% for point in entry.prices %}<li><time datetime="{{point.date}}">{{point.date[:10]}}</time> <b>{{point.price|price}} ₽</b></li>{% endfor %}</ol></details>{% endif %}
-{% if entry.promoted %}<p class="offer-badge"><span class="tag">Платное продвижение</span></p>{% endif %}{% if entry.highlighted %}<p class="offer-badge"><span class="tag">Выделенное объявление</span></p>{% endif %}<div class="offer-seller-block">{% if entry.company %}<a class="seller" href="/company/{{entry.company}}">{{entry.seller}} {{icon('arrow')}}</a>{% else %}<b class="seller">{{entry.seller}}</b>{% endif %}</div><div id="actions"></div></aside></div><h2>Похожие объявления</h2>
+{% if entry.promoted %}<p class="offer-badge"><span class="tag">Платное продвижение</span></p>{% endif %}{% if entry.highlighted %}<p class="offer-badge"><span class="tag">Выделенное объявление</span></p>{% endif %}<div class="offer-seller-block">{% if entry.company %}<a class="seller" href="/company/{{entry.company}}">{{entry.seller}} {{icon('arrow')}}</a>{% else %}<b class="seller">{{entry.seller}}</b>{% endif %}</div>
+<fieldset id="actions" class="stack" aria-label="Действия с объявлением" disabled>
+  <button type="button" class="button accent" id="message">{{icon('chat')}}Написать продавцу</button>
+  <button type="button" class="button" id="contact">Показать телефон</button>
+  {% if compatibility is not none %}<button type="button" class="ghost" id="reserve">Заказать · в наличии {{entry.stock}}</button>{% endif %}
+  <div class="row">
+    <button type="button" class="chip" data-mark="favorite" data-id="{{entry.id}}" aria-pressed="false">{{icon('heart')}}Избранное</button>
+    <button type="button" class="chip" data-mark="compare" data-id="{{entry.id}}" aria-pressed="false">{{icon('compare')}}Сравнить</button>
+  </div>
+  <small>Проверяйте товар при встрече. Не сообщайте коды из SMS.</small>
+  <button type="button" class="muted" id="report">Пожаловаться</button>
+</fieldset>
+{% if compatibility %}<section class="compatibility"><h3>Применяемость ({{compatibility|length}})</h3>
+  {% for model in compatibility %}<div class="item">
+    <b>{{model.make}} {{model.model}}</b>
+    <p class="muted">{% if model.year_from or model.year_to %}{{model.year_from or ''}}–{{model.year_to or ''}}{% endif %}
+      {% if model.engine %}{{model.engine}}{% endif %}
+      {% if model.axle=='front' %}Передняя ось{% elif model.axle=='rear' %}Задняя ось{% elif model.axle=='all' %}Все оси{% elif not (model.year_from or model.year_to or model.engine) %}Все модификации{% endif %}</p>
+  </div>{% endfor %}
+</section>{% endif %}
+</aside></div><h2>Похожие объявления</h2>
 {% elif mode=='company' %}<section class="panel"><div class="eyebrow">Организация · {{entry.id}}</div><h1>{{entry.name}}</h1><p class="prose">{{entry.profile.about}}</p><div id="company"></div></section><h2>В наличии</h2>
 {% elif mode=='page' %}<article class="panel narrow"><h1>{{entry.title}}</h1><div class="prose">{{entry.body}}</div></article>
 {% else %}<section id="screen"><div class="loading">Загрузка…</div></section>{% endif %}

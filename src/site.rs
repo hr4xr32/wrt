@@ -182,6 +182,7 @@ pub(super) async fn page(
     let mut schema = Data::Null;
     let mut selection = None;
     let mut offer_links = Vec::new();
+    let mut compatibility = None;
     let mut pager = Data::Null;
     let cats: Vec<Data> = scalar(
         "SELECT to_jsonb(cat)-'positions' FROM category_paths cat WHERE enabled ORDER BY positions",
@@ -263,7 +264,12 @@ pub(super) async fn page(
             .fetch_all(&app.db)
             .await?;
             entry["prices"] = json!(prices);
-            offer_links = landing::category_links(category(entry.text("category"))?);
+            let section = category(entry.text("category"))?;
+            if matches!(section.text("root_slug"), "parts" | "tires") {
+                compatibility =
+                    Some(listings::compatibility(&app, &json!({"listing": id}), None).await?);
+            }
+            offer_links = landing::category_links(section);
             offer_links.extend(landing::offer_links(&entry, city_key));
             query("UPDATE listings SET views=views+1 WHERE id=$1")
                 .bind(id)
@@ -373,7 +379,7 @@ pub(super) async fn page(
         .unwrap()
         .render(context! {
             mode, entry, results, title, description, indexed, canonical, cats, menu, payload, slides,
-            selection, offer_links, pager, site_name, metrika, current, search_links, branch_query,
+            selection, offer_links, pager, site_name, metrika, current, compatibility, filters, search_links, branch_query,
             demo => app.demo, filtered => uri.query().is_some(),
             schema => (!schema.is_null()).then(|| schema.to_string().replace('<', "\\u003c")),
         });

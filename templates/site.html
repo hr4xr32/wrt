@@ -110,7 +110,11 @@
 <section class="finder" aria-label="Поиск и фильтры">
 {% if mode=='home' %}
 <nav class="categories" aria-label="Категории">{% for cat in cats if not cat.parent_slug %}
-  <a href="/category/{{cat.slug}}" data-cat="{{cat.slug}}" title="{{cat.title}}" aria-label="{{cat.title}}" {% if current and cat.slug==current.root_slug %}class="active" aria-current="page"{% endif %}>{{icon(cat.slug if cat.slug in ['cars','moto','commercial','special','parts','tires','services','water'] else 'grid')}}</a>
+  {% set selected=current and cat.slug==current.root_slug %}
+  <a href="/category/{{cat.slug}}" data-cat="{{cat.slug}}" title="{{cat.title}}" aria-label="{{cat.title}}" {% if selected %}class="active" aria-current="page"{% endif %}>
+    {% if selected %}<span class="category-marker" aria-hidden="true"></span>{% endif %}
+    {{icon(cat.slug if cat.slug in ['cars','moto','commercial','special','parts','tires','services','water'] else 'grid')}}
+  </a>
 {% endfor %}</nav>
 {% endif %}
 {% for panel in panels %}
@@ -125,11 +129,11 @@
     <div id="advanced" class="search-grid extra" hidden>{% for field in panel.fields if field.place=='extra' %}{{search_field(field,true,filters,panel.alternative)}}{% endfor %}</div>
     <div class="search-actions">
       <div class="search-tools">
-        <a href="{{'/category/' ~ current.slug if current and mode!='home' else '/'}}" class="reset-filters">Сбросить</a>
+        <a href="{{'/category/' ~ current.slug if current and mode!='home' else '/'}}" class="reset-filters" aria-label="Сбросить фильтры" title="Сбросить фильтры">{{icon('reset')}}<span>Сбросить</span></a>
         <button type="button" id="save-search" title="Сохранить поиск" aria-label="Сохранить поиск" disabled>{{icon('heart')}}</button>
       </div>
-      <button type="button" id="expand" aria-expanded="false" aria-controls="advanced" {% if not panel.advanced and not filters.fits and panel.root not in ['parts','tires'] %}hidden{% endif %} disabled><span>Расширенный поиск</span>{{icon('down')}}</button>
-      <button class="button accent" type="submit"><span aria-live="polite">Показать объявления</span></button>
+      <button type="button" id="expand" aria-expanded="false" aria-controls="advanced" {% if not panel.advanced and not filters.fits and panel.root not in ['parts','tires'] %}hidden{% endif %} disabled><span>Расширенный поиск</span><small hidden></small>{{icon('down')}}</button>
+      <button class="button accent" type="submit">{{icon('search')}}<span aria-live="polite">Показать объявления</span></button>
     </div>
   </form>
   {% if panel.root=='tires' %}<button type="button" class="chip" id="tire-calc-btn">Шинно-дисковый калькулятор (PCD / ET / DIA)</button>{% endif %}

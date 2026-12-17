@@ -3,6 +3,7 @@ import {
   find,
   state,
   categoryOptions,
+  catalogKinds,
   screen,
   params,
   esc,
@@ -94,20 +95,6 @@ const schema = {
 const numeric = ['active_limit', 'period_limit', 'monthly', 'capacity', 'seats', 'branches', 'price', 'days']
 const flags = ['vehicle', 'enabled', 'feed', 'analytics', 'menu', 'indexed', 'active']
 const promoScopes = { all: 'Услуги и подписки', services: 'Только услуги', plans: 'Только подписки' }
-const catalogKinds = {
-  car: 'Автомобили',
-  motorcycle: 'Мотоциклы',
-  moped: 'Мопеды и скутеры',
-  truck: 'Грузовики',
-  bus: 'Автобусы',
-  van: 'Фургоны',
-  special: 'Спецтехника',
-  water: 'Водная техника',
-  tire: 'Шины',
-  wheel: 'Диски',
-  part: 'Запчасти',
-  service: 'Услуги',
-}
 function downloadFile(filename, mime, content) {
   const blob = new Blob([content], { type: mime })
   const a = document.createElement('a')

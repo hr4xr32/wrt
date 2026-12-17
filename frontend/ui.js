@@ -1,9 +1,14 @@
-/** Shared browser contracts: render escaped data, category paths and same-origin API calls. */
+/** Shared browser contracts for the storefront and CMS: catalogKinds, category paths, escaped rendering and API calls. */
 export const find = (selector, root = document) => root.querySelector(selector)
 export const all = (selector, root = document) => [...root.querySelectorAll(selector)]
 export const page = JSON.parse(find('#payload').textContent)
 export const params = new URLSearchParams(location.search)
 export const state = {}
+export const catalogKinds = {
+  car: 'Автомобили', motorcycle: 'Мотоциклы', moped: 'Мопеды и скутеры', truck: 'Грузовики',
+  bus: 'Автобусы', van: 'Фургоны', special: 'Спецтехника', water: 'Водная техника',
+  tire: 'Шины', wheel: 'Диски', part: 'Запчасти', service: 'Услуги',
+}
 export const screen = find('#screen')
 export const dialog = find('dialog')
 export const esc = (value) =>

@@ -1,4 +1,4 @@
-"""Exercise real HTML forms and responsive routes against the isolated demo server."""
+"""Exercise responsive routes, search controls and authenticated forms on a demo server."""
 import os
 import shutil
 from playwright.sync_api import sync_playwright
@@ -75,6 +75,13 @@ def responsive_header(page):
         for selector in ['header nav','.logo','.categories']:
             assert page.locator(selector).evaluate('el => el.scrollWidth <= el.clientWidth + 1'),(selector,width)
         assert page.locator('.categories .active').is_visible()
+        assert page.locator('.categories .active .category-marker').evaluate('''marker => {
+            const rect = marker.getBoundingClientRect()
+            const icon = marker.nextElementSibling.getBoundingClientRect()
+            return rect.width >= 44 && rect.width === rect.height && getComputedStyle(marker).borderRadius === '50%'
+                && Math.abs(rect.left + rect.right - icon.left - icon.right) < 2
+                && Math.abs(rect.top + rect.bottom - icon.top - icon.bottom) < 2
+        }'''),width
         assert page.locator('.categories a:visible').count()==page.locator('.categories a').count()
         assert page.evaluate('document.documentElement.scrollWidth === innerWidth')
     assert page.locator('.categories a[aria-label] svg').count()>=8
@@ -95,6 +102,8 @@ def search_tabs(page):
         page.goto(origin+'/')
     page.click('[data-cat=tires]')
     assert page.url == origin+'/' and page.input_value('#finder [name=category]')=='tires'
+    assert page.locator('[data-cat=tires] .category-marker').count()==1
+    assert page.locator('.category-marker,#filters').evaluate_all('nodes => nodes.every(node => !node.getAnimations().length)')
     pending.pop().continue_()
     page.wait_for_selector('#expand:enabled')
     page.unroute('**/api/init')
@@ -123,13 +132,32 @@ def search_tabs(page):
     assert 'category=special' in page.url and 'min=' not in page.url and not page.locator('.categories').count()
 
 
+def filter_badge(page):
+    visit(page,'/','#expand:enabled')
+    badge=page.locator('#expand small')
+    assert badge.is_hidden()
+    page.click('#expand')
+    page.fill('#advanced [name=km_min]','1000')
+    page.fill('#advanced [name=km]','10000')
+    assert badge.inner_text()=='1'
+    page.check('#advanced [aria-label="Чёрный"]')
+    page.click('#expand')
+    assert badge.inner_text()=='2' and page.locator('#advanced').is_hidden()
+    page.click('[data-cat=special]')
+    assert badge.is_hidden()
+    page.click('[data-cat=cars]')
+    assert badge.inner_text()=='2'
+    page.click('.reset-filters')
+    assert badge.is_hidden()
+
+
 def storefront(page):
     visit(page,'/','#finder')
     assert page.locator('.finder .categories').count()==1
     assert page.locator('.hero .feature:visible').count()==1
     assert page.locator('.hero .panorama.current img').evaluate('async image => { await image.decode(); return image.naturalWidth > 0 }')
-    assert page.locator('.finder').evaluate('node => getComputedStyle(node).backgroundColor')=='rgb(237, 240, 242)'
-    assert page.locator('.search-actions .accent').evaluate('node => getComputedStyle(node).backgroundColor')=='rgb(16, 20, 24)'
+    assert page.locator('.finder').evaluate('node => getComputedStyle(node).backgroundColor')=='rgb(255, 255, 255)'
+    assert page.locator('.category-marker,.search-actions .accent').evaluate_all("nodes => nodes.length===2 && nodes.every(node => getComputedStyle(node).backgroundColor==='rgb(193, 250, 74)')")
     hero=page.locator('.hero').bounding_box()
     finder=page.locator('.finder').bounding_box()
     link=page.locator('.hero .feature:visible').bounding_box()
@@ -148,6 +176,7 @@ with sync_playwright() as runner:
     stable_layout(guest)
     responsive_header(guest)
     search_tabs(guest)
+    filter_badge(guest)
     guest.close()
     phone=login(browser,'70000000009')
     phone.click('#sections')

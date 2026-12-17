@@ -19,6 +19,7 @@ import {
   select,
   empty,
   category,
+  catalogKinds,
   isProduct,
   applyFieldRules,
   roles,
@@ -280,6 +281,18 @@ function bindChoices() {
 
 function categoryTabs() {
   const tabs = all('.categories [data-cat]')
+  const marker = find('.category-marker')
+  const motion = matchMedia('(prefers-reduced-motion: no-preference)')
+  function highlight(tab) {
+    if (!marker || tab.contains(marker)) return
+    const previous = marker.getBoundingClientRect()
+    marker.getAnimations().forEach(animation => animation.cancel())
+    tab.prepend(marker)
+    if (!motion.matches) return
+    const next = marker.getBoundingClientRect()
+    const shift = `translate(${previous.left - next.left}px,${previous.top - next.top}px)`
+    marker.animate({transform:[shift,'translate(0,0)']}, {duration:220,easing:'cubic-bezier(.2,0,0,1)'})
+  }
   const panels = new Map(all('template[data-panel]').map(node => [node.dataset.panel,node.content.firstElementChild]))
   panels.set(page.filters.category,find('#filters'))
   const cards = find('.cards')
@@ -311,6 +324,7 @@ function categoryTabs() {
     const slug = tab.dataset.cat
     const panel = panels.get(slug)
     if (!panel) return
+    highlight(tab)
     for (const link of tabs) {
       const active = link === tab
       link.classList.toggle('active',active)
@@ -322,6 +336,7 @@ function categoryTabs() {
     panel.setAttribute('aria-labelledby',tab.id)
     if (panel.isConnected) return
     find('#filters').replaceWith(panel)
+    if (motion.matches) panel.animate({opacity:[.65,1], transform:['translateY(4px)','none']}, {duration:160,easing:'ease-out'})
     page.filters = {category:slug}
     find('#sort a').href = path('/map',page.filters)
     if (!panel.dataset.bound) bindChoices()
@@ -457,10 +472,20 @@ function bindFinder() {
       '<a class="ghost" href="/catalog">Подобрать по автомобилю</a>',
     )
   const query = () => searchQuery(finder)
+  const badge = find('small',toggle)
+  function countExtra() {
+    const used = all('input:enabled,select:enabled',extra).filter(field =>
+      field.value.trim() && (!field.matches('[type=radio],[type=checkbox]') || field.checked))
+    const count = new Set(used.map(field => field.closest('.criterion') || field)).size
+    badge.hidden = !count
+    badge.textContent = count || ''
+    badge.setAttribute('aria-label',`Выбрано фильтров: ${count}`)
+  }
+  countExtra()
   function expand(open) {
     extra.hidden = !open
     toggle.setAttribute('aria-expanded', String(open))
-    find('span',toggle).textContent = open ? 'Обычный поиск' : 'Расширенный поиск'
+    find('span',toggle).textContent = open ? 'Свернуть фильтры' : 'Расширенный поиск'
   }
   click('#expand', (node,event) => {
     expand(extra.hidden)
@@ -487,6 +512,7 @@ function bindFinder() {
   let timer, version = 0
   const countLabel = find('.search-actions .accent span',finder)
   on('#finder', 'input', () => {
+    countExtra()
     clearTimeout(timer)
     const request = ++version
     timer = setTimeout(async () => {
@@ -543,7 +569,7 @@ function pagination(filters,count) {
     .join('')
 }
 export function catalog() {
-  screen.innerHTML = `<h1>Каталог моделей</h1><div class="panel"><form id="models-form" class="formgrid">${input('q', 'Марка, модель или индекс', params.get('q'))}${select('kind', 'Транспорт', { car: 'Автомобили', motorcycle: 'Мотоциклы', moped: 'Мопеды и скутеры', truck: 'Грузовики', bus: 'Автобусы', van: 'Фургоны', special: 'Спецтехника', water: 'Водная техника', tire: 'Шины', wheel: 'Диски', part: 'Запчасти', service: 'Услуги' }, params.get('kind'), 'Все виды')}<div class="row wide">${submit('Поиск')}${button('Предложить модель', 'id="propose"')}<span class="muted">${state.model_count.toLocaleString('ru')} записей</span></div></form></div><div id="catalog" class="panel"></div>`
+  screen.innerHTML = `<h1>Каталог моделей</h1><div class="panel"><form id="models-form" class="formgrid">${input('q', 'Марка, модель или индекс', params.get('q'))}${select('kind', 'Раздел', catalogKinds, params.get('kind'), 'Все разделы')}<div class="row wide">${submit(`${icon('search')}Найти`)}${button('Предложить модель', 'id="propose"')}<span class="muted">${state.model_count.toLocaleString('ru')} записей</span></div></form></div><div id="catalog" class="panel"></div>`
   let generation = 0
   async function load(fields, offset = 0) {
     const request = ++generation
@@ -553,7 +579,7 @@ export function catalog() {
       rows
         .map(
           (item, index) =>
-            `<div class="item row"><div class="grow"><strong>${esc(item.make)} ${esc(item.model)}</strong><p class="muted">${esc([item.kind, item.aliases, item.specs.generation, item.specs.from].filter(Boolean).join(' · '))}</p></div>${button('Данные', `data-model="${index}"`, 'chip')}<a class="ghost" href="${esc(path('/search', { make: item.make, model: item.model }))}">Предложения</a></div>`,
+            `<div class="item row"><div class="grow"><strong>${esc(item.make)} ${esc(item.model)}</strong><p class="muted">${esc([catalogKinds[item.kind] || item.kind, item.aliases, item.specs.generation, item.specs.from].filter(Boolean).join(' · '))}</p></div>${button('Данные', `data-model="${index}"`, 'chip')}<a class="ghost" href="${esc(path('/search', { make: item.make, model: item.model }))}">Предложения ${icon('right')}</a></div>`,
         )
         .join('') || empty('Совпадений нет')
     find('#catalog').insertAdjacentHTML(
@@ -590,7 +616,7 @@ export function propose() {
   if (!requireLogin()) return
   modal(
     'Предложить модель',
-    `<form class="stack" id="suggest">${select('kind', 'Тип', { car: 'Автомобили', motorcycle: 'Мотоциклы', moped: 'Мопеды и скутеры', truck: 'Грузовики', bus: 'Автобусы', van: 'Фургоны', special: 'Спецтехника', water: 'Водная техника', tire: 'Шины', wheel: 'Диски', part: 'Запчасти', service: 'Услуги' }, 'car', '')}${input('make', 'Марка')}${input('model', 'Модель')}${input('aliases', 'Другие написания и индексы')}${submit('На проверку')}</form>`,
+    `<form class="stack" id="suggest">${select('kind', 'Тип', catalogKinds, 'car', '')}${input('make', 'Марка')}${input('model', 'Модель')}${input('aliases', 'Другие написания и индексы')}${submit('На проверку')}</form>`,
   )
   form('#suggest', async (data) => {
     await api('propose', data)

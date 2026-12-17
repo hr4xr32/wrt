@@ -14,8 +14,8 @@ def visit(page,path,ready=None):
     if ready:
         page.wait_for_selector(ready)
     page.evaluate('document.fonts.ready')
-    if page.locator('body').evaluate('node=>node.scrollWidth > innerWidth+2'):
-        issues.append('overflow: '+path)
+    if page.evaluate('Math.max(document.body.scrollWidth, document.documentElement.scrollWidth) > innerWidth+2'):
+        issues.append(f'overflow: {path} at {page.viewport_size["width"]}px')
     if page.get_by_text('Раздел недоступен').count():
         issues.append('screen: '+path)
 
@@ -39,6 +39,23 @@ def member(page,**fields):
     assert response.ok,response.text()
 
 
+def storefront(page):
+    visit(page,'/','#finder')
+    assert page.locator('.finder .categories').count()==1
+    assert page.locator('.hero .feature:visible').count()==1
+    assert page.locator('.hero .panorama:visible img').evaluate('async image => { await image.decode(); return image.naturalWidth > 0 }')
+    assert page.locator('.finder').evaluate('node => getComputedStyle(node).backgroundColor')=='rgb(255, 255, 255)'
+    assert page.locator('.bar .accent').evaluate('node => getComputedStyle(node).backgroundColor')=='rgb(193, 250, 74)'
+    hero=page.locator('.hero').bounding_box()
+    finder=page.locator('.finder').bounding_box()
+    link=page.locator('.hero .feature:visible').bounding_box()
+    assert link['y']+link['height'] < finder['y'] < hero['y']+hero['height']
+    assert page.locator('.bar label input').count()==4
+    for control in ['[data-slide="1"]','.feature:visible','#expand','[data-view=grid]','#sort a']:
+        box=page.locator(control).bounding_box()
+        assert box['width']>=44 and box['height']>=44,(control,box)
+
+
 with sync_playwright() as runner:
     exe=os.environ.get('PLAYWRIGHT_CHROMIUM') or (None if os.path.exists(runner.chromium.executable_path) else shutil.which('chromium'))
     browser=runner.chromium.launch(executable_path=exe,args=['--no-sandbox'])
@@ -48,14 +65,23 @@ with sync_playwright() as runner:
     phone.wait_for_url('**/account?tab=garage')
     phone.wait_for_selector('#content')
     assert 'Мой гараж' in phone.inner_text('#sections')
-    visit(phone,'/','#finder')
+    storefront(phone)
+    first=phone.locator('.feature:visible').get_attribute('href')
+    first_photo=phone.locator('.panorama:visible img').get_attribute('src')
     phone.click('[data-slide="1"]')
     assert phone.inner_text('#position')=='02'
+    assert first!=phone.locator('.feature:visible').get_attribute('href')
+    assert first_photo!=phone.locator('.panorama:visible img').get_attribute('src')
+    phone.locator('.feature:visible').press('ArrowLeft')
+    assert phone.locator('.feature:focus').get_attribute('href')==first
+    assert phone.locator('.panorama:visible img').get_attribute('src')==first_photo
+    assert phone.locator('#expand').bounding_box()['width']==phone.locator('.bar').bounding_box()['width']
     phone.click('[data-view=list]')
     assert phone.locator('.cards.list-view').count()==1
     phone.click('[data-view=grid]')
     phone.click('#expand')
     phone.locator('dialog.extra[open]').wait_for()
+    assert phone.evaluate('document.querySelector(".extra").offsetHeight===innerHeight')
     phone.keyboard.press('Escape')
     assert phone.evaluate('document.activeElement.id')=='expand'
     phone.fill('#finder [name=make]','BMW')
@@ -63,6 +89,10 @@ with sync_playwright() as runner:
     phone.click('#finder .accent')
     phone.wait_for_url('**/search?**')
     assert phone.locator('.cards article').count()==1
+    visit(phone,'/search?category=cars&make=NonexistentBrand','.cards .empty')
+    phone.locator('.cards .empty a').click()
+    phone.wait_for_url('**/category/cars')
+    phone.locator('.cards article').first.wait_for()
     visit(phone,'/catalog?q=Volkswagen%20Golf','#catalog [data-garage]')
     held=[]
     def delayed(route):
@@ -140,6 +170,7 @@ with sync_playwright() as runner:
     phone.click('#success')
     phone.get_by_text('Оплачено',exact=True).first.wait_for()
     visit(phone,'/offer/1','#message')
+    assert phone.locator('#message').evaluate('node => node.getBoundingClientRect().right <= innerWidth-16')
     phone.click('#zoom')
     phone.locator('.viewer img').wait_for()
     phone.keyboard.press('Escape')
@@ -395,7 +426,8 @@ with sync_playwright() as runner:
     assert phone.evaluate('document.querySelector("main").inert === false')
     assert phone.evaluate('document.activeElement?.id === "more"')
     # Desktop 1440px zero overflow across core routes
-    for dpath in ['/', '/offer/1', '/map', '/catalog']:
+    storefront(admin)
+    for dpath in ['/offer/1', '/map', '/catalog']:
         visit(admin, dpath)
 
     assert not issues,issues

@@ -65,14 +65,15 @@ function gestures(root, change) {
 }
 function carousel() {
   const slides = all('.panorama')
+  const links = all('.hero .feature')
   if (slides.length < 2) return
   let index = 0
   function change(step) {
-    const focused = slides[index].contains(document.activeElement)
-    slides[index].hidden = true
+    const focused = links[index] === document.activeElement
+    slides[index].hidden = links[index].hidden = true
     index = (index + step + slides.length) % slides.length
-    slides[index].hidden = false
-    if (focused) find('a', slides[index]).focus({ preventScroll: true })
+    slides[index].hidden = links[index].hidden = false
+    if (focused) links[index].focus({ preventScroll: true })
     find('#position').textContent = `0${index + 1}`
     all('#progress i').forEach((dot, position) => dot.classList.toggle('current', position === index))
   }
@@ -192,7 +193,7 @@ export function market() {
       '<a class="ghost" href="/catalog">Подобрать по автомобилю</a>',
     )
   find('#sort').innerHTML =
-    `<div class="sorting">${icon('sort')}${select('sort', '', { date: 'По дате', low: 'Сначала дешевле', high: 'Сначала дороже', popular: 'По популярности', km: 'По пробегу', smart: 'По актуальности' }, filters.sort || 'smart', '')}</div><a class="ghost" href="${esc(path('/map', filters))}">${icon('map')}На карте</a><div class="view-mode">${button(icon('grid'), 'data-view="grid" aria-label="Плитка"')}${button(icon('list'), 'data-view="list" aria-label="Список"')}</div>`
+    `<div class="sorting">${icon('sort')}${select('sort', '', { date: 'По дате', low: 'Сначала дешевле', high: 'Сначала дороже', popular: 'По популярности', km: 'По пробегу', smart: 'По актуальности' }, filters.sort || 'smart', '')}</div><a class="ghost" href="${esc(path('/map', filters))}">${icon('map')}<span>На карте</span></a><div class="view-mode">${button(icon('grid'), 'data-view="grid" aria-label="Плитка"')}${button(icon('list'), 'data-view="list" aria-label="Список"')}</div>`
   find('[name=sort]').setAttribute('aria-label','Сортировка')
   function layout(mode) {
     find('.cards').classList.toggle('list-view', mode === 'list')
@@ -208,7 +209,11 @@ export function market() {
   const extra = find('.extra')
   click('#expand', () => extra.showModal())
   click('.filter-close', () => extra.close())
-  extra.addEventListener('click', event => { if (event.target === extra && event.clientX < extra.getBoundingClientRect().left) extra.close() })
+  extra.addEventListener('click', event => {
+    if (event.target !== extra) return
+    const { left, right, top, bottom } = extra.getBoundingClientRect()
+    if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) extra.close()
+  })
   find('#finder').addEventListener('invalid', event => {
     if (extra.contains(event.target) && !extra.open) extra.showModal()
     else if (!extra.contains(event.target) && extra.open) extra.close()
@@ -461,7 +466,7 @@ function gallery(item) {
   }
   find('.gallery').insertAdjacentHTML('beforeend',button(icon('expand'), 'id="zoom" aria-label="Увеличить фото"'))
   click('#zoom', () => {
-    modal(esc(item.title), `<div class="viewer"><img src="${photos[index]}" alt="${esc(item.title)}"></div>
+    modal(item.title, `<div class="viewer"><img src="${photos[index]}" alt="${esc(item.title)}"></div>
       <div class="row">${multiple ? button(icon('left'), 'data-step="-1" aria-label="Предыдущее фото"') : ''}
         <span id="photo-index" aria-live="polite">${index + 1} / ${photos.length}</span>
         ${multiple ? button(icon('right'), 'data-step="1" aria-label="Следующее фото"') : ''}</div>`)
@@ -518,10 +523,11 @@ export async function map() {
       ${button(`Всё вместе (${located.length + companiesPoints.length})`, 'data-map-layer="all"', `chip ${layer === 'all' ? 'active' : ''}`)}
       ${button(`Объявления (${located.length})`, 'data-map-layer="offers"', `chip ${layer === 'offers' ? 'active' : ''}`)}
       ${button(`Организации и филиалы (${companiesPoints.length})`, 'data-map-layer="companies"', `chip ${layer === 'companies' ? 'active' : ''}`)}
-      <span class="spacer"></span>
-      ${button('+', 'id="zoom-in"', 'chip')}
-      ${button('−', 'id="zoom-out"', 'chip')}
-      ${button('Центр', 'id="recenter"', 'chip')}
+      <div class="row map-controls">
+        ${button('+', 'id="zoom-in" aria-label="Приблизить карту"', 'chip')}
+        ${button('−', 'id="zoom-out" aria-label="Отдалить карту"', 'chip')}
+        ${button('Центр', 'id="recenter"', 'chip')}
+      </div>
     </div>
     <div class="mapview interactive-map" id="imap">
       <div class="map-tiles" id="map-tiles"></div>

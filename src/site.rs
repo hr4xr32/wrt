@@ -347,9 +347,9 @@ pub(super) async fn page(
         );
         if app.demo {
             slides.sort_by_key(|item| match item.number("demo_photo") {
-                Some(7) => 0,
-                Some(11) => 1,
-                Some(23) => 2,
+                Some(23) => 0,
+                Some(7) => 1,
+                Some(11) => 2,
                 _ => 3,
             });
         }

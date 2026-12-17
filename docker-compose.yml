@@ -1,0 +1,37 @@
+services:
+  db:
+    image: postgres:16-bookworm
+    environment:
+      POSTGRES_USER: takt
+      POSTGRES_DB: takt
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?run tools/setup.sh first}
+    volumes:
+      - database:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U takt -d takt"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  app:
+    build: .
+    environment:
+      DATABASE_URL: postgres://takt:${POSTGRES_PASSWORD}@db/takt
+      PUBLIC_URL: ${PUBLIC_URL:-http://localhost:8080}
+      DEMO_MODE: ${DEMO_MODE:-true}
+      ADMIN_PHONE: ${ADMIN_PHONE:-}
+      SMS_RU_KEY: ${SMS_RU_KEY:-}
+      SMS_PER_PEER_10M: ${SMS_PER_PEER_10M:-12}
+      SMS_DAILY_BUDGET: ${SMS_DAILY_BUDGET:-500}
+      INVENTORY_SYNC_SOURCES: '${INVENTORY_SYNC_SOURCES:-[]}'
+      PAYMENT_PROVIDER: ${PAYMENT_PROVIDER:-off}
+      YOOKASSA_SHOP: ${YOOKASSA_SHOP:-}
+      YOOKASSA_KEY: ${YOOKASSA_KEY:-}
+      GEO_PROVIDER: ${GEO_PROVIDER:-off}
+      GEO_KEY: ${GEO_KEY:-}
+    ports:
+      - "127.0.0.1:8080:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+volumes:
+  database:

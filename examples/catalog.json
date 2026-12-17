@@ -1,0 +1,3 @@
+[
+  {"kind":"special","make":"Тестовая техника","model":"М-101","aliases":"M101 M-101","specs":{"country":"Пример","from":2018,"to":2022,"variants":[{"generation":"I","drive":"гусеничный","hp":120}]}}
+]

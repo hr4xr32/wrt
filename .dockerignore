@@ -1,0 +1,9 @@
+*
+!Cargo.toml
+!Cargo.lock
+!src/**
+!data/**
+!templates/**
+!frontend/**
+!migrations/**
+!tools/detect.py

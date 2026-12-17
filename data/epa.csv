@@ -1,0 +1,2092 @@
+make,model,code,designation,liters,hp,gearbox,gears,drive,years
+Acura,Adx,epa-81b2d05b290f2629c4b6,ADX AWD,1.5,190,SCV,7,Передний,2025|2026
+Acura,Adx,epa-e72f1e3b629507c91fdc,ADX FWD,1.5,190,SCV,7,Передний,2025|2026
+Acura,ILX,epa-321eda0a79857ddf0fb3,ILX,2,150,SA,5,Передний,2013|2014|2015
+Acura,ILX,epa-733f8d303a281f71e5c5,ILX,2.4,201,M,6,Передний,2013|2014|2015
+Acura,ILX,epa-dc39af59f984f4bf775a,ILX,2.4,202,AMS,8,Передний,2016|2017|2018|2019|2020|2021|2022
+Acura,Integra,epa-229ad63856031c7a22d4,INTEGRA,1.5,200,SCV,7,Передний,2023|2024|2025|2026
+Acura,Integra,epa-919d16157daf7c0a1543,INTEGRA,2,320,M,6,Передний,2024|2025|2026
+Acura,Integra A-Spec,epa-87b700ed7a2dc7bc25ca,INTEGRA A-SPEC,1.5,200,M,6,Передний,2023|2024|2025|2026
+Acura,Integra A-Spec,epa-6830ca323a7ec494ac28,INTEGRA A-SPEC,1.5,200,SCV,7,Передний,2023|2024|2025|2026
+Acura,MDX,epa-8df90cb777fd7fd712e2,MDX 2WD,3.5,290,SA,6,Передний,2014|2015
+Acura,MDX,epa-b2a5451651bb6cc2c82d,MDX 2WD,3.5,290,SA,9,Передний,2016
+Acura,MDX,epa-ac762b66a1d115ec5124,MDX 4WD,3.5,290,SA,6,Полный,2014|2015
+Acura,MDX,epa-d71064101eb4f3f9999e,MDX 4WD,3.5,290,SA,9,Передний,2016
+Acura,MDX,epa-a995761eba78623126eb,MDX 4WD,3.7,300,SA,6,Передний,2010|2011|2012|2013
+Acura,MDX,epa-e5f8ebc31479553bd553,MDX AWD,3.5,290,SA,10,Передний,2022|2023|2024|2025|2026
+Acura,MDX,epa-adc54bc505a7ba2e2be1,MDX FWD,3.5,290,SA,10,Передний,2022|2023|2024|2025|2026
+Acura,Nsx,epa-679c20bef5f7644be935,NSX,3.5,500,AMS,9,Полный,2017|2018|2019|2020|2021|2022
+Acura,RDX,epa-972ad7cfe4f196bef594,RDX 2WD,3.5,273,SA,6,Передний,2013|2014|2015
+Acura,RDX,epa-044be5fa2d72191b7ada,RDX 2WD,3.5,279,SA,6,Передний,2016|2017|2018
+Acura,RDX,epa-b10ea3a40ac0c249ba85,RDX 4WD,3.5,273,SA,6,Передний,2013|2014|2015
+Acura,RDX,epa-db41b0a3f3e380c92702,RDX 4WD,3.5,279,SA,6,Передний,2016|2017|2018
+Acura,RDX,epa-967568635ab9119ae103,RDX AWD,2,272,SA,10,Передний,2019|2020|2021|2022|2023|2024|2025|2026
+Acura,RDX,epa-b5a5fb8ee93ba6694723,RDX FWD,2,272,SA,10,Передний,2019|2020|2021|2022|2023
+Acura,Rl,epa-d784ddf1cf6eb000f85a,RL,3.7,300,SA,5,Полный,2010
+Acura,Rlx,epa-1a2d0dbbbd0b192b4aa7,RLX,3.5,310,SA,10,Передний,2018|2019|2020
+Acura,TLX,epa-6c47846a894e1a06ef53,TLX,2.4,206,AM,8,Передний,2015
+Acura,TLX,epa-7fc6af0bdcfc142b0e72,TLX,2.4,206,AMS,8,Передний,2016|2017|2018|2019|2020
+Acura,TLX,epa-f4834380fcca08ba1b7d,TLX,3.5,290,SA,9,Передний,2015|2016|2017
+Acura,TLX,epa-866f1e50a70e4f1c88a0,TLX,3.5,290,SA,9,Полный,2015|2016|2017
+Acura,TLX,epa-7b9638aeb3b0175377bc,TLX AWD,2,272,SA,10,Передний,2021|2022|2023
+Acura,TLX,epa-66f2996b06f939731cb2,TLX FWD,2,272,SA,10,Передний,2021|2022|2023|2024|2025
+Acura,TSX,epa-0637d059e4e338bac7e6,TSX,2.4,201,M,6,Передний,2011|2012|2013|2014
+Acura,TSX,epa-9c55f1e18099dadbb28d,TSX,2.4,201,SA,5,Передний,2011|2012|2013|2014
+Acura,TSX,epa-d3cf2844e168d5a26422,TSX,3.5,280,SA,5,Передний,2011|2012|2013|2014
+Acura,Tl,epa-67ba171550ee80681f75,TL 2WD,3.5,280,SA,5,Передний,2010|2011
+Acura,Tl,epa-80ad0c859d8778f2b120,TL 2WD,3.5,280,SA,6,Передний,2012|2013|2014
+Acura,Tl,epa-f5e26f3ff099ba686879,TL 4WD,3.7,305,M,6,Передний,2010|2011|2012|2013|2014
+Acura,Tl,epa-99bf31c881292f07b24f,TL 4WD,3.7,305,SA,5,Передний,2010|2011
+Acura,Tl,epa-6720401d778689717b18,TL 4WD,3.7,305,SA,6,Передний,2012|2013|2014
+Acura,ZDX,epa-cb8a3ff012474fa452b9,ZDX 4WD,3.7,300,SA,6,Передний,2010|2011|2012|2013
+Acura,ZDX,epa-ab41a7003435ab2d3855,ZDX AWD,0.001,498,A,1,Полный,2026
+Acura,ZDX,epa-425def1e4771bf0addc8,ZDX AWD,0.001,500,A,1,Полный,2024
+Acura,ZDX,epa-297b326484e8b8ff8de9,ZDX RWD,0.001,340,A,1,Полный,2024
+Acura,ZDX,epa-93a2af9c9f21ec90dfe5,ZDX RWD,0.001,358,A,1,Полный,2026
+Alfa Romeo,Giulia,epa-fb69994944322f93fbe4,Giulia,2,280,A,8,Задний,2017|2018|2019|2020|2021|2022|2023|2024|2025|2026
+Alfa Romeo,Giulia,epa-631039b921ac435dd32f,Giulia,2.9,503,A,8,Задний,2017|2018|2019
+Alfa Romeo,Giulia,epa-5a9ea8d0471316848bbb,Giulia,2.9,505,A,8,Задний,2020|2021|2022|2023|2024
+Alfa Romeo,Giulia,epa-d4635b0e97606c93a335,Giulia AWD,2,280,A,8,Задний,2017|2018|2019|2020|2021|2022|2023|2024|2025|2026
+Alfa Romeo,Stelvio,epa-93cad1755d2be3189c33,Stelvio,2,280,A,8,Задний,2019|2020|2021|2022|2023|2024
+Alfa Romeo,Stelvio,epa-bdd8ee41ae06aef4dc6d,Stelvio AWD,2,280,A,8,Задний,2018|2019|2020|2021|2022|2023|2024|2025|2026
+Alfa Romeo,Stelvio,epa-30f4db801021a7e2cec6,Stelvio AWD,2.9,505,A,8,Задний,2018|2019|2020|2021|2022|2023|2024
+Aston Martin,DB11,epa-368bb5d14a4ebdc25f7b,DB11,5.2,600,SA,8,Задний,2017|2018|2019|2020|2021
+Aston Martin,DB9,epa-67e6ad4307b97feba24b,DB9,5.9,470,M,6,Задний,2010|2011|2012
+Aston Martin,DB9,epa-d6e9b6627c8e5e066fb7,DB9,5.9,470,SA,6,Задний,2010|2011|2012
+Aston Martin,DB9,epa-6576a5075d08432f84c0,DB9,5.9,510,SA,6,Задний,2013|2014|2015|2016
+Aston Martin,DBS,epa-daf3f00f88133120ed25,DBS,5.2,715,SA,8,Задний,2019|2020|2021|2022|2023
+Aston Martin,DBS,epa-d6843a9062905a132dc9,DBS,5.9,510,M,6,Задний,2010|2011|2012
+Aston Martin,DBS,epa-c4ee4c14bf1237180789,DBS,5.9,510,SA,6,Задний,2010|2011|2012
+Aston Martin,DBX,epa-d36727a96fb4c6dbf24a,DBX,4,550,A,9,Полный,2021|2022|2023|2024
+Aston Martin,Dbx S,epa-2f0793f4e025f7ea859c,DBX S,4,727,A,9,Полный,2026
+Aston Martin,Rapide,epa-0596de8aa759e1354f58,Rapide,5.9,470,SA,6,Задний,2010|2011|2012
+Aston Martin,Valhalla,epa-76c50e385ebeae8c2a81,Valhalla,4,818,OT,8,Полный,2026
+Aston Martin,Valour,epa-112e6877a14fb117b610,Valour,5.2,715,M,6,Задний,2024
+Aston Martin,Vanquish,epa-19b0832f164751d18c09,Vanquish,5.2,825,A,8,Задний,2025|2026
+Aston Martin,Vanquish,epa-fe3b39cec82ed1612249,Vanquish,6,568,SA,8,Задний,2015|2016|2017|2018|2019
+Aston Martin,Vantage,epa-eb086ad12fbfdd765765,Vantage,4,665,A,8,Задний,2025|2026
+Aston Martin,Virage,epa-6e546113a60902c4d778,Virage,5.9,490,SA,6,Задний,2012
+Audi,A3,epa-70fe184373f751b8307c,A3,1.798,170,AMS,6,Передний,2015|2016
+Audi,A3,epa-a6775d0d64248d1d08ba,A3,1.968,140,A,6,Передний,2010|2011|2012|2013
+Audi,A3,epa-65a8536f22582da197bc,A3,1.984,184,AMS,7,Передний,2019|2020
+Audi,A3,epa-a4768eee30d8cb7a6b64,A3,1.984,186,AMS,7,Передний,2017|2018
+Audi,A3,epa-9ee01bf48fa737ffd707,A3,1.984,200,A,6,Передний,2010|2011|2012|2013
+Audi,A3,epa-f564da4b9d937c171794,A3,1.984,200,M,6,Передний,2010|2011|2012|2013|2014
+Audi,A3,epa-7c5c79af22861df48ff7,A3,1.984,201,AMS,7,Передний,2022
+Audi,A3,epa-43a08eddd0884bc6cf70,A3,1.984,220,AMS,6,Передний,2015|2016
+Audi,A3,epa-42afa5a5c70467b31fac,A3,2,201,AMS,7,Передний,2023|2024
+Audi,A3,epa-cceb9507b6170c63b691,A3,2,201,AMS,7,Полный,2026
+Audi,A4,epa-90b4f87c8735264c9508,A4,1.984,188,AMS,7,Передний,2020
+Audi,A4,epa-1eae94972acefb914a4d,A4,1.984,201,AMS,7,Полный,2021|2022
+Audi,A4,epa-dc6353772e2ffe3d5212,A4,1.984,211,A,8,Передний,2011|2012
+Audi,A4,epa-306037e0ec35a463c352,A4,1.984,211,CVT,1,Передний,2010|2011|2012
+Audi,A4,epa-fc3b3f30df941a127ec5,A4,1.984,211,M,6,Передний,2013|2014|2015|2016|2017
+Audi,A4,epa-7fb346597b29fa2d0de7,A4,1.984,211,SCV,1,Передний,2013|2014|2015|2016
+Audi,A4,epa-9d2bed9c211a4c7acbb3,A4,1.984,220,SA,8,Передний,2015|2016|2017
+Audi,A4,epa-33aec4c9924905b87a70,A4,1.984,248,AMS,7,Полный,2020
+Audi,A4,epa-4f8705def98806e12532,A4,1.984,252,M,6,Полный,2017|2018
+Audi,A4,epa-e0f91eccad6f96a7bdef,A4,1.984,252,SA,7,Передний,2017
+Audi,A4,epa-25f320de40ac7a5a7684,A4,1.984,252,SA,7,Полный,2018|2019
+Audi,A4,epa-4b184d8131a8e97efb97,A4,2,201,AMS,7,Полный,2023
+Audi,A5,epa-76d0cc401a00308be693,A5,1.984,211,SA,8,Передний,2013|2014
+Audi,A5,epa-d0807896adc580e8746b,A5,2,268,AMS,7,Полный,2026
+Audi,A6,epa-969a6c018c6832db6c00,A6,1.984,211,CVT,1,Передний,2012|2013|2014|2015
+Audi,A6,epa-a7eccbeb595e51df0c80,A6,1.984,261,AMS,7,Полный,2022
+Audi,A6,epa-cf60f034fd2aeb9e8080,A6,2,261,AMS,7,Полный,2023
+Audi,A6,epa-c8ef2dba405e22abd9e8,A6,2.995,310,A,8,Полный,2012
+Audi,A6,epa-cf2d1c9ef2e2045cee1f,A6,2.995,333,AMS,8,Полный,2013|2014|2015
+Audi,A6,epa-d13a6b518e9481a96dd8,A6,2.995,333,SA,8,Передний,2016
+Audi,A6,epa-c481c1a3b10d5d7ca26b,A6,2.995,340,SA,8,Передний,2017|2018
+Audi,A6,epa-b2d361473a3b705e9a1b,A6,3,362,AMS,7,Полный,2026
+Audi,A6,epa-cddf9697aab4bc3d4fdc,A6,3.179,265,CVT,1,Передний,2010|2011
+Audi,A7,epa-5259b6951625b2b19af0,A7,2.967,240,SA,8,Полный,2014|2015|2016
+Audi,A7,epa-72bd0317beaa77005048,A7,2.995,310,A,8,Полный,2012
+Audi,A7,epa-6adfb7d61e4da3ab5795,A7,2.995,335,AMS,7,Полный,2019|2020|2021
+Audi,A8,epa-3c500367eb1647481359,A8,2.967,240,SA,8,Полный,2014|2015|2016
+Audi,A8,epa-5923958bfbd506222c80,A8,2.995,333,SA,8,Передний,2013|2014|2015|2016|2017|2018
+Audi,A8,epa-89200bb6f8b8c2e93c83,A8,3.993,420,SA,8,Полный,2013|2014
+Audi,A8,epa-276ee9d142feb88ade87,A8,3.993,435,A,8,Полный,2015|2016|2017|2018
+Audi,A8,epa-a452ef3b513506f50614,A8,3.996,999,SA,8,Полный,2019|2020|2021
+Audi,E-Tron,epa-cb16ba2516a49aa3f78e,e-tron,0.01,402,OT,1,Полный,2023
+Audi,Q3,epa-2a2a080d15e622831cd2,Q3,1.984,200,SA,6,Полный,2015|2016|2017|2018
+Audi,Q3,epa-5c247a1048fac996bcc8,Q3,1.984,228,SA,8,Полный,2019|2020|2021
+Audi,Q3,epa-f609cdc510db1c68bd3a,Q3,1.984,255,AMS,7,Полный,2026
+Audi,Q3,epa-06eca8590e8859cdd275,Q3,2,184,SA,8,Полный,2023|2024
+Audi,Q3,epa-3c2b5c4cc76382361988,Q3,2,228,SA,8,Полный,2023|2024
+Audi,Q5,epa-9738e562e99abf7b268d,Q5,1.982,252,SA,7,Передний,2018
+Audi,Q5,epa-bb976093d4642ed0dcc4,Q5,1.984,201,AMS,7,Полный,2022
+Audi,Q5,epa-12d4fc0ac694c0a6652d,Q5,1.984,211,A,8,Передний,2011|2012
+Audi,Q5,epa-d9a110feeb5a7e0c7535,Q5,1.984,211,SA,8,Полный,2013|2014|2015|2016|2017
+Audi,Q5,epa-61502a254adad1d9e035,Q5,1.984,248,AMS,7,Полный,2019|2020
+Audi,Q5,epa-1170e93214ce9e54aa4e,Q5,1.984,261,AMS,7,Полный,2021|2022
+Audi,Q5,epa-194ec3e62658c8406d66,Q5,2,201,AMS,7,Полный,2023
+Audi,Q5,epa-feedf89fbf9db5b35094,Q5,2.967,240,SA,8,Полный,2014|2015|2016
+Audi,Q5,epa-1703aff9b19250d34c61,Q5,2.995,272,A,8,Передний,2013|2014|2015|2016|2017
+Audi,Q5,epa-9d64554cda6849714180,Q5,3.179,270,A,6,Передний,2010|2011|2012
+Audi,Q6 e-tron,epa-eda0c8dcce40b07483ca,Q6 e-tron,0.01,302,A,1,Задний,2025
+Audi,Q7,epa-8b9424e25d4a35fa9ba1,Q7,1.984,248,SA,8,Полный,2020|2021
+Audi,Q7,epa-fa00f0fc416c20b8a5ca,Q7,1.984,252,SA,8,Полный,2017|2018|2019
+Audi,Q7,epa-9bedf9fdfde7383b7544,Q7,2,261,SA,8,Полный,2023|2024|2025|2026
+Audi,Q7,epa-d73ba16826fd8e3cede9,Q7,2.967,225,A,8,Полный,2011|2012
+Audi,Q7,epa-792454f9f2ed9d146f44,Q7,2.967,225,SA,8,Полный,2012
+Audi,Q7,epa-df0c001cd079a8b0b043,Q7,2.967,240,SA,8,Полный,2013|2014|2015
+Audi,Q7,epa-81a5246eeaee38790d46,Q7,2.995,272,A,8,Полный,2011|2012|2013|2014|2015
+Audi,Q7,epa-2acad26de287d969fb8b,Q7,2.995,333,A,8,Полный,2011|2012|2013
+Audi,Q7,epa-1911e1d22bed5a648457,Q7,2.995,335,SA,8,Полный,2020|2021|2022
+Audi,Q7,epa-c28e023e2cb590f3c7f1,Q7,3,225,A,6,Полный,2010
+Audi,Q7,epa-5314dd65d7fe74d4911e,Q7,3,333,SA,8,Передний,2017|2018|2019
+Audi,Q7,epa-32769c0ab1258570ceea,Q7,3,335,SA,8,Полный,2023|2024|2025|2026
+Audi,Q7,epa-f1432fc63161936c2612,Q7,3.596,280,A,6,Передний,2010
+Audi,Q7,epa-b4bf2ab8f8cec216cdca,Q7,4.163,350,A,6,Передний,2010
+Audi,Q8,epa-278741910cb2495651e9,Q8,2.995,335,AM,8,Полный,2021
+Audi,Q8,epa-b49025c79cebbb0a959c,Q8,2.995,335,SA,8,Полный,2019|2020|2022|2023
+Audi,R8,epa-42b36cbd0596b28b628f,R8,4.163,420,A,6,Задний,2010
+Audi,R8,epa-7e5db4b59d2b71617254,R8,4.163,420,M,6,Задний,2010
+Audi,R8,epa-bfb96b54c9d0bd17aad4,R8,4.163,430,AM,6,Полный,2011|2012
+Audi,R8,epa-dc16df2be361a488f119,R8,4.163,430,AMS,7,Полный,2014|2015
+Audi,R8,epa-e9f2e782e0e7ac150883,R8,4.163,430,M,6,Полный,2011|2012|2014|2015
+Audi,R8,epa-ef097b99cc05532e4f16,R8,5.204,525,A,6,Задний,2010|2011|2012
+Audi,R8,epa-c563d607d5809c6801f1,R8,5.204,525,AM,6,Задний,2011|2012
+Audi,R8,epa-2392a3394d39d3b07866,R8,5.204,525,AMS,7,Полный,2014|2015
+Audi,R8,epa-627a482d52e7cc7889bd,R8,5.204,525,M,6,Задний,2010|2011|2012|2014|2015
+Audi,R8,epa-cf4a5f87f6d7673a69bf,R8,5.204,532,AMS,7,Задний,2021
+Audi,R8,epa-2b6bfbbedf955f0ff818,R8,5.204,540,AMS,7,Полный,2017|2018
+Audi,R8,epa-fad83e0923cda03286d9,R8,5.204,560,A,6,Задний,2010|2011|2012|2013|2014
+Audi,R8,epa-27e5f39772b4cc5c9ca7,R8,5.204,560,M,6,Задний,2010|2011|2012|2013|2014
+Audi,R8,epa-0f5f6032da4254d31df4,R8,5.204,562,AMS,7,Задний,2022
+Audi,R8,epa-b3fc0fdb835eb358160a,R8,5.204,562,AMS,7,Полный,2020|2021
+Audi,R8,epa-2ffc3cc8d6b024edb7de,R8,5.204,602,AMS,7,Полный,2020|2021|2022
+Audi,R8,epa-2eb3ac284ee65b8afde1,R8,5.204,610,AMS,7,Полный,2018
+Audi,RS e-tron GT,epa-9553f39144d24b3b27d9,RS e-tron GT,0.01,590,OT,1,Полный,2024
+Audi,RS e-tron GT,epa-f1cf18141ce7bace4044,RS e-tron GT,0.01,637,OT,2,Полный,2022|2023
+Audi,RS3,epa-d560cd40b288413f55e1,RS3,2.48,394,AMS,7,Полный,2019|2020
+Audi,RS3,epa-716278d131dde455f7c1,RS3,2.48,401,AMS,7,Полный,2022
+Audi,RS3,epa-fedc102c8d6af761ace0,RS3,2.5,394,AMS,7,Полный,2025
+Audi,RS3,epa-00612835b0593f818ed6,RS3,2.5,401,AMS,7,Полный,2023
+Audi,RS5,epa-bf741a6c7138ebd0e619,RS5,2.894,444,SA,8,Полный,2019
+Audi,RS5,epa-81e7b871752fa19d9179,RS5,2.894,450,SA,8,Полный,2018
+Audi,RS5,epa-e4a93023da3ec12c3086,RS5,2.894,507,SA,8,Полный,2021|2022
+Audi,RS5,epa-c877803e8664c3377447,RS5,2.9,444,SA,8,Полный,2019
+Audi,RS5,epa-2a654083a6e0b6cb23ee,RS5,4.163,450,AMS,7,Полный,2013|2014|2015
+Audi,RS7,epa-686d22e58ee0b7a50b2d,RS7,3.993,560,AMS,8,Полный,2014|2015|2016|2017|2018
+Audi,RS7,epa-5fff9420d7823407105f,RS7,3.996,591,SA,8,Полный,2021|2022
+Audi,RSQ8,epa-7891f2f3f50c5c575f18,RSQ8,3.996,591,SA,8,Полный,2020|2021|2022
+Audi,S e-tron GT,epa-d771a15ab0ff000558b8,S e-tron GT,0.01,583,A,1,Полный,2025|2026
+Audi,S3,epa-dca7ffc5d5ba413fdaf7,S3,1.984,292,AMS,6,Передний,2015|2016|2017
+Audi,S3,epa-bbc886cf74da747bcc58,S3,1.984,292,AMS,6,Полный,2015|2017
+Audi,S3,epa-777e1f947d31a844a482,S3,1.984,292,AMS,7,Передний,2018
+Audi,S3,epa-47aed83abd1c79f20baf,S3,1.984,306,AMS,7,Полный,2022
+Audi,S3,epa-49b4d402c257cb8a1c5d,S3,2,306,AMS,7,Полный,2023|2024
+Audi,S3,epa-94ffd0b8f02f20ef0388,S3,2,328,AMS,7,Полный,2025|2026
+Audi,S4,epa-7d6702535130eb0274c0,S4,2.995,333,A,7,Передний,2010|2011|2012
+Audi,S4,epa-7c144274d1903b9925e9,S4,2.995,333,M,6,Передний,2010|2011|2012
+Audi,S4,epa-d53f78a692975fe1e336,S4,2.995,348,AM,8,Полный,2021
+Audi,S4,epa-96cdfaec1853b433e5a9,S4,2.995,349,SA,8,Полный,2022|2023
+Audi,S4,epa-f006d5a6e0b619c9cc6c,S4,2.995,354,SA,8,Полный,2018|2019
+Audi,S4,epa-a7fdeebf4ff1956aa759,S4,3,349,SA,8,Полный,2024|2025
+Audi,S5,epa-651c7573a22d2b53546f,S5,2.995,333,AM,7,Передний,2013|2014|2015|2016|2017
+Audi,S5,epa-d4401d3918becb4c3315,S5,2.995,333,M,6,Передний,2013|2014|2015|2016|2017
+Audi,S5,epa-e8a768a35cf21d70f66e,S5,3,362,AMS,7,Полный,2025|2026
+Audi,S5,epa-741d96994a13634e5ffa,S5,4.163,354,A,6,Передний,2010|2011|2012
+Audi,S5,epa-c1969209d0c4a4c1e6a0,S5,4.163,354,M,6,Передний,2010|2011|2012
+Audi,S6,epa-99af5d62de18b2ea6067,S6,3.993,450,SA,7,Полный,2016|2017|2018
+Audi,S6,epa-08f7c411f34dd1964f09,S6,5.204,429,A,6,Передний,2010|2011
+Audi,S7,epa-e4ebac84abe93252c38d,S7,2.894,444,SA,8,Полный,2020|2021|2022
+Audi,S7,epa-2404e3639ac4d806389b,S7,2.9,444,AM,8,Полный,2023
+Audi,S7,epa-b24f6ff309e38234b51d,S7,2.9,444,SA,8,Полный,2024|2025
+Audi,S7,epa-e8f0b1059938106031fb,S7,3.993,420,AM,7,Полный,2013|2014|2015
+Audi,S8,epa-d1960074ff04c579799b,S8,3.993,520,SA,8,Полный,2013|2014|2015|2016
+Audi,S8,epa-46af2c4b804be0ad422d,S8,3.996,999,SA,8,Полный,2020|2021|2022
+Audi,S8,epa-972e3c9953dfed6f4f9e,S8,4,563,SA,8,Полный,2023|2024|2025|2026
+Audi,SQ5,epa-5b159b084614c380bc2f,SQ5,2.995,349,AM,8,Полный,2021
+Audi,SQ5,epa-0a8857206f667e92770b,SQ5,2.995,349,SA,8,Полный,2020|2022|2023
+Audi,SQ5,epa-58919ab2b838a2b2ca8e,SQ5,2.995,354,SA,8,Передний,2014|2015|2016|2017
+Audi,SQ5,epa-4147aaf6d8bb5b04ed94,SQ5,2.995,354,SA,8,Полный,2018|2019
+Audi,SQ5,epa-86c653770a554360d0b0,SQ5,3,349,SA,8,Полный,2024|2025
+Audi,SQ5,epa-2e52cba8d7eeac4dfa9f,SQ5,3,362,AMS,7,Полный,2025|2026
+Audi,SQ7,epa-ffb92cbaf8e15650a9c2,SQ7,3.996,500,AM,8,Полный,2020
+Audi,SQ7,epa-6e094b3d5e0be59bd8ad,SQ7,3.996,500,SA,8,Полный,2021|2022
+Audi,SQ7,epa-21001817f98d4844257c,SQ7,4,500,AM,8,Полный,2023
+Audi,SQ7,epa-6d06f38ed2156eb5b96f,SQ7,4,500,SA,8,Полный,2024|2025
+Audi,SQ8,epa-5f3b73b772f54e27e48b,SQ8,3.996,500,AM,8,Полный,2020
+Audi,SQ8,epa-20d80d8ce900d29c4255,SQ8,3.996,500,SA,8,Полный,2021|2022
+Audi,SQ8,epa-a7b3246db9c3d1ab0041,SQ8,4,500,SA,8,Полный,2023|2024|2025
+Audi,TT,epa-7cd4b8df3f815d08ece2,TT,1.984,228,AMS,7,Полный,2019|2020|2021
+Audi,TTS,epa-0bc201c9350573c149f1,TTS,1.984,288,AMS,7,Полный,2019|2020|2021|2022|2023
+Audi,TTS,epa-a289f2b02ddb5b1fa5b5,TTS,1.984,292,AMS,6,Передний,2016|2017|2018
+Audi,e-tron GT,epa-776f89256cf92e9e5153,e-tron GT,0.01,469,OT,1,Полный,2024
+Audi,e-tron GT,epa-e36e87df71c764df3533,e-tron GT,0.01,523,OT,2,Полный,2022|2023
+BMW,ActiveHybrid 3,epa-a313b9d68c9fc34882b8,ActiveHybrid 3,3,300,A,8,Задний,2013|2014|2015
+BMW,ActiveHybrid 5,epa-48a0286450f91c0f71fe,ActiveHybrid 5,3,300,A,8,Задний,2012|2013|2014|2015|2016
+BMW,ActiveHybrid 7,epa-84beae0ff8f04d11ce8c,ActiveHybrid 7,3,300,A,8,Задний,2013|2014|2015
+BMW,ActiveHybrid 7,epa-f567a4ba485437827a0b,ActiveHybrid 7,4.4,455,A,8,Задний,2011|2012
+BMW,ActiveHybrid X6,epa-5fc370db0dd2def774de,ActiveHybrid X6,4.4,400,A,7,Полный,2010|2011
+BMW,Alpina B7,epa-bd9021d94e4f10abddfc,Alpina B7,4.4,600,SA,8,Полный,2020|2021|2022
+BMW,Alpina XB7,epa-d0b01e5ea4fc021dede8,ALPINA XB7,4.4,612,SA,8,Полный,2021|2022
+BMW,Alpina XB7,epa-747869dc56d6e6a9422c,ALPINA XB7,4.4,631,SA,8,Полный,2023|2024|2025|2026
+BMW,M2,epa-8d6f33ce8367147dbd65,M2,3,365,AMS,7,Задний,2016|2017|2018
+BMW,M2,epa-ec16ec45d8226a170911,M2,3,365,M,6,Задний,2016|2017|2018
+BMW,M3,epa-1de02af3e561192658d6,M3,3,425,AMS,7,Задний,2015|2016|2017|2018|2019|2020
+BMW,M3,epa-80e3d2acf422c2e64ca5,M3,3,425,M,6,Задний,2015|2016|2017|2018|2019|2020
+BMW,M3,epa-fb8dc69d0423a7a1a681,M3,4,414,M,6,Задний,2010|2011|2012|2013
+BMW,M3,epa-2b0ab9abee9835be6744,M3,4,414,M,7,Задний,2010|2011|2012|2013
+BMW,M5,epa-5278ec7e79e6a036c474,M5,4.4,553,M,6,Задний,2013|2014|2015|2016|2017
+BMW,M5,epa-6c7a0f355e724b884b17,M5,4.4,553,SA,7,Задний,2013|2014|2015|2016|2017
+BMW,M5,epa-601bfe67d0f0c774e29a,M5,4.4,599,SA,8,Полный,2018|2019
+BMW,M5,epa-4e54a4d005cef74732fd,M5,5,500,M,6,Задний,2010
+BMW,M5,epa-4a3c3ab827132fe19030,M5,5,500,SA,7,Задний,2010
+BMW,M6,epa-fdf380ebc0bc1e363c24,M6,5,500,M,6,Задний,2010
+BMW,M6,epa-eefd65e81473f63b6b8c,M6,5,500,SA,7,Задний,2010
+BMW,XM,epa-aa2ac4f38ab1b5f9be40,XM,4.4,483,SA,8,Полный,2023|2024|2025
+BMW,i8,epa-6a911049e72091281df2,I8,1.5,231,A,6,Полный,2014|2015|2016|2017
+BYD,E6,epa-59d153be7ca74f4a161d,e6,,100,A,1,Передний,2012|2013|2014|2015|2016|2017|2018|2019|2020
+Bentley,Arnage,epa-4200d99a965f60092d9d,Arnage,6.75,500,A,6,Задний,2010
+Bentley,Bentayga,epa-9005d04f0f3c7f579ff8,Bentayga,2.995,335,A,8,Полный,2020|2021
+Bentley,Bentayga,epa-eef5463210553b26071f,Bentayga,3,456,A,8,Полный,2024|2025|2026
+Bentley,Bentayga,epa-11cebc7486886805fbb7,Bentayga,3.996,542,A,8,Полный,2023
+Bentley,Bentayga,epa-26f03df481089c96db5b,Bentayga,4,542,A,8,Полный,2024|2025|2026
+Bentley,Bentayga,epa-fae4193290a76b20d678,Bentayga,5.95,600,SA,8,Полный,2017|2018
+Bentley,Continental GT,epa-3b95a6defc32f195f83b,Continental GT,3.993,500,SA,8,Полный,2013|2014
+Bentley,Continental GT,epa-3aea344199ca151f5996,Continental GT,3.993,520,SA,8,Полный,2015|2016|2017|2018
+Bentley,Continental GT,epa-8fc225323878dc4b67c6,Continental GT,3.996,542,AMS,8,Полный,2023|2024
+Bentley,Continental GT,epa-5f9439ad8e7498de2615,Continental GT,5.95,650,AMS,8,Полный,2022|2023|2024
+Bentley,Continental GT,epa-85db3a721d936c8e0e76,Continental GT,5.998,616,SA,8,Передний,2013|2014|2015|2016|2017|2018
+Bentley,Continental GTC,epa-a9b221d677c81a4f908f,CONTINENTAL GTC,5.998,600,A,6,Передний,2010
+Bentley,Continental Supersports,epa-f33466466d4305f7c090,Continental Supersports,5.998,621,A,6,Передний,2010|2011|2012|2013
+Bentley,Flying Spur,epa-24606fc68c7befa9117f,Flying Spur,3.996,542,AMS,8,Полный,2023
+Bentley,Flying Spur,epa-e04e8faae1e4ac7c2761,Flying Spur,3.996,542,SA,8,Полный,2021|2022
+Bentley,Flying Spur,epa-6422f499e6584a7d432b,Flying Spur,4,542,AMS,8,Полный,2024
+Bentley,Flying Spur,epa-c3e04db96984772a2129,Flying Spur,4,771,AMS,8,Полный,2025|2026
+Bentley,Flying Spur,epa-8b4df7a52dd18e6476b2,Flying Spur,5.95,626,AMS,8,Полный,2024
+Bentley,Mulsanne,epa-0c3bedf49f73989be61d,Mulsanne,6.8,505,SA,8,Задний,2011|2012|2013|2014|2015
+Bugatti,Veyron,epa-19385351eeed99618a06,Veyron,7.997,1001,A,7,Полный,2010
+Buick,Cascada,epa-e14439045274371eba37,CASCADA,1.6,200,SA,6,Передний,2016|2017|2018|2019
+Buick,Enclave,epa-6271e3d65e76915f5aa8,ENCLAVE AWD,3.6,288,A,6,Задний,2011|2013|2014|2015|2016|2017
+Buick,Enclave,epa-2a11a498400d1908df31,ENCLAVE AWD,3.6,310,A,9,Передний,2024
+Buick,Enclave,epa-625953f6a530ce263254,ENCLAVE FWD,2.5,328,A,8,Передний,2026
+Buick,Enclave,epa-dc9a961d83db79b8d24b,ENCLAVE FWD,3.6,310,A,9,Передний,2024
+Buick,Encore,epa-b638250d0f1ec2beffcd,ENCORE,1.4,148,SA,6,Передний,2016|2017|2018
+Buick,Encore,epa-7f9d58115fc1f9bf1277,ENCORE,1.4,153,SA,6,Передний,2019
+Buick,Encore,epa-cf7b6555de5d21f11806,ENCORE AWD,1.4,138,SA,6,Передний,2013|2014|2018|2019|2020|2021
+Buick,Encore,epa-8ba5ffad438bcd26a1eb,ENCORE AWD,1.4,148,SA,6,Передний,2016|2017|2018
+Buick,Encore,epa-350b0204bc2a7752bae4,ENCORE AWD,1.4,153,SA,6,Передний,2019|2021|2022
+Buick,Encore,epa-6c494e06689743ddc021,ENCORE FWD,1.4,138,SA,6,Передний,2019|2020|2021
+Buick,Encore,epa-35a8a29aae249b588690,ENCORE FWD,1.4,153,SA,6,Передний,2021
+Buick,Encore Gx,epa-f772a2789a3dd8870a6d,ENCORE GX AWD,1.3,155,A,9,Передний,2020|2021|2022|2023|2024|2025|2026
+Buick,Encore Gx,epa-6b4f233866e3c4bb4fd7,ENCORE GX AWD,1.3,155,A,9,Полный,2024|2025|2026
+Buick,Encore Gx,epa-d3b35fdc2bf1eed3ecf8,ENCORE GX FWD,1.2,137,CVT,1,Передний,2020|2022|2023|2025|2026
+Buick,Encore Gx,epa-b90ec2d84b55a88e9398,ENCORE GX FWD,1.2,137,CVT,1,Полный,2024
+Buick,Encore Gx,epa-cc0d939923cacd4d6e9c,ENCORE GX FWD,1.3,155,CVT,1,Передний,2020|2021|2022|2023
+Buick,Encore Gx,epa-49111b9449183110ce8e,ENCORE GX FWD,1.3,155,CVT,1,Полный,2024|2025|2026
+Buick,Envision,epa-06a5b948eff630c2a683,ENVISION AWD,2,228,SA,9,Передний,2024|2025|2026
+Buick,Envision,epa-715959a2e4feece0ba7f,ENVISION AWD,2,237,SA,9,Передний,2022|2023
+Buick,Envision,epa-a38714d1089a862ebe4f,ENVISION AWD,2,252,A,6,Передний,2016|2017|2018
+Buick,Envision,epa-0e493c489c158cc6c9a4,ENVISION AWD,2,252,A,9,Передний,2019|2020
+Buick,Envision,epa-67926a04cc20e5dd7613,ENVISION AWD,2.5,193,A,6,Передний,2017
+Buick,Envision,epa-c5e6aa8e3ec8ea2cbc5a,ENVISION AWD,2.5,197,A,6,Передний,2018|2019|2020
+Buick,Envision,epa-391e992c41bd249876dd,ENVISION FWD,2,237,SA,9,Передний,2021|2022|2023
+Buick,Envision,epa-b2052c2a000ec9029d6b,ENVISION FWD,2.5,193,A,6,Передний,2017|2018|2019|2020
+Buick,Envista,epa-38a0070003c8b427e8cc,ENVISTA,1.2,137,A,6,Передний,2024|2025|2026
+Buick,Lacrosse,epa-655ebf040d05be0e41ce,LACROSSE,2.4,182,SA,6,Передний,2011|2012|2013|2015|2016
+Buick,Lacrosse,epa-c7cc7d80fc6a24cdcba1,LACROSSE,2.5,193,A,6,Передний,2018|2019
+Buick,Lacrosse,epa-d9c5e38afd83a4599395,LACROSSE,3.6,255,SA,6,Передний,2011|2012|2013
+Buick,Lacrosse,epa-881a0072a4585049c01a,LACROSSE,3.6,280,SA,6,Передний,2012|2013|2014
+Buick,Lacrosse,epa-0aa331008451aa21fac9,LACROSSE,3.6,304,SA,6,Задний,2012
+Buick,Lacrosse,epa-dc2137be7639e398847c,LACROSSE,3.6,310,SA,8,Передний,2017
+Buick,Lacrosse,epa-57094155d044c26fc92a,LACROSSE,3.6,310,SA,9,Передний,2018|2019
+Buick,Lacrosse,epa-2f860b0effa063f4bbf3,LACROSSE AWD,3.6,255,SA,6,Передний,2011|2012
+Buick,Lacrosse,epa-619534b5a96c5ec124b7,LACROSSE AWD,3.6,280,SA,6,Передний,2012
+Buick,Lacrosse,epa-37ff501a6af1e82ce7d5,LACROSSE AWD,3.6,303,SA,6,Передний,2015|2016
+Buick,Lacrosse,epa-41ae8ce2af81e043d3f5,LACROSSE AWD,3.6,310,SA,8,Передний,2017
+Buick,Lacrosse,epa-e03e3bde666a78c6535a,LACROSSE AWD,3.6,310,SA,9,Передний,2018|2019
+Buick,Lucerne,epa-80c5ce519b2640984e0e,LUCERNE,3.9,236,A,4,Передний,2011
+Buick,Regal,epa-954eb6cead3e6db46797,REGAL,2,220,M,6,Передний,2011|2013
+Buick,Regal,epa-8bdd93f56d2ac0cee960,REGAL,2,220,SA,6,Передний,2011|2012|2013
+Buick,Regal,epa-83d2879500bfeb277a1f,REGAL,2,260,SA,6,Передний,2012|2013
+Buick,Regal,epa-d692f9eecc58ab831efa,REGAL,2,260,SA,9,Передний,2018|2019|2020
+Buick,Regal,epa-6610b5cc12e259526ef8,REGAL,2,270,M,6,Передний,2012
+Buick,Regal,epa-85fb277cd1ab09e2cd66,REGAL,2.4,182,SA,6,Передний,2012|2013|2014|2015|2016|2017
+Buick,Regal,epa-a7fd065f47de09819ec7,REGAL AWD,2,260,SA,6,Передний,2014|2015|2016|2017
+Buick,Regal,epa-ef2c9677d2837dea036b,REGAL AWD,2,260,SA,8,Передний,2018
+Buick,Regal,epa-7ab54632d000143197f6,REGAL AWD,3.6,310,SA,9,Передний,2020
+Buick,Verano,epa-cf24e882ea3af043d322,VERANO,2,250,M,6,Передний,2013|2014|2015|2016
+Buick,Verano,epa-733b2dd149ad26dd6ec1,VERANO,2.4,180,SA,6,Передний,2012|2013|2014|2016|2017
+Buick,Verano,epa-273fc7c44b1600866642,VERANO,2.4,182,SA,6,Передний,2015
+Cadillac,ATS,epa-ad7b80aa783343266d56,ATS,2,172,M,6,Задний,2013
+Cadillac,ATS,epa-e230ddcbfb59ab568a60,ATS,2,272,M,6,Задний,2014|2015|2016|2018
+Cadillac,ATS,epa-a8f34d9298c3637ad6e3,ATS,2,272,SA,6,Задний,2013|2014|2015
+Cadillac,ATS,epa-aa1d325f1c384bffb0de,ATS,2,272,SA,8,Задний,2016|2017|2018
+Cadillac,ATS,epa-255de1eebbf1f64e95cd,ATS,2.5,196,SA,6,Задний,2015
+Cadillac,ATS,epa-e220763d2acc64bd45cc,ATS,2.5,202,SA,6,Задний,2013|2014
+Cadillac,ATS,epa-1f3c233e45e7cc237d93,ATS,2.5,202,SA,8,Задний,2016|2017
+Cadillac,ATS,epa-bc47c489961eb4590a1d,ATS,3.6,301,SA,6,Задний,2013|2014|2015
+Cadillac,ATS,epa-2c35be8e5f8c0391ba0e,ATS AWD,2,272,SA,8,Задний,2016|2017|2018
+Cadillac,CT4,epa-d3eb863da3e2b1fdb663,CT4,2,237,SA,10,Задний,2020|2021
+Cadillac,CT4,epa-da61d4fb6c52aabf0326,CT4,2,237,SA,8,Задний,2022|2023|2024|2025|2026
+Cadillac,CT4,epa-e000251081512b90157a,CT4,2.7,309,SA,10,Задний,2020|2021|2022|2023|2024|2025|2026
+Cadillac,CT4,epa-4e6d2079b6f037703625,CT4 AWD,2,237,SA,10,Задний,2020|2021
+Cadillac,CT4,epa-df56b50f37ffd17f93d8,CT4 AWD,2,237,SA,8,Задний,2022|2023
+Cadillac,CT4,epa-e46b634517cbd1c9c701,CT4 AWD,2,237,SA,8,Полный,2024|2025|2026
+Cadillac,CT4,epa-b54d4e648e8d5741ea9d,CT4 AWD,2.7,309,SA,10,Задний,2020|2021|2022|2023|2024|2025|2026
+Cadillac,CT4,epa-996b2c7b9581dffc7af4,CT4 AWD,2.7,320,SA,10,Полный,2020
+Cadillac,CT5,epa-3d99b8506712af6a74bb,CT5,2,237,SA,10,Задний,2020|2021|2022|2023|2024
+Cadillac,CT5,epa-be1723270ac70bd6e772,CT5,2,237,SA,10,Полный,2025|2026
+Cadillac,CT5,epa-77dff1a96ac80631fd81,CT5,3,335,SA,10,Задний,2020|2021|2022|2023|2024
+Cadillac,CT5,epa-07b69f3b7db905869b5d,CT5,3,360,SA,10,Полный,2025|2026
+Cadillac,CT5,epa-5629a1c736b0f240311f,CT5 AWD,2,237,SA,10,Задний,2020|2021|2022|2023|2024
+Cadillac,CT5,epa-cb34bbf006c92ca8158c,CT5 AWD,2,237,SA,10,Полный,2020|2021|2024|2025|2026
+Cadillac,CT5,epa-89815171afedcde5113d,CT5 AWD,3,335,SA,10,Задний,2020|2021|2022|2023|2024
+Cadillac,CT5,epa-60bf9a6aa97047a59a1a,CT5 AWD,3,355,SA,10,Полный,2020
+Cadillac,CT5,epa-3d6852b2b358ca372fe0,CT5 AWD,3,360,SA,10,Полный,2025|2026
+Cadillac,CT6,epa-b25c11ff9fd193334fcd,CT6,2,237,SA,10,Задний,2019
+Cadillac,CT6,epa-142f1cb33a128170aa0e,CT6,2,272,SA,8,Задний,2016|2017|2018
+Cadillac,CT6,epa-5781e57757a05c623464,CT6,3.6,335,SA,8,Задний,2016|2017|2018
+Cadillac,CT6,epa-0845bc2b455bdcd52604,CT6 AWD,3,400,SA,10,Задний,2019
+Cadillac,CT6,epa-469a1e08ce221844bff5,CT6 AWD,3,400,SA,8,Задний,2016|2017|2018
+Cadillac,CT6,epa-130bf7b8b8d65e4b7eba,CT6 AWD,3.6,335,SA,10,Задний,2019|2020
+Cadillac,CT6,epa-67476b8ec3af7132969a,CT6 AWD,3.6,335,SA,8,Задний,2018
+Cadillac,CT6,epa-ecf92545d082bb6b6bc4,CT6 AWD,4.2,500,SA,10,Полный,2019|2020
+Cadillac,CTS,epa-0ee3fd8aa682b4226ee8,CTS,2,268,SA,8,Задний,2019
+Cadillac,CTS,epa-d05ec8f3983d064f6156,CTS,2,272,SA,8,Задний,2018
+Cadillac,CTS,epa-7fd6270c4ef85e9f045a,CTS,3,265,M,6,Задний,2011|2012
+Cadillac,CTS,epa-f6ce1fe1e97905d7e401,CTS,3,265,SA,6,Задний,2011|2012
+Cadillac,CTS,epa-7a43f720e842171f3994,CTS,3.6,300,M,6,Задний,2011
+Cadillac,CTS,epa-8fd90cdc80d07f6edf65,CTS,3.6,335,SA,8,Задний,2019
+Cadillac,CTS,epa-0f34a581a08b8182ca57,CTS,3.6,420,SA,8,Задний,2017
+Cadillac,CTS,epa-1e8da60e0639e4488e6c,CTS,6.2,550,M,6,Задний,2011|2012
+Cadillac,CTS,epa-3343a16942bfe236eeb6,CTS,6.2,550,SA,6,Задний,2011|2012
+Cadillac,CTS,epa-1e6d2b201214fb5c5be4,CTS,6.2,580,SA,6,Задний,2013
+Cadillac,CTS,epa-bf73a131a347d3738c9d,CTS AWD,2,268,SA,8,Задний,2019
+Cadillac,CTS,epa-74dda862a85e6812c6e0,CTS AWD,3,265,SA,6,Задний,2011|2012
+Cadillac,CTS,epa-ef373c5fc4589cc7fcc7,CTS AWD,3.6,304,SA,6,Задний,2011|2012
+Cadillac,Celestiq,epa-f3093fa1ed1f4bbeea6b,CELESTIQ,0.001,604,A,1,Полный,2025|2026
+Cadillac,DTS,epa-cc495577d8968dfe89b1,DTS,4.6,275,A,4,Передний,2011
+Cadillac,ELR,epa-54ed77c1f21b3cf8a724,ELR,1.4,84,CVT,1,Передний,2016
+Cadillac,Escalade,epa-1cdfd4a6580affe85fbc,ESCALADE 2WD,6.2,403,A,6,Задний,2011|2012|2013
+Cadillac,Escalade,epa-ff59f290e5f9983f6a06,ESCALADE 2WD,6.2,420,A,10,Задний,2018|2019|2020
+Cadillac,Escalade,epa-61f65804992ea3aafd4d,ESCALADE 2WD,6.2,425,A,6,Задний,2014|2015
+Cadillac,Escalade,epa-03df1c1cf8c1f37052ec,ESCALADE 2WD,6.2,425,A,8,Задний,2015|2016|2017|2018
+Cadillac,Escalade,epa-31479d097e54c020361a,ESCALADE 4WD,3,277,A,10,Задний,2021|2022|2023|2024
+Cadillac,Escalade,epa-1d6aebd71798019f3e2a,ESCALADE 4WD,6.2,420,A,10,Задний,2018|2019|2020
+Cadillac,Escalade,epa-643364e65ec4c52dc787,ESCALADE 4WD,6.2,425,A,10,Задний,2021
+Cadillac,Escalade,epa-75c1c182c47be13c6f65,ESCALADE 4WD,6.2,425,A,10,Полный,2021|2022|2023|2024
+Cadillac,Escalade,epa-155883b9f29f0123bd83,ESCALADE AWD,6.2,403,A,6,Задний,2011|2012|2013
+Cadillac,Limousine,epa-8b7bdcbc7b08db394511,LIMOUSINE,4.6,275,A,4,Передний,2011
+Cadillac,Lyriq,epa-94880302f40f7cac1aad,LYRIQ,0.001,340,A,1,Полный,2024|2025|2026
+Cadillac,Lyriq,epa-2a1ca46ebe9029bd134a,LYRIQ AWD,0.001,500,A,1,Полный,2023|2024
+Cadillac,Lyriq,epa-7d64748426f9760bc218,LYRIQ AWD,0.001,515,A,1,Полный,2025|2026
+Cadillac,Optiq,epa-7b011f72dcf9c6024202,OPTIQ AWD,0.001,295,A,1,Полный,2025
+Cadillac,Optiq,epa-901ab349631b5c3d3ae2,OPTIQ AWD,0.001,440,A,1,Полный,2026
+Cadillac,Optiq,epa-e3b2b9fb0a63b57741e2,OPTIQ RWD,0.001,315,A,1,Полный,2026
+Cadillac,SRX,epa-85c7c61ae6df3a31212d,SRX 2WD,3,265,SA,6,Передний,2011
+Cadillac,SRX,epa-c7a62d8f067e3741fa92,SRX 2WD,3.6,280,SA,6,Передний,2012|2013|2014|2015|2016
+Cadillac,SRX,epa-7a8f92ca240e498f464e,SRX AWD,2.8,300,SA,6,Задний,2011
+Cadillac,SRX,epa-a6d7a8f86ca64b67af97,SRX AWD,3,265,SA,6,Задний,2011
+Cadillac,SRX,epa-e15da0a4ad06599b8e50,SRX AWD,3.6,280,SA,6,Передний,2012|2013|2014|2015|2016
+Cadillac,SRX,epa-85b6c40d7560042d9c24,SRX AWD,3.6,308,SA,6,Передний,2016
+Cadillac,Vistiq,epa-1285b3c649206ebcab1e,Vistiq,0.001,615,A,1,Полный,2026
+Cadillac,XT4,epa-60d09b5c12d04a3bf64e,XT4 AWD,2,235,SA,9,Полный,2024|2025
+Cadillac,XT4,epa-c584d2258e1fb3388558,XT4 AWD,2,237,SA,9,Передний,2019|2020|2021|2022|2023|2024|2025
+Cadillac,XT4,epa-4f092b892910e6281bff,XT4 FWD,2,237,SA,9,Передний,2019|2020|2021|2023
+Cadillac,XT5,epa-53b8a34f3347ccf312e6,XT5,3.6,310,SA,8,Передний,2017|2018|2019
+Cadillac,XT5,epa-7f14df589049eebff6d8,XT5 AWD,2,237,SA,9,Передний,2020|2021|2022|2023|2024|2025|2026
+Cadillac,XT5,epa-48b53989d55c1d2bca38,XT5 AWD,3.6,310,SA,8,Передний,2017|2018|2019
+Cadillac,XT5,epa-fa8c49fe0616715ffc8b,XT5 AWD,3.6,310,SA,9,Передний,2020|2021|2022|2023|2024|2025|2026
+Cadillac,XT5,epa-7e8b84acbab1fd725ee6,XT5 FWD,2,237,SA,9,Передний,2020|2021|2022|2023|2024|2025|2026
+Cadillac,XT5,epa-23beb6622ce76ecf6da1,XT5 FWD,3.6,310,SA,9,Передний,2020|2021|2022|2023|2024|2025|2026
+Cadillac,XT6,epa-63fe519e26b061155b49,XT6 AWD,2,237,SA,9,Передний,2021|2022|2023|2024|2025|2026
+Cadillac,XT6,epa-10a1f76c2ae4e9cc11f3,XT6 AWD,3.6,310,SA,9,Передний,2020|2021|2022|2023|2024|2025
+Cadillac,XT6,epa-85a786d02d338990e049,XT6 FWD,2,237,SA,9,Передний,2021|2022|2023|2024|2025
+Cadillac,XT6,epa-13d6d42e47141696a575,XT6 FWD,3.6,310,SA,9,Передний,2020|2021|2022
+Cadillac,XTS,epa-4f4d23828fb78fe73de9,XTS,3.6,255,SA,6,Передний,2013
+Cadillac,XTS,epa-c81cc16be855312b3c1f,XTS,3.6,303,SA,6,Передний,2014|2015|2017
+Cadillac,XTS,epa-ecec22cc019e9028938b,XTS,3.6,305,SA,6,Передний,2018|2019
+Cadillac,XTS,epa-b3dee5e4fd863558188b,XTS AWD,3.6,303,SA,6,Передний,2013|2014|2016|2017
+Cadillac,XTS,epa-3af4c77deffe2badc3de,XTS AWD,3.6,305,SA,6,Передний,2018|2019
+Cadillac,XTS,epa-b75b88bf82c06db272f9,XTS AWD,3.6,410,SA,6,Передний,2014|2015|2016|2017|2018|2019
+Chevrolet,Aveo,epa-54c8fd083acd5353784f,AVEO,1.6,103,A,4,Передний,2011
+Chevrolet,Aveo,epa-b1c66efd35471717500d,AVEO,1.6,103,M,5,Передний,2011
+Chevrolet,Blazer,epa-2450171e3a1537b762c3,BLAZER AWD,2,237,A,9,Передний,2022|2023|2024|2025|2026
+Chevrolet,Blazer,epa-e1254fa45d3c35d9d69e,BLAZER AWD,3.6,308,A,9,Передний,2019|2021|2022|2023|2024|2025|2026
+Chevrolet,Blazer,epa-916028bfcb1323e079b2,BLAZER FWD,2,237,A,9,Передний,2022|2023|2024|2025|2026
+Chevrolet,Blazer,epa-20ea5e4671dffbc6165d,BLAZER FWD,2.5,193,A,9,Передний,2019|2020|2021
+Chevrolet,Blazer,epa-fbd1d14ca1f58693c18b,BLAZER FWD,3.6,308,A,9,Передний,2019|2020|2021|2024
+Chevrolet,Blazer EV,epa-ca169092f9c80458164d,BLAZER EV AWD,0.001,295,A,1,Полный,2024
+Chevrolet,Blazer EV,epa-a32cbac90e56db8063c5,BLAZER EV AWD,0.001,300,A,1,Полный,2025|2026
+Chevrolet,Blazer EV,epa-fab25016701705f1133f,BLAZER EV AWD,0.001,500,A,1,Полный,2024
+Chevrolet,Blazer EV,epa-9146ea076dcc707d0351,BLAZER EV AWD,0.001,515,A,1,Полный,2025|2026
+Chevrolet,Blazer EV,epa-8731e57aa9efcf2b1e71,BLAZER EV AWD,0.001,595,A,1,Полный,2025|2026
+Chevrolet,Blazer EV,epa-a2fd4aec719b530c6700,BLAZER EV FWD,0.001,220,A,1,Полный,2025|2026
+Chevrolet,Blazer EV,epa-a287fc92481f0ab35846,BLAZER EV RWD,0.001,340,A,1,Полный,2024|2025
+Chevrolet,Bolt,epa-11a5cfc433107de33c64,BOLT,,200,A,1,Передний,2017|2018|2019
+Chevrolet,Bolt EV,epa-62da76daf0afc5c30d07,BOLT EV,,200,CVT,1,Передний,2020|2021
+Chevrolet,Bolt EV,epa-9d13b332525de34be789,BOLT EV,0.001,200,CVT,1,Передний,2022|2023
+Chevrolet,Bolt Euv,epa-05dcdd7ddf6bee4ea843,BOLT EUV,0.001,200,CVT,1,Передний,2022|2023
+Chevrolet,Bolt Euv,epa-3f6fa7dbc1468d102d46,BOLT EUV,0.01,200,CVT,1,Передний,2022|2023
+Chevrolet,Camaro,epa-26f3cf75dd9e65d9853f,CAMARO,2,272,M,6,Задний,2016|2017|2018|2019|2020
+Chevrolet,Camaro,epa-759919b1d6b49df271cf,CAMARO,2,272,SA,8,Задний,2016|2017|2018|2019|2020
+Chevrolet,Camaro,epa-bede6c89c41613fdc670,CAMARO,2,275,M,6,Задний,2021|2022|2023
+Chevrolet,Camaro,epa-fae3392b03eefd20725d,CAMARO,2,275,SA,8,Задний,2021|2022|2023
+Chevrolet,Camaro,epa-b198fb2e198eb2243c3c,CAMARO,3.6,304,A,6,Задний,2011|2012|2014|2015
+Chevrolet,Camaro,epa-f310aec2fc3d15ec6fe4,CAMARO,3.6,304,M,6,Задний,2011|2012
+Chevrolet,Camaro,epa-bcd8b7ab714a576c550f,CAMARO,3.6,304,SA,6,Задний,2011|2012|2013
+Chevrolet,Camaro,epa-c83ac5a8d7328068399b,CAMARO,3.6,335,M,6,Задний,2016|2017|2018|2019|2020|2021|2022|2023|2024
+Chevrolet,Camaro,epa-150ca5bc420019974109,CAMARO,3.6,335,SA,10,Задний,2020|2021|2022|2023|2024
+Chevrolet,Camaro,epa-181bf1efb603ca6bb22d,CAMARO,3.6,335,SA,8,Задний,2016|2017|2018|2019
+Chevrolet,Camaro,epa-4973fd90807be0ab7f83,CAMARO,6.2,400,SA,6,Задний,2012|2013|2014|2015
+Chevrolet,Camaro,epa-be392892ff1984291044,CAMARO,6.2,420,M,6,Задний,2011|2012|2013
+Chevrolet,Camaro,epa-a5041067474e10db65f8,CAMARO,6.2,420,SA,6,Задний,2011|2012|2013
+Chevrolet,Camaro,epa-e1f4fb0e6139c2d3fbb9,CAMARO,6.2,455,M,6,Задний,2016|2017|2018|2019|2020|2021|2022|2023|2024
+Chevrolet,Camaro,epa-efe2e6d0beef4f6791c0,CAMARO,6.2,455,SA,10,Задний,2019|2020|2021|2022|2023|2024
+Chevrolet,Camaro,epa-d891f05ba12651c05387,CAMARO,6.2,455,SA,8,Задний,2016|2017|2018
+Chevrolet,Camaro,epa-82fe86405f80558598fc,CAMARO,6.2,550,M,6,Задний,2012|2013|2014
+Chevrolet,Camaro,epa-f9f8d10ddde8c986c549,CAMARO,6.2,556,SA,6,Задний,2015
+Chevrolet,Camaro,epa-ca0d2c7f54b410f81e9b,CAMARO,6.2,650,A,10,Задний,2017
+Chevrolet,Camaro,epa-e7bc48cf7f40c4b032e8,CAMARO,6.2,650,M,6,Задний,2017|2018|2019|2020|2021|2022|2023|2024
+Chevrolet,Camaro,epa-be0e9e7d7b44df6e533e,CAMARO,6.2,650,SA,10,Задний,2017|2018|2019|2020|2021|2022|2023|2024
+Chevrolet,Camaro,epa-cb9d84bfaa67c4676484,CAMARO,7,505,M,6,Задний,2014|2015
+Chevrolet,Captiva,epa-455b2a7125426e16c21b,CAPTIVA AWD,3,264,A,6,Передний,2012
+Chevrolet,Captiva,epa-5da4d461ede862751e79,CAPTIVA FWD,3,264,A,6,Передний,2012|2013
+Chevrolet,Colorado,epa-3de1c5f0f523ee868a43,COLORADO 2WD,2.5,194,A,6,Задний,2015|2016|2017|2018|2019|2020
+Chevrolet,Colorado,epa-d987b6062a4029ccff3b,COLORADO 2WD,2.5,194,M,6,Задний,2015|2016|2017|2018|2019
+Chevrolet,Colorado,epa-4e83d99a880651a1753f,COLORADO 2WD,2.5,200,A,6,Задний,2021|2022
+Chevrolet,Colorado,epa-b8fbcebe779620fac1b6,COLORADO 2WD,2.7,310,A,8,Задний,2023
+Chevrolet,Colorado,epa-2b4223265eb0443acbd5,COLORADO 2WD,2.7,310,A,8,Полный,2024|2025|2026
+Chevrolet,Colorado,epa-d815f4af4d7ce8767ce6,COLORADO 2WD,2.8,181,A,6,Задний,2019|2020|2021|2022
+Chevrolet,Colorado,epa-00d32d90d122593c00c7,COLORADO 2WD,2.9,190,A,4,Задний,2011|2012
+Chevrolet,Colorado,epa-8eb1724089459bf1d951,COLORADO 2WD,2.9,190,M,5,Задний,2011|2012
+Chevrolet,Colorado,epa-10ef2ca3e9417bba0341,COLORADO 2WD,3.6,300,A,6,Задний,2015|2016
+Chevrolet,Colorado,epa-62c258e20cf9aab6f11e,COLORADO 2WD,3.6,308,A,8,Задний,2017|2018|2019|2020|2021|2022
+Chevrolet,Colorado,epa-052a0483fd5e00379f1f,COLORADO 2WD,3.7,245,A,4,Задний,2011|2012
+Chevrolet,Colorado,epa-b30898a22875b729235c,COLORADO 4WD,2.5,194,A,6,Задний,2015|2016|2017|2018|2019|2020
+Chevrolet,Colorado,epa-fcf5ce9597395bb3f579,COLORADO 4WD,2.5,200,A,6,Задний,2021|2022
+Chevrolet,Colorado,epa-00a3a0daec7afcb81d90,COLORADO 4WD,2.7,310,A,8,Задний,2023
+Chevrolet,Colorado,epa-13c32a7ad48a5c139392,COLORADO 4WD,2.7,310,A,8,Полный,2024|2025|2026
+Chevrolet,Colorado,epa-82ed72b9d5beb444c952,COLORADO 4WD,2.8,181,A,6,Задний,2019|2020|2021|2022
+Chevrolet,Colorado,epa-a493f2e3a1db09afa57e,COLORADO 4WD,2.9,190,A,4,Задний,2011|2012
+Chevrolet,Colorado,epa-be913d3a2424c5999d0a,COLORADO 4WD,2.9,190,M,5,Задний,2011|2012
+Chevrolet,Colorado,epa-14190cf2f5f20cf31e72,COLORADO 4WD,3.6,300,A,6,Задний,2015|2016
+Chevrolet,Colorado,epa-4689fd9423c50fb88707,COLORADO 4WD,3.6,308,A,8,Задний,2017|2018|2019|2020|2021|2022
+Chevrolet,Colorado,epa-4d7e92704a4360a72f0a,COLORADO 4WD,3.7,245,A,4,Задний,2011|2012
+Chevrolet,Corvette,epa-943c8942c5fa9f507efc,CORVETTE,6.2,420,M,6,Задний,2011|2012|2013
+Chevrolet,Corvette,epa-82ac8bbffe02a23c3c96,CORVETTE,6.2,420,SA,6,Задний,2011|2012|2013
+Chevrolet,Corvette,epa-5326120d9c31f21631c0,CORVETTE,6.2,450,M,7,Задний,2014|2015|2016|2017|2018
+Chevrolet,Corvette,epa-25859b520ffd4aeb14fd,CORVETTE,6.2,450,SA,6,Задний,2014
+Chevrolet,Corvette,epa-321c56196532b40ccac6,CORVETTE,6.2,455,M,7,Задний,2017|2018|2019
+Chevrolet,Corvette,epa-53850d82c66aac5a2ca5,CORVETTE,6.2,455,SA,8,Задний,2015|2016|2017|2018|2019
+Chevrolet,Corvette,epa-485379a9f4d111cdb70a,CORVETTE,6.2,495,SA,8,Задний,2020|2021|2022|2023|2024|2025|2026
+Chevrolet,Corvette,epa-ccb7ad8a157b7ecae270,CORVETTE,6.2,620,M,6,Задний,2011
+Chevrolet,Corvette,epa-a399a7c05c792f45640b,CORVETTE,6.2,625,M,7,Задний,2019
+Chevrolet,Corvette,epa-e72537b077a6e34a6d96,CORVETTE,6.2,638,M,6,Задний,2012|2013
+Chevrolet,Corvette,epa-f644b82ba17144b93b34,CORVETTE,6.2,650,M,7,Задний,2015|2016|2017|2018
+Chevrolet,Corvette,epa-e4b25d754fe8ac9cc193,CORVETTE,6.2,650,SA,8,Задний,2015|2016|2017|2018|2019
+Chevrolet,Corvette,epa-c03627787ca679dd8b10,CORVETTE,6.2,750,M,7,Задний,2019
+Chevrolet,Corvette,epa-d7f604a0d8e9d8c30eb4,CORVETTE,6.2,750,SA,8,Задний,2019
+Chevrolet,Corvette,epa-ef77f29853c79e44e6e0,CORVETTE,7,505,M,6,Задний,2011|2012|2013
+Chevrolet,Cruze,epa-ffa2c612e94e3870d314,CRUZE,1.4,138,M,6,Передний,2012|2013|2014|2015|2016
+Chevrolet,Cruze,epa-8984ab02dbd69febcf7f,CRUZE,1.4,140,SA,6,Передний,2011|2012|2013|2014
+Chevrolet,Cruze,epa-cd65788651f2a4d544b2,CRUZE,1.4,148,M,6,Передний,2016|2017|2018
+Chevrolet,Cruze,epa-ffc2fbacee0b4bbd0351,CRUZE,1.4,148,SA,6,Передний,2016|2017|2018
+Chevrolet,Cruze,epa-9e03c82dafce49e91342,CRUZE,1.4,153,CVT,1,Передний,2019
+Chevrolet,Cruze,epa-9a853d3ab2424c1a0afd,CRUZE,1.4,153,SA,6,Передний,2019
+Chevrolet,Cruze,epa-b6089719ab2215ae776b,CRUZE,1.6,136,A,9,Передний,2017|2018|2019
+Chevrolet,Cruze,epa-be251275ca6f2ab29b2a,CRUZE,1.6,136,M,6,Передний,2017|2018
+Chevrolet,Cruze,epa-6f089c695aceac089ac1,CRUZE,1.8,138,M,6,Передний,2012|2013|2014|2015|2016
+Chevrolet,Cruze,epa-5e0e590f5190b65495e8,CRUZE,1.8,140,A,6,Передний,2011|2013|2014|2015|2016
+Chevrolet,Cruze,epa-f8cd0100a11e204bf89c,CRUZE,1.8,140,M,6,Передний,2011
+Chevrolet,Cruze,epa-7be66c5f9d356b85a675,CRUZE,1.8,140,SA,6,Передний,2012
+Chevrolet,Cruze,epa-d4d959af079b205b5c2d,CRUZE,2,148,SA,6,Передний,2014|2015
+Chevrolet,Equinox,epa-d12502e0f0403a2447cf,EQUINOX,1.5,170,A,6,Передний,2018|2019
+Chevrolet,Equinox,epa-5b1b89869d0615e3197b,EQUINOX AWD,1.5,170,A,6,Передний,2018|2019|2020|2021|2022
+Chevrolet,Equinox,epa-6eba5cebde0d2a419d49,EQUINOX AWD,1.5,175,A,6,Передний,2023|2024
+Chevrolet,Equinox,epa-5d53424771195fe7dd3f,EQUINOX AWD,1.5,175,A,6,Полный,2024
+Chevrolet,Equinox,epa-b4f8422451e1808fafbe,EQUINOX AWD,1.5,175,A,8,Полный,2025|2026
+Chevrolet,Equinox,epa-5635c931030d79ef9a13,EQUINOX AWD,1.6,136,A,6,Передний,2018|2019
+Chevrolet,Equinox,epa-629399e838404a9fbeb8,EQUINOX AWD,2,252,A,9,Передний,2018|2019|2020
+Chevrolet,Equinox,epa-ec4ceaf029c59c2e4213,EQUINOX AWD,2.4,182,A,6,Задний,2011|2012
+Chevrolet,Equinox,epa-dbbf15e977c19ccc7c21,EQUINOX AWD,2.4,182,A,6,Передний,2013|2014|2016
+Chevrolet,Equinox,epa-c019458d4e5bff5100a2,EQUINOX AWD,3,264,A,6,Задний,2012
+Chevrolet,Equinox,epa-f8c6b04b7a49ef546de4,EQUINOX AWD,3,264,A,6,Передний,2011|2012|2013|2014
+Chevrolet,Equinox,epa-be3f9019113cedb6a3cb,EQUINOX AWD,3.6,267,A,6,Передний,2014
+Chevrolet,Equinox,epa-2ff16a146e69682027f3,EQUINOX AWD,3.6,308,A,6,Передний,2013|2014|2015|2016|2017
+Chevrolet,Equinox,epa-63bc6053bb3e2fc2848d,EQUINOX FWD,1.5,170,A,6,Передний,2020|2021|2022
+Chevrolet,Equinox,epa-568d412a567fff4b055d,EQUINOX FWD,1.5,175,A,6,Передний,2023|2024
+Chevrolet,Equinox,epa-863b2f568c9fcfc38b88,EQUINOX FWD,1.5,175,CVT,1,Передний,2025|2026
+Chevrolet,Equinox,epa-c6d59f360cbe21d7b449,EQUINOX FWD,1.6,136,A,6,Передний,2018|2019
+Chevrolet,Equinox,epa-64be4e25cccb3d4f772d,EQUINOX FWD,2,252,A,9,Передний,2018|2019|2020
+Chevrolet,Equinox,epa-24c80b993bd862919051,EQUINOX FWD,2.4,182,A,6,Передний,2011|2012|2013|2014|2015|2016|2017
+Chevrolet,Equinox,epa-eba32c165f74e45fc5ad,EQUINOX FWD,3,264,A,6,Передний,2011
+Chevrolet,Equinox EV,epa-c51ff590b03fe2b85e8c,EQUINOX EV AWD,0.001,288,A,1,Полный,2024
+Chevrolet,Equinox EV,epa-8ac57ada96744dac6dcf,EQUINOX EV AWD,0.001,295,A,1,Полный,2025|2026
+Chevrolet,Equinox EV,epa-ae8d814f4be6cef25a2b,EQUINOX EV FWD,0.001,212,A,1,Полный,2024|2025|2026
+Chevrolet,HHR,epa-de516c3f778b35e337b0,HHR FWD,2.2,148,A,4,Передний,2011
+Chevrolet,HHR,epa-335964e2ac4ad0f8fbbc,HHR FWD,2.2,148,M,5,Передний,2011
+Chevrolet,HHR,epa-e33454805ecf7d1699c2,HHR FWD,2.4,175,M,5,Передний,2011
+Chevrolet,Impala,epa-a1ab294dbf0d38536651,IMPALA,2.5,196,SA,6,Передний,2014|2017|2018|2019
+Chevrolet,Impala,epa-6fb0ea58d9d25dd653b1,IMPALA,3.5,211,A,4,Передний,2011
+Chevrolet,Impala,epa-fe66ea2713e11a74c2d6,IMPALA,3.6,280,A,6,Передний,2012|2013|2014|2015|2016
+Chevrolet,Impala,epa-ad30d6701e18e19263a8,IMPALA,3.6,300,A,6,Передний,2013
+Chevrolet,Impala,epa-9692fa0bfcc1bb9222dc,IMPALA,3.6,305,SA,6,Передний,2014|2015|2016|2017|2018|2019|2020
+Chevrolet,Impala,epa-6af930a80ae202994038,IMPALA,3.9,240,A,4,Передний,2011
+Chevrolet,K1500 Suburban,epa-f0209704af7db2169932,K1500 SUBURBAN 4WD,5.3,345,A,6,Задний,2015|2016|2017|2018|2020
+Chevrolet,K1500 Suburban,epa-1d05170e4cc4826d7552,K1500 SUBURBAN 4WD,5.3,355,A,6,Задний,2019|2020
+Chevrolet,Malibu,epa-268b5c8f13d092538c0e,MALIBU,1.5,160,A,6,Передний,2016|2017|2018
+Chevrolet,Malibu,epa-fbfb22dab1d9f73d135d,MALIBU,1.5,160,CVT,1,Передний,2021|2022
+Chevrolet,Malibu,epa-48a59fda2332f49f39cd,MALIBU,1.5,163,CVT,1,Передний,2019|2020|2023|2024|2025
+Chevrolet,Malibu,epa-f8d5c7db4226b7c5039f,MALIBU,1.5,163,CVT,1,Полный,2024|2025
+Chevrolet,Malibu,epa-633fbcaf19edbc74a10a,MALIBU,1.8,122,CVT,1,Передний,2016|2017|2018|2019
+Chevrolet,Malibu,epa-0355e6b604a76bcca1d2,MALIBU,2,250,A,9,Передний,2021|2022
+Chevrolet,Malibu,epa-d130b98cabad7fdebe8f,MALIBU,2,250,SA,6,Передний,2013|2014|2015|2016|2017
+Chevrolet,Malibu,epa-58bdc5c886ad62b87858,MALIBU,2,260,A,9,Передний,2017|2018|2019|2020
+Chevrolet,Malibu,epa-0e583c21e3aec2db1afb,MALIBU,2,260,SA,8,Передний,2016
+Chevrolet,Malibu,epa-2f3189bb9a29ae690862,MALIBU,2.4,170,SA,6,Передний,2010|2011|2012
+Chevrolet,Malibu,epa-b1cf0878ed5018a8861b,MALIBU,2.4,175,SA,6,Передний,2011|2012
+Chevrolet,Malibu,epa-9b9da0cb05374835a321,MALIBU,2.4,182,SA,6,Передний,2013|2014
+Chevrolet,Malibu,epa-a9afc0730c3d1ae51716,MALIBU,2.5,196,SA,6,Передний,2014|2015
+Chevrolet,Malibu,epa-e0c0db3bd9119b112ea5,MALIBU,2.5,197,SA,6,Передний,2013
+Chevrolet,Malibu,epa-4da948185dde8f1dc8ec,MALIBU,3.6,250,SA,6,Передний,2011|2012
+Chevrolet,SS,epa-d5bffca720a72e90bdce,SS,6.2,415,M,6,Задний,2016|2017
+Chevrolet,SS,epa-a037f0aeec69c0e4d8e9,SS,6.2,415,SA,6,Задний,2016|2017
+Chevrolet,Silverado,epa-b397d96f8da0cbbd53e8,SILVERADO 2WD,2.7,310,A,8,Полный,2023|2026
+Chevrolet,Silverado,epa-614e8368fc7a9952895b,SILVERADO 2WD,3,277,A,10,Задний,2022
+Chevrolet,Silverado,epa-3e165ec031a8c1e23257,SILVERADO 2WD,3,305,A,10,Полный,2023|2024|2025|2026
+Chevrolet,Silverado,epa-558f5fba3b4a84603df1,SILVERADO 2WD,4.3,285,A,6,Задний,2020|2021
+Chevrolet,Silverado,epa-00db3dcef099ef95a2b1,SILVERADO 2WD,5.3,355,A,10,Полный,2022|2023|2024|2025|2026
+Chevrolet,Silverado,epa-2464669034b8b78bd56d,SILVERADO 2WD,5.3,355,A,6,Задний,2021
+Chevrolet,Silverado,epa-12417c4074f029cf24c0,SILVERADO 2WD,5.3,355,A,6,Полный,2022
+Chevrolet,Silverado,epa-267d88f2e4ef9dc0ee4a,SILVERADO 2WD,5.3,355,A,8,Задний,2020|2021
+Chevrolet,Silverado,epa-1fd797438c7caa727298,SILVERADO 4WD,2.7,310,A,8,Задний,2020
+Chevrolet,Silverado,epa-abd76304b5d76cba3bdd,SILVERADO 4WD,2.7,310,A,8,Полный,2022|2023|2025|2026
+Chevrolet,Silverado,epa-68c872c382bcec6ded30,SILVERADO 4WD,3,277,A,10,Задний,2022
+Chevrolet,Silverado,epa-0e380036dce818ecfb22,SILVERADO 4WD,3,305,A,10,Полный,2023|2024|2025|2026
+Chevrolet,Silverado,epa-5b1b9e25fd7875f1ef10,SILVERADO 4WD,4.3,285,A,6,Задний,2020|2021
+Chevrolet,Silverado,epa-bf157855a28969756442,SILVERADO 4WD,5.3,355,A,10,Полный,2022|2023|2024|2025|2026
+Chevrolet,Silverado,epa-e2d3db96287f92ee5006,SILVERADO 4WD,5.3,355,A,6,Задний,2020|2021
+Chevrolet,Silverado,epa-371a19047dd7a3de7563,SILVERADO 4WD,5.3,355,A,6,Полный,2022
+Chevrolet,Silverado,epa-a676700b1ac32f745581,SILVERADO 4WD,5.3,355,A,8,Задний,2020|2021
+Chevrolet,Silverado,epa-0c17128926986bda9d0a,SILVERADO 4WD,5.3,355,A,8,Полный,2022
+Chevrolet,Silverado,epa-ad5462f370889fdbe332,SILVERADO 4WD,6.2,420,A,10,Полный,2024|2025|2026
+Chevrolet,Silverado,epa-119578466bc886e968c7,SILVERADO 4WD,6.2,425,A,10,Задний,2021
+Chevrolet,Silverado EV,epa-f6cc2c9b22e7b7fed63a,SILVERADO EV,0.001,505,A,1,Полный,2024
+Chevrolet,Silverado EV,epa-1952862bae84188dd185,SILVERADO EV,0.001,510,A,1,Полный,2024|2025|2026
+Chevrolet,Silverado EV,epa-c41504d1992902389336,SILVERADO EV,0.001,645,A,1,Полный,2025|2026
+Chevrolet,Sonic,epa-e506acdb8edf822b5982,SONIC,1.4,138,M,6,Передний,2012|2013|2014|2015|2016|2017|2018|2019
+Chevrolet,Sonic,epa-bbf338544e36456a28fe,SONIC,1.4,138,SA,6,Передний,2012|2013|2014|2015|2016|2017|2018|2019|2020
+Chevrolet,Sonic,epa-48cdef54ba6dc92e2c1a,SONIC,1.8,138,M,5,Передний,2012|2013|2014|2015|2016|2017|2018
+Chevrolet,Sonic,epa-0ca90ea9fb96beedf54f,SONIC,1.8,138,SA,6,Передний,2018
+Chevrolet,Sonic,epa-0dc1e69f415283942e1f,SONIC,1.8,140,SA,6,Передний,2012|2013|2014|2015|2016|2017
+Chevrolet,Spark,epa-67f694355f63d7a6b7d4,SPARK,1.2,85,A,4,Передний,2013
+Chevrolet,Spark,epa-6e0499a176268822297c,SPARK,1.2,85,CVT,1,Передний,2014|2015
+Chevrolet,Spark,epa-0fb16944bd1694e92f1b,SPARK,1.2,85,M,5,Передний,2013|2014|2015
+Chevrolet,Spark,epa-4ef1eba495a2daf9dd8e,SPARK,1.4,84,CVT,1,Передний,2016|2017|2018
+Chevrolet,Spark,epa-34e2b9c3f16aa7f4009f,SPARK,1.4,84,M,5,Передний,2016|2017|2018
+Chevrolet,Spark,epa-8774bb6f0dd0cbe1e65f,SPARK,1.4,98,CVT,1,Передний,2019|2020
+Chevrolet,Spark,epa-1461d515fa26763826fa,SPARK,1.4,98,M,5,Передний,2019|2020|2021|2022
+Chevrolet,Spark EV,epa-6565e8c0a4d98938c86c,SPARK EV,,139,OT,1,Передний,2014|2015
+Chevrolet,Spark EV,epa-558d705edcb0f7a13c54,SPARK EV,0.001,139,CVT,1,Передний,2016
+Chevrolet,Suburban,epa-6267fbfdee2636291e63,SUBURBAN 2WD,3,305,A,10,Полный,2025|2026
+Chevrolet,Suburban,epa-c76c9a394154a1fc54f3,SUBURBAN 4WD,3,305,A,10,Задний,2026
+Chevrolet,Suburban,epa-4b5c9edf48cb184c3dab,SUBURBAN 4WD,3,305,A,10,Полный,2025|2026
+Chevrolet,Suburban,epa-33cdf8dd65d6cc4f9e48,SUBURBAN 4WD,5.3,355,A,10,Задний,2021
+Chevrolet,Suburban,epa-9fee24e8c3734627bab7,SUBURBAN 4WD,5.3,355,A,10,Полный,2022|2023|2024|2025|2026
+Chevrolet,Suburban,epa-c2fd8545e01075b03b1b,SUBURBAN 4WD,6.2,420,A,10,Полный,2025|2026
+Chevrolet,Tahoe,epa-6a7eaccfcf5d80d61272,TAHOE 2WD,3,277,A,10,Задний,2021|2022|2023|2024
+Chevrolet,Tahoe,epa-ec7ecad1475d7ce24f1f,TAHOE 2WD,3,305,A,10,Полный,2025|2026
+Chevrolet,Tahoe,epa-5f3264ed269ad0fd2aa4,TAHOE 2WD,5.3,355,A,10,Задний,2021
+Chevrolet,Tahoe,epa-551d69ecb79a648a28ee,TAHOE 2WD,5.3,355,A,10,Полный,2025|2026
+Chevrolet,Tahoe,epa-092ce53c10a7575e1b67,TAHOE 2WD,6.2,420,A,10,Полный,2025|2026
+Chevrolet,Tahoe,epa-6f558f9ae4aa3c39d396,TAHOE 2WD,6.2,425,A,10,Задний,2021
+Chevrolet,Tahoe,epa-97e6f62573f0135f49cb,TAHOE 2WD,6.2,425,A,10,Полный,2023|2024
+Chevrolet,Tahoe,epa-ec78fe937ddc15ffd42b,TAHOE 4WD,3,277,A,10,Задний,2021
+Chevrolet,Tahoe,epa-af47b4bd61c947159175,TAHOE 4WD,3,305,A,10,Полный,2025
+Chevrolet,Tahoe,epa-3ce05dd3154a4399a07a,TAHOE 4WD,5.3,355,A,10,Задний,2021
+Chevrolet,Tahoe,epa-02a7054e22ed4ffa8a92,TAHOE 4WD,5.3,355,A,10,Полный,2022|2023|2024|2025|2026
+Chevrolet,Traverse,epa-7d8b5209cab5fdd03270,TRAVERSE,2,262,A,9,Передний,2018|2019
+Chevrolet,Traverse,epa-c98f3b89f11463ea66e8,TRAVERSE,3.6,305,A,9,Передний,2018
+Chevrolet,Traverse,epa-d463e2d94a2bac3c97fe,TRAVERSE,3.6,310,A,9,Передний,2019|2020|2021|2022|2023
+Chevrolet,Traverse,epa-575ba547f277dde75eac,TRAVERSE AWD,2.5,315,A,8,Полный,2024|2025
+Chevrolet,Traverse,epa-711d82e36008802217ad,TRAVERSE AWD,2.5,328,A,8,Передний,2024|2025|2026
+Chevrolet,Traverse,epa-3d436c57739768c43dac,TRAVERSE AWD,3.6,288,A,6,Задний,2011|2012
+Chevrolet,Traverse,epa-9945488b600027889adb,TRAVERSE AWD,3.6,305,A,9,Передний,2018
+Chevrolet,Traverse,epa-570905158b6deffd4ef9,TRAVERSE AWD,3.6,310,A,9,Передний,2019|2020|2021|2022|2023|2024
+Chevrolet,Traverse,epa-7fbc797f0741799bceac,TRAVERSE FWD,2.5,328,A,8,Передний,2024|2025|2026
+Chevrolet,Traverse,epa-88f90dda788ebd305fc1,TRAVERSE FWD,3.6,288,A,6,Задний,2011|2012
+Chevrolet,Trax,epa-faa4b509ec339bf3e694,TRAX,1.2,137,A,6,Передний,2025|2026
+Chevrolet,Trax,epa-23725abf320d34647927,TRAX,1.2,137,A,6,Полный,2024|2025|2026
+Chevrolet,Trax,epa-48e865f0f6f94c236237,TRAX,1.4,138,SA,6,Передний,2015|2016|2017|2018
+Chevrolet,Trax,epa-2478ca848e844e6379b0,TRAX AWD,1.4,138,SA,6,Передний,2019
+Chevrolet,Trax,epa-e6d808a25d8bef503090,TRAX AWD,1.4,153,SA,6,Передний,2021
+Chevrolet,Trax,epa-efcf17dd3e2540d22782,TRAX FWD,1.4,138,SA,6,Передний,2019|2020|2021
+Chevrolet,Trax,epa-8fd5e4a4cc784fba8639,TRAX FWD,1.4,153,SA,6,Передний,2021|2022
+Chevrolet,Volt,epa-e31c72b9d9328f4dbad1,VOLT,1.4,84,CVT,1,Передний,2013|2014|2015
+Chevrolet,Volt,epa-7b7edc274a112bf94b4b,VOLT,1.4,85,CVT,1,Передний,2012|2013|2014|2015
+Chevrolet,Volt,epa-b959ae3d4759bd981290,VOLT,1.5,100,CVT,1,Передний,2016|2017|2018
+Chevrolet,Volt,epa-194b5c381355e1fb8944,VOLT,1.5,101,CVT,1,Передний,2019
+Chrysler,200,epa-6197374cb55d1f154e08,200,2.4,173,A,6,Передний,2011|2012|2013|2014
+Chrysler,200,epa-dfb4565afade593fcf1f,200,2.4,184,A,9,Передний,2015|2016|2017
+Chrysler,200,epa-fd063073596075d24609,200,2.4,283,A,4,Передний,2011
+Chrysler,200,epa-142aa9063e29eeceeafc,200,3.6,295,A,9,Передний,2015|2016|2017
+Chrysler,200,epa-26fc5f4f4b9b800e1589,200 AWD,3.6,295,A,9,Передний,2015|2016|2017
+Chrysler,300,epa-0ccfad26c573fce96195,300,3.6,292,A,5,Задний,2011|2013|2014|2015|2016|2017|2018|2019
+Chrysler,300,epa-8efbe49e86dcdf4b6098,300,6.4,470,A,5,Задний,2012|2013|2014
+Chrysler,300,epa-fc4adb13f44e058186ec,300 AWD,3.5,250,A,5,Полный,2010
+Chrysler,300,epa-67f7efff3f94ee61ab5b,300 AWD,3.6,292,A,8,Полный,2012|2013|2014|2015|2016|2017|2018|2019
+Chrysler,300,epa-372e36666b47b435969a,300 Awd,5.7,359,A,5,Полный,2011|2012|2013|2014|2015|2016|2017|2018|2019|2020
+Chrysler,Aspen,epa-3c2d931c58c9af32d320,ASPEN 4WD,4.7,303,A,5,Полный,2010|2011
+Chrysler,Pacifica,epa-541e78a52edfc3876010,Pacifica,3.6,287,A,9,Передний,2017|2018|2019|2020|2021|2022|2023|2024|2025|2026
+Chrysler,Pacifica,epa-4c51dcefb3d3237c3f1e,Pacifica AWD,3.6,287,A,9,Передний,2020|2021|2022|2023|2024|2025|2026
+Chrysler,Sebring,epa-c5b3ed7409ba919cea0d,SEBRING,3.5,235,A,6,Передний,2010
+Chrysler,Town & Country,epa-754ca27b7605c52375f3,Town & Country,3.6,283,A,6,Передний,2011|2012|2013|2014|2015|2016|2017|2018|2019|2020
+Dodge,Avenger,epa-7ef197956f44b51d9806,Avenger,2.4,283,A,4,Передний,2011|2012|2014
+Dodge,Avenger,epa-e0451b45c6dadc507c8a,Avenger,3.6,283,A,6,Передний,2011|2012|2013|2014|2015|2016|2017|2018|2019
+Dodge,Caliber,epa-a9107d90ccd0beb30768,CALIBER,2,172,CVT,1,Передний,2010|2011|2012
+Dodge,Caliber,epa-55184516e6740b4ad8d4,CALIBER,2.4,165,CVT,1,Передний,2010
+Dodge,Caliber,epa-b9f2af4f40201ce702a7,Caliber,2,158,M,5,Передний,2010|2011|2012|2013|2014
+Dodge,Caliber,epa-cda40aee7cb0c9118bc1,Caliber,2.4,165,M,5,Полный,2011
+Dodge,Caliber,epa-e81b9eeccaf738135874,Caliber,2.4,172,CVT,1,Передний,2011|2012|2013
+Dodge,Caravan,epa-2a6f8a4a4c41a89cc0f0,CARAVAN FWD,3.3,170,A,4,Передний,2010
+Dodge,Caravan,epa-df80cf995968ce8d3469,CARAVAN FWD,3.8,170,A,6,Передний,2010
+Dodge,Caravan,epa-4f9aa14c2720fa5c531a,CARAVAN FWD,4,253,A,6,Передний,2010
+Dodge,Challenger,epa-0d85468ba88e151c286e,CHALLENGER,5.7,340,M,6,Задний,2010
+Dodge,Challenger,epa-6c0e184e552dd363cac2,CHALLENGER,6.1,425,M,6,Задний,2010
+Dodge,Challenger,epa-0c24f9b70e397edad1c9,Challenger,3.5,250,A,5,Задний,2010
+Dodge,Challenger,epa-1fdc72c09c7c32431e2a,Challenger,5.7,370,M,6,Задний,2012|2013|2014|2015|2016|2017|2018|2019|2020|2021|2022|2023
+Dodge,Challenger,epa-dccf154433fec35fd7fb,Challenger,5.7,372,A,8,Задний,2015|2016|2017|2018|2019|2020|2021|2022|2023
+Dodge,Challenger,epa-77f1dac503d0cc25aa62,Challenger,5.7,375,M,6,Задний,2014
+Dodge,Challenger,epa-1bd6352063572140da36,Challenger,6.4,460,A,5,Задний,2014
+Dodge,Challenger,epa-1c0b44705d19e2e68313,Challenger,6.4,460,M,6,Задний,2011
+Dodge,Challenger,epa-a7baa8543ff97a5637e8,Challenger,6.4,470,A,5,Задний,2011
+Dodge,Challenger,epa-5f6d69c6d58320115993,Challenger,6.4,470,A,8,Задний,2015|2016|2017|2018|2019|2020|2021|2022|2023
+Dodge,Challenger,epa-5e102b2fd1cbe25fbb8c,Challenger,6.4,470,M,6,Задний,2011|2012|2013|2014|2015|2016|2017|2018|2019|2020|2021|2022|2023
+Dodge,Charger,epa-aac7ec87cdc097b45933,CHARGER,6.1,425,A,5,Задний,2010
+Dodge,Charger,epa-da41962b48b578cb6f3b,CHARGER AWD,5.7,340,A,5,Задний,2010
+Dodge,Charger,epa-12560f3dda5305ea9d53,Charger,3.6,292,A,5,Задний,2011|2012|2013|2014|2015|2016|2017|2018|2019|2020
+Dodge,Charger,epa-6461242d23ac9557f15a,Charger,3.6,292,A,8,Задний,2012|2013|2014|2015|2016|2017|2018|2019|2020|2021|2022|2023
+Dodge,Charger,epa-9f4a8e1e2cd051ccecb0,Charger,5.7,359,A,5,Задний,2014|2015|2016|2017|2018|2019
+Dodge,Charger,epa-99c677e28e0cbae4c985,Charger,6.4,485,A,8,Задний,2019|2020|2021|2022|2023
+Dodge,Charger,epa-de06a7c7cea034818d2a,Charger AWD,3.6,292,A,8,Полный,2012|2013|2014|2015|2016|2017|2018|2019|2020|2021|2022|2023
+Dodge,Dakota,epa-8625ce8104a8b02b2805,Dakota,4.7,200,A,5,Задний,2011
+Dodge,Dart,epa-8733eddf581904503914,Dart,1.4,160,AM,6,Передний,2013|2014|2015|2016
+Dodge,Dart,epa-4b715a695a1a9aedf416,Dart,1.4,160,M,6,Передний,2013|2014|2015|2016
+Dodge,Dart,epa-1f46dc9d5bfa81ea6bf7,Dart,2,158,A,6,Передний,2013|2014|2015|2016
+Dodge,Dart,epa-ef99dec602fbde8b92f6,Dart,2,158,M,6,Передний,2013|2014|2015|2016
+Dodge,Dart,epa-689f28750e15038494c0,Dart,2.4,184,A,6,Передний,2013|2014|2015|2016
+Dodge,Dart,epa-fc70bb1b4af55265dfec,Dart,2.4,184,M,6,Передний,2013|2014|2015|2016
+Dodge,Durango,epa-bcd7bed93e9fe1de5f7e,Durango,3.6,215,A,5,Задний,2012|2013
+Dodge,Durango,epa-00638492f9539f9fdad5,Durango 4WD,5.7,390,A,5,Полный,2011
+Dodge,Durango,epa-7f42e40e40d4a06aa557,Durango AWD,3.6,295,A,8,Задний,2025|2026
+Dodge,Durango,epa-3316ea4d71b13bd11a68,Durango AWD,5.7,360,A,8,Задний,2016|2017|2018|2019|2020|2021|2022|2023|2024|2025
+Dodge,Durango,epa-b53f4a6ae06a13234169,Durango RWD,3.6,290,A,8,Задний,2014|2015
+Dodge,Durango,epa-93f122b9e1df21348c26,Durango RWD,3.6,295,A,8,Задний,2016
+Dodge,Durango,epa-c632e26faec2bcc8af2d,Durango RWD,5.7,360,A,8,Задний,2014|2015|2016|2017|2018|2019|2020|2021|2022|2023|2024|2025|2026
+Dodge,Hornet,epa-8118d4d9616a172cd980,Hornet AWD,2,270,A,9,Передний,2023|2024|2025|2026
+Dodge,Journey,epa-7d37d35a5a753a9bf55a,JOURNEY 2WD,2.4,173,A,4,Передний,2010|2013|2014|2015|2016|2017|2018|2019|2020
+Dodge,Journey,epa-e83f79888ecd41cd7743,JOURNEY 2WD,2.7,173,A,4,Передний,2010
+Dodge,Journey,epa-9ec7c93f0c5bf074ced5,JOURNEY 2WD,3.5,235,A,6,Передний,2010
+Dodge,Journey,epa-942c4551e15ad10b626c,Journey,2.4,283,A,6,Передний,2012
+Dodge,Journey,epa-e55594ba9fab057e1a3f,Journey,3.6,283,A,6,Передний,2011|2012|2013|2014|2015|2016|2017|2018|2019
+Dodge,Nitro,epa-448a286c8bce476a5759,NITRO 2WD,3.7,210,A,4,Задний,2010|2011|2012
+Dodge,Nitro,epa-f40711fd87ee4fe0c35f,NITRO 2WD,4,210,A,5,Задний,2011
+Dodge,Nitro,epa-c53a0e4361468ecb7462,NITRO 4WD,3.7,210,A,4,Передний,2010
+Dodge,Nitro,epa-9948f41886c3bbaa0415,Nitro,4,260,A,5,Задний,2010|2011
+Dodge,Ram,epa-58c8bd7653c6126f8333,Ram,3.7,283,A,4,Задний,2012
+Dodge,Ram,epa-16fae967223fdd91b6bf,Ram,5.7,345,A,5,Задний,2015|2016
+Dodge,Ram,epa-17de9c74a2fa7bf7b3f4,Ram,5.7,390,A,6,Задний,2012|2013
+Dodge,Ram,epa-1163b578b6751ef2f48e,Ram,5.7,390,A,6,Полный,2012|2013
+Ferrari,12CILINDRI Spider,epa-44aa43970b4211c555cf,12Cilindri Spider,6.5,814,AM,8,Задний,2025|2026
+Ferrari,296 GTB,epa-fcb4ecac03535af90dc2,296 GTB,2.9,654,AMS,8,Задний,2022|2023|2024|2025|2026
+Ferrari,296 Speciale A,epa-3c2a00beb823204c425c,296 Speciale A,2.9,691,AMS,8,Задний,2026
+Ferrari,488 GTB,epa-d55adc5bae2d47180d04,488 GTB,3.9,661,AM,7,Задний,2016|2017|2018|2019
+Ferrari,599 GTB Fiorano,epa-718afcb6647e047bc6a0,599 GTB FIORANO,5.9,611,AM,6,Задний,2010|2011
+Ferrari,599 GTB Fiorano,epa-002cbfc32a283c2faf74,599 GTB FIORANO,5.9,611,M,6,Задний,2010|2011
+Ferrari,599 GTO,epa-44b1ac4d6a951c5d9f19,599 GTO,5.9,656,AM,6,Задний,2011
+Ferrari,612 Scaglietti,epa-efba089c968819af1d42,612 Scaglietti,5.7,532,AM,6,Задний,2010|2011
+Ferrari,612 Scaglietti,epa-b866d46e26e9f3248a3b,612 Scaglietti,5.7,532,M,6,Задний,2010|2011
+Ferrari,812 Competizione,epa-6e32d6cd3825bd40c3a9,812 Competizione,6.5,814,AM,7,Задний,2022|2023|2024
+Ferrari,812 Competizione A,epa-26a7ad11eda99b7c113b,812 Competizione A,6.5,814,AM,7,Задний,2023|2024
+Ferrari,812 Superfast,epa-510b85907602dc03c955,812 Superfast,6.5,785,AM,7,Задний,2018|2019|2020|2021
+Ferrari,California,epa-0f3a8ea92469de9bffa6,California,4.3,453,A,7,Задний,2010|2011|2012
+Ferrari,California,epa-70d31add7f778d0a0a33,California,4.3,453,AM,7,Задний,2011|2012
+Ferrari,California,epa-75be2fa01c6f53063a2f,California,4.3,483,AM,7,Задний,2013|2014
+Ferrari,California T,epa-0e56ba8470b54f0a27f4,California T,3.9,553,AM,7,Задний,2015|2016|2017|2018
+Ferrari,F12 Berlinetta,epa-39ac9ba61699822504cd,F12 Berlinetta,6.3,725,AM,7,Задний,2013|2014|2015|2016|2017
+Ferrari,F8 Spider,epa-b8f68b714eeed415bf0a,F8 Spider,3.9,711,AM,7,Задний,2021|2022|2023
+Ferrari,F8 Tributo,epa-fe2b96d14568c31912dc,F8 Tributo,3.9,711,AM,7,Задний,2020|2021|2022|2023
+Ferrari,FF,epa-b18c4d55eebb814f001e,FF,6.3,652,AM,7,,2012|2013|2014|2015|2016
+Ferrari,GTC4Lusso,epa-3de5fe2dde82f6eb4107,GTC4Lusso,6.3,680,AM,7,Задний,2017|2018|2019|2020
+Ferrari,GTC4Lusso T,epa-55f4c6dee0836a149555,GTC4Lusso T,3.9,602,AM,7,Задний,2018|2019|2020
+Ferrari,LaFerrari,epa-4b8688298a8d409896c6,LaFerrari,6.3,946,AM,7,Задний,2014
+Ferrari,Portofino,epa-32a1ff06bd3c86843fe1,Portofino,3.9,591,AM,7,Задний,2019|2020|2021
+Ferrari,Portofino M,epa-be9c8b67006074355135,Portofino M,3.9,612,AM,8,Задний,2021|2022|2023
+Ferrari,Roma,epa-4fdd0bacfa31c0ab92a6,Roma,3.9,612,AM,8,Задний,2021|2022|2023|2024
+Ferrari,SF90 Spider,epa-00c32c12f22d83c7b2f6,SF90 Spider,3.9,770,AM,8,Полный,2022|2023|2024|2025
+Fiat,124 Spider,epa-8e510d31fdba6dd96962,124 Spider,1.4,160,A,6,Задний,2017|2018|2019|2020
+Fiat,124 Spider,epa-a61b81a36d1fc3812dd1,124 Spider,1.4,160,M,6,Задний,2017|2018|2019|2020
+Fiat,500,epa-0262eda3e43541a9e917,500,1.4,100,A,6,Передний,2012|2013|2014|2015|2016|2017
+Fiat,500,epa-8d4511413abef86c93b8,500,1.4,100,M,5,Передний,2012|2013|2014|2015|2016|2017
+Fiat,500 Abarth,epa-17bc07366c0e93bc3419,500 Abarth,1.4,160,A,6,Передний,2015|2016|2017|2018|2019
+Fiat,500 Abarth,epa-13f50505c2c12cb9341a,500 Abarth,1.4,160,M,5,Передний,2012|2013|2014|2015|2016|2017|2018|2019
+Fiat,500X,epa-ffc3df470152be066c6f,500X,1.4,160,M,6,Передний,2016|2017|2018
+Fiat,500X,epa-bb20f7dae6196a98fcf0,500X AWD,1.3,177,A,9,Передний,2019|2020|2021|2022|2023
+Fiat,500X,epa-d43f609b9cec0c357909,500X AWD,2.4,180,A,9,Передний,2016|2017|2018
+Fiat,500e,epa-13fc6a4c9b3dc7a15b00,500e,0.001,87,OT,1,Передний,2024|2025|2026
+Fiat,500e,epa-dbc8c0046352180afa5e,500e,0.01,110,A,1,Передний,2013|2014|2015|2016|2017|2018|2019
+Fisker,Karma,epa-03fd833b1e749f9b69e7,Karma,2,290,A,1,Задний,2012
+Fisker,Ocean,epa-5c98c1c67d3f71ac8e9d,Ocean,0.001,1,A,1,Передний,2023|2024
+Fisker,Ocean,epa-be1ccbf1969f028e5845,Ocean,0.001,1,A,1,Полный,2023|2024
+Ford,Bronco,epa-15c75da6eb4532fccd7a,Bronco,2.3,270,M,7,Задний,2021|2022|2023|2024
+Ford,Bronco,epa-65cec9e1c663205169ff,Bronco,2.3,270,SA,10,Задний,2021|2022|2023|2024
+Ford,Bronco,epa-1ea20806112fa7169c8e,Bronco,2.3,275,A,10,Задний,2025|2026
+Ford,Bronco,epa-2c84dd3cb9af6b7d371a,Bronco,2.3,275,M,7,Задний,2025|2026
+Ford,Bronco,epa-527dd7d5433b4fedf4fc,Bronco,2.7,315,SA,10,Задний,2021|2022|2023|2024|2025|2026
+Ford,Bronco Sport,epa-6124be8d313887f94d2c,BRONCO SPORT,2,250,A,8,Передний,2025|2026
+Ford,Bronco Sport,epa-cd211c1026584087cf1f,BRONCO SPORT 4WD,1.5,1,A,8,,2025|2026
+Ford,Bronco Sport,epa-b4ff69125818b7729387,Bronco Sport,1.5,175,A,8,Передний,2021|2022|2023|2024
+Ford,Bronco Sport,epa-b22fc7cc7fdbd08a6324,Bronco Sport,2,235,SA,8,Передний,2021|2022|2023|2024
+Ford,EcoSport,epa-2225594933f0b529f789,EcoSport,2,160,SA,6,Передний,2018|2019|2020|2021|2022
+Ford,Edge,epa-1dedf6d0fd38c9cae8b6,EDGE AWD,3.5,305,SA,6,Передний,2011|2012|2013
+Ford,Edge,epa-dc0d6b8c02ccbf3eb022,EDGE AWD,3.7,305,SA,6,Передний,2013
+Ford,Edge,epa-49ccb6fa94f33464699d,EDGE FWD,3.5,265,A,6,Передний,2010
+Ford,Edge,epa-6c8a2600adfe91539a1d,EDGE FWD,3.5,305,SA,6,Передний,2011|2012|2013|2014
+Ford,Edge,epa-41582ca9666df7f72d43,Edge,2,245,A,6,Передний,2015|2016|2017|2018
+Ford,Edge,epa-a5a50d32ff41a81db838,Edge,2,245,A,6,Полный,2015|2016|2017|2018
+Ford,Edge,epa-a56618076e8d0cd7f053,Edge,2,245,SA,8,Передний,2019|2020|2021|2022|2023|2024
+Ford,Edge,epa-ea2719bfffc279a3d9f9,Edge,2.7,325,A,6,Передний,2015
+Ford,Edge,epa-f8e47eb9cb3d266ffefb,Edge,2.7,325,A,6,Полный,2015|2016|2017|2018
+Ford,Edge,epa-d44e605a87d08b3bfb90,Edge,3.5,280,A,6,Передний,2015|2016|2017|2018
+Ford,Edge,epa-b2d967b03ed475ecc725,Edge,3.5,280,A,6,Полный,2015|2016|2017|2018
+Ford,Edge,epa-3f00091c94bc63682800,Edge AWD,2.7,335,SA,8,Передний,2019|2020|2021|2022|2023|2024
+Ford,Edge,epa-31f15bb96849577fdfbf,Edge FWD,2,237,A,6,Передний,2012|2013|2014
+Ford,Escape,epa-d9bf6c7c5cb65263d331,ESCAPE AWD,3,240,A,6,Полный,2010|2011|2012
+Ford,Escape,epa-8c79fb14fde19e11f6af,ESCAPE FWD,2.5,168,SA,6,Передний,2013|2014|2015|2016
+Ford,Escape,epa-16dc51873edd94ca31ee,Escape,1.5,175,SA,8,Передний,2020|2021|2022
+Ford,Escape,epa-dc6e2752ea275711d052,Escape,1.5,180,A,8,Передний,2023|2024|2025|2026
+Ford,Escape,epa-6383f64bed5fbc6d6ccb,Escape,2,235,SA,8,Полный,2020|2021|2022
+Ford,Escape,epa-45d855de2c21faf9e4d9,Escape,2,245,SA,6,Передний,2017|2018|2019
+Ford,Escape,epa-e93e5ce82defb33fd1bb,Escape AWD,1.5,180,A,8,Передний,2023|2024|2025|2026
+Ford,Escape,epa-33e2bfb4048eb04684a3,Escape AWD,1.5,180,SA,6,Передний,2017|2018|2019
+Ford,Escape,epa-7ff3f40a24254d24cca2,Escape AWD,1.6,170,SA,6,Полный,2013|2014|2015|2016
+Ford,Escape,epa-f08ad07f7dcb6caaf83e,Escape AWD,2,237,SA,6,Полный,2013
+Ford,Escape,epa-30975d7850d4abe03f12,Escape AWD,2,250,A,8,Передний,2023|2024|2025|2026
+Ford,Escape,epa-7fafd80603ac03122c1a,Escape AWD,2.5,171,A,6,Полный,2012
+Ford,Escape,epa-901b042d8ce429d9d631,Escape FWD,1.5,175,A,8,Передний,2020|2021|2022
+Ford,Escape,epa-884890a169ae111b7f64,Escape FWD,1.5,180,A,8,Передний,2023|2024|2025|2026
+Ford,Escape,epa-e2d53444f9b2e3322815,Escape FWD,1.5,180,SA,6,Передний,2017|2018|2019
+Ford,Escape,epa-a3b4934754013b5b520c,Escape FWD,1.6,170,SA,6,Передний,2013|2014|2015
+Ford,Escape,epa-33ac7a8056e6f9c236f5,Escape FWD,2,237,SA,6,Передний,2013|2014|2015|2016
+Ford,Escape,epa-5268dd80bd9474263e77,Escape FWD,2.5,168,SA,6,Передний,2017|2018|2019
+Ford,Expedition,epa-a0bebf18ce1038be73ce,Expedition,3.5,365,A,6,Задний,2015|2016|2017
+Ford,Expedition,epa-2421cf6d630e3595bea4,Expedition,3.5,375,A,10,Задний,2018|2019|2020|2021
+Ford,Expedition,epa-66e0cf1445e131882ccb,Expedition,3.5,380,SA,10,Задний,2025|2026
+Ford,Expedition,epa-0ccc271ed7adb76aa95c,Expedition,3.5,400,SA,10,,2022|2023
+Ford,Expedition,epa-3751b9171eb1920e5604,Expedition,3.5,400,SA,10,Задний,2022|2023|2024
+Ford,Explorer,epa-3b934163f1c7e7bd86d8,EXPLORER 4WD,3.5,287,SA,6,,2013|2014|2015
+Ford,Explorer,epa-99f7670128207143d7cb,EXPLORER 4WD,3.5,287,SA,6,Полный,2011|2012
+Ford,Explorer,epa-10503633e1f4e73423e9,EXPLORER 4WD,4.6,292,A,6,Задний,2010
+Ford,Explorer,epa-57466a12f2fb0c6be26c,EXPLORER FWD,3.5,287,SA,6,Передний,2011|2012
+Ford,Explorer,epa-10bc91445ff7006ffec9,Explorer,3,400,SA,10,Задний,2020|2021|2022|2023|2024
+Ford,Explorer,epa-873a70a9fea6f4345163,Explorer,3.3,282,SA,10,Задний,2020|2021|2022|2023|2024
+Ford,Explorer,epa-b21328bbdab57086877c,Explorer,3.5,355,SA,6,Передний,2018|2019
+Ford,Explorer,epa-8adcab4bc5d6a8c0a4b3,Explorer,3.5,355,SA,6,Полный,2016
+Ford,Explorer,epa-177eb1641a11ecb5d29b,Explorer AWD,2.3,270,SA,10,Задний,2022|2023
+Ford,Explorer,epa-bf732251b970c76ae463,Explorer AWD,2.3,275,A,6,Передний,2016|2017
+Ford,Explorer,epa-dc71374cdfa141655741,Explorer AWD,2.3,275,A,6,Полный,2016|2017|2018|2019
+Ford,Explorer,epa-eba2c1bb33821a91f13c,Explorer AWD,2.3,300,SA,10,Задний,2025|2026
+Ford,Explorer,epa-8507e5c735da2f6dea18,Explorer AWD,3,400,SA,10,Задний,2025|2026
+Ford,Explorer,epa-af6f10e6000e2790fe73,Explorer FWD,2,237,A,6,Передний,2012|2013|2014|2015
+Ford,Explorer,epa-1a11666fccd9b770bf58,Explorer FWD,2.3,275,A,6,Передний,2016|2017|2018|2019
+Ford,Explorer,epa-02411393ddce67f11021,Explorer RWD,2.3,300,A,10,Задний,2025|2026
+Ford,Explorer,epa-4c5539aa1ccad7ffd9f0,Explorer RWD,3,400,A,10,Задний,2025
+Ford,Explorer,epa-c1cc4f125754b488eea2,Explorer RWD,3,400,SA,10,Задний,2025|2026
+Ford,F-150,epa-360b44caa504edc78012,F-150,2.7,325,SA,10,Задний,2021|2022|2023
+Ford,F-150,epa-46b543d7e4cbcb4355f6,F-150,3,250,SA,10,Задний,2021
+Ford,F-150,epa-8f973b997c56b3f3df7e,F-150,3.3,282,SA,10,Задний,2021|2022|2023
+Ford,F-150,epa-dc261d791b923076187c,F-150,3.5,375,A,10,Задний,2017|2018|2019|2020
+Ford,F-150,epa-8295ad11b5145c8ba0ff,F-150,3.5,450,SA,10,Задний,2017|2018|2019|2020
+Ford,F-150 Lightning,epa-f9fa933e746f134aa5e3,F-150 Lightning,0.001,420,OT,1,Полный,2022|2023|2024|2025
+Ford,F-150 Lightning,epa-ef1f6f3157f4481e1add,F-150 Lightning,0.001,426,OT,1,,2022|2023|2024|2025
+Ford,Fiesta,epa-897c6e79f6a64c532a91,FIESTA,1.6,118,A,6,Передний,2011|2012|2013
+Ford,Fiesta,epa-233033aaa4a7264b872c,FIESTA,1.6,118,M,5,Передний,2012|2013
+Ford,Fiesta,epa-25e086943af898f19bf4,FIESTA,1.6,120,A,6,Передний,2014|2015|2016|2017|2018|2019
+Ford,Fiesta,epa-0c9df53c258bf05cc3d2,FIESTA,1.6,120,M,5,Передний,2011|2012|2013|2014|2015|2016|2017|2018|2019
+Ford,Flex,epa-9ab900174452ddabcb6d,FLEX,3.5,285,SA,6,Передний,2013|2014|2015|2016|2017|2018|2019
+Ford,Flex,epa-07e4eec0c83121b56244,FLEX,3.5,355,A,6,Полный,2010|2011
+Ford,Flex,epa-f13b5a605602863970db,FLEX,3.5,355,SA,6,Полный,2012|2013|2014|2015|2016|2017|2018|2019
+Ford,Flex,epa-2567d0e2ba1f8795a7b9,FLEX FWD,3.5,262,A,6,Передний,2010|2011|2012
+Ford,Focus,epa-f09eb0a62974703411fe,FOCUS,0.001,143,A,1,Передний,2017|2018
+Ford,Focus,epa-b4fddd0582f6e4014304,FOCUS,0.001,144,A,1,Передний,2012|2013|2014|2015|2016
+Ford,Focus,epa-43eac99a157fc4154033,FOCUS,2,132,A,4,Передний,2010|2011
+Ford,Focus,epa-017876b5a3c3fcd3fe7a,FOCUS,2,138,A,4,Передний,2011
+Ford,Focus,epa-eeb015fa6bb7e3a21e33,FOCUS,2,138,M,5,Передний,2010|2011
+Ford,Focus,epa-074d0ffca2aedaf9eadf,FOCUS,2,140,A,4,Передний,2010|2011
+Ford,Focus,epa-0ce31b44e9d961835ca9,FOCUS,2,160,A,6,Передний,2012|2013|2014
+Ford,Focus,epa-3016f4140eb912711243,FOCUS,2,160,AM,6,Передний,2012|2013|2014|2015|2016|2017|2018
+Ford,Focus,epa-6989422698b5fc88ac0a,FOCUS,2,160,M,5,Передний,2012|2013|2014|2018
+Ford,Focus,epa-d751a2b5a7ae6f3f5ad9,FOCUS,2,160,M,6,Передний,2012|2013|2014|2015|2016
+Ford,Focus,epa-e7886426c86eeeb76189,Focus,1,123,M,6,Передний,2015|2016|2017|2018
+Ford,Focus,epa-997ad0e0be34b603a309,Focus,1,123,SA,6,Передний,2016|2017|2018
+Ford,Focus,epa-50f046330f803100ee60,Focus,2,160,M,5,Передний,2017
+Ford,Fusion,epa-a2b8591dea337c6714dd,FUSION,2.5,173,A,6,Передний,2010|2011|2012
+Ford,Fusion,epa-bd23958c10de98a6c324,FUSION FWD,2.5,173,A,6,Передний,2017|2018|2019|2020
+Ford,Fusion,epa-42ba2f25fd8b7c676271,Fusion,1.5,169,SA,6,Передний,2017|2018|2019|2020
+Ford,Fusion,epa-5cb42f4c517ec43ff890,Fusion,2,240,SA,6,Передний,2017|2018|2019|2020
+Ford,Fusion,epa-064cdea94cec30cad860,Fusion,2.7,325,A,6,Передний,2017|2018|2019
+Ford,Fusion,epa-6ac18c111808791d6d93,Fusion,3,223,A,6,Передний,2010|2011|2012
+Ford,Fusion,epa-2ae0f11d058516de81c3,Fusion AWD,2,237,A,6,Передний,2013|2014|2015|2016
+Ford,Fusion,epa-4951f11ea4b5adf81687,Fusion FWD,1.5,169,SA,6,Передний,2014|2015|2016|2017|2018
+Ford,Fusion,epa-652070e647295f69eaee,Fusion FWD,1.6,170,A,6,Передний,2013
+Ford,Fusion,epa-e5d1d45a58f8bafc30a5,Fusion FWD,1.6,170,M,6,Передний,2013|2014
+Ford,Fusion,epa-6f3acd389d75115b77c8,Fusion FWD,1.6,170,SA,6,Передний,2013
+Ford,Fusion,epa-ce86f082b6328f7fc9e0,Fusion FWD,2,237,A,6,Передний,2013
+Ford,Fusion,epa-aadb20f579473615e338,Fusion FWD,2.5,175,A,6,Передний,2013|2014|2015|2016
+Ford,GT,epa-c3569502f9c47ea24ef9,GT,3.5,600,AM,7,Задний,2017|2018|2019|2020|2021|2022
+Ford,GT,epa-9febe340a4bf8f1fdead,GT,3.5,660,AM,7,Задний,2020|2021|2022
+Ford,Maverick,epa-4e98b32dbde285d69b6d,Maverick,2,250,A,8,Полный,2022|2023|2024
+Ford,Maverick,epa-c2460a868184aa05e4f6,Maverick,2.5,162,CVT,1,,2025
+Ford,Maverick,epa-68ba8196a23b1b36d836,Maverick,2.5,162,CVT,1,Передний,2022|2023|2024|2025
+Ford,Maverick,epa-665f6a23fa4a37f5835a,Maverick FWD,2,250,A,8,Передний,2022|2023|2024
+Ford,Mustang,epa-0d33357b4336554dd90a,MUSTANG,2.3,310,A,10,Задний,2024|2025
+Ford,Mustang,epa-8bc5d407c964198664df,MUSTANG,2.3,315,A,10,Задний,2026
+Ford,Mustang,epa-7b1867e4b14aaa2daee8,MUSTANG,3.7,300,A,6,Задний,2011|2012|2013|2014
+Ford,Mustang,epa-833b942f9dc4655dd79a,MUSTANG,4,202,A,5,Задний,2010
+Ford,Mustang,epa-75f9d7156b3385538d1c,MUSTANG,4.6,315,A,5,Задний,2010
+Ford,Mustang,epa-54d2e3a61202688e27e7,MUSTANG,4.6,315,M,6,Задний,2010
+Ford,Mustang,epa-767db91b619633db8518,MUSTANG,5,400,A,6,Задний,2011|2012|2014
+Ford,Mustang,epa-663d12f5017dcd376772,MUSTANG,5,400,M,6,Задний,2011|2012
+Ford,Mustang,epa-db82be54e4c374a9e57e,MUSTANG,5,412,A,6,Задний,2013
+Ford,Mustang,epa-f1c2d64fe7d3171f8c3c,MUSTANG,5,412,M,6,Задний,2013|2014
+Ford,Mustang,epa-0d2c5d2697431326cedb,MUSTANG,5.4,540,M,6,Задний,2010
+Ford,Mustang,epa-b6d82781e24f385d55e4,MUSTANG,5.4,550,M,6,Задний,2011|2012
+Ford,Mustang,epa-135b93c54fafb9e07f6d,MUSTANG,5.8,650,M,6,Задний,2013|2014
+Ford,Mustang,epa-1a104c9afda59f2dfabc,Mustang,2.3,310,M,6,Задний,2015|2016|2017|2018|2019|2020|2021|2022|2023
+Ford,Mustang,epa-9af6cf90d8fad7920436,Mustang,2.3,310,SA,10,Задний,2018|2019|2020|2021|2022|2023
+Ford,Mustang,epa-3f418eb71bf524358261,Mustang,2.3,310,SA,6,Задний,2015|2016|2017
+Ford,Mustang,epa-3d2da242ad9dd7c7b9b0,Mustang,3.7,300,A,6,Задний,2011|2012|2013|2014|2015|2016|2017
+Ford,Mustang,epa-3436d024ea590a08c747,Mustang,3.7,300,M,6,Задний,2011|2012|2013|2014|2015|2016|2017
+Ford,Mustang,epa-7415607caeea4b428ae3,Mustang,3.7,305,M,6,Задний,2012
+Ford,Mustang,epa-154bf21ad8414bbedb46,Mustang,5,420,A,6,Задний,2015|2016|2017
+Ford,Mustang,epa-1243e7558b9893c8553f,Mustang,5,420,M,6,Задний,2015|2016|2017
+Ford,Mustang,epa-f9acf370203a91b03b67,Mustang,5,420,SA,6,Задний,2015|2016|2017
+Ford,Mustang,epa-df7dde00e71a42189896,Mustang,5,450,M,6,Задний,2024|2025|2026
+Ford,Mustang,epa-3ca383938609619fe871,Mustang,5,450,SA,10,Задний,2024|2025|2026
+Ford,Mustang,epa-429a87526f0d532bc854,Mustang,5,460,A,6,Задний,2018|2019|2021|2022|2023
+Ford,Mustang,epa-59d3434a40d6cfdd34b7,Mustang,5,460,M,6,Задний,2018|2019|2020|2021|2022|2023
+Ford,Mustang,epa-08f368f41f3f8a1e97f7,Mustang,5,460,SA,10,Задний,2018|2019|2020|2021|2022|2023
+Ford,Mustang,epa-ae911ac161055ad9ca4d,Mustang,5,470,M,6,Задний,2024|2025|2026
+Ford,Mustang,epa-b0afb509507dadea2ebc,Mustang,5,470,SA,10,Задний,2024|2025|2026
+Ford,Mustang,epa-1caf709fafdbb25d86ce,Mustang,5.2,526,M,6,Задний,2015|2016|2017|2018|2019
+Ford,Mustang Mach-E,epa-1bd6b54a8246854d90d2,MUSTANG MACH-E RWD,0.001,264,A,1,Полный,2024|2025|2026
+Ford,Mustang Mach-E,epa-37643de8ab0b21b85f37,Mustang Mach-E AWD,0.001,266,OT,1,Полный,2021|2022|2023
+Ford,Navigator,epa-d5d6a53393f60305e49e,Navigator,3.5,400,SA,10,,2022|2023|2024
+Ford,Ranger,epa-f2dd15d1c319b6798673,RANGER 2WD,2.3,300,A,10,Задний,2025|2026
+Ford,Ranger,epa-d7ab5d419b2fd6356acc,RANGER 4WD,2.3,300,A,10,Задний,2025|2026
+Ford,Ranger,epa-66cdbe7056648b5dfefe,Ranger,2.3,270,SA,10,Задний,2022|2023
+Ford,Ranger,epa-8f96e79483ecbc01f5f6,Ranger 2WD,2.3,143,A,5,Задний,2011
+Ford,Ranger,epa-e7baeaccb7bfca6f71ab,Ranger 2WD,2.3,275,SA,10,Задний,2024
+Ford,Ranger,epa-6e2fa4dda727321b561c,Ranger 4WD,2.3,275,SA,10,Задний,2024
+Ford,Ranger,epa-a07a68e45286e5a25ad3,Ranger 4WD,2.7,315,SA,10,Задний,2026
+Ford,Ranger,epa-62ead6cbddb72dd7e6bd,Ranger 4WD,2.7,400,SA,10,Задний,2024|2025
+Ford,Taurus,epa-6da61c8b32701632a9b3,TAURUS,3.5,285,SA,6,Полный,2016|2017|2018|2019
+Ford,Taurus,epa-0790e11c212b7dc6c39b,TAURUS AWD,3.5,365,A,6,Полный,2010|2011|2012|2014|2015|2016|2017
+Ford,Taurus,epa-e371854ea004357f27c3,Taurus,3.5,285,A,6,Передний,2013|2019
+Ford,Taurus,epa-cd457cde95b1ee4e814d,Taurus,3.5,288,A,6,Передний,2019
+Ford,Taurus,epa-5096d98468b306b3bb1b,Taurus,3.5,365,SA,6,Передний,2018|2019
+Ford,Taurus,epa-029cce5be30b812c6d40,Taurus FWD,3.5,263,A,6,Передний,2010|2011|2012
+GMC,Acadia,epa-f6996bd162a5d8e64d46,ACADIA,3.6,310,A,6,Передний,2017
+GMC,Acadia,epa-86ee777d4f9c3ce933cd,ACADIA AWD,2,237,A,9,Передний,2020|2021
+GMC,Acadia,epa-52ea999022db890228f3,ACADIA AWD,2.5,193,A,6,Передний,2017|2018|2019
+GMC,Acadia,epa-6e71c6d238996ceb4de6,ACADIA AWD,2.5,315,A,8,Полный,2025
+GMC,Acadia,epa-25fd8718901c18b8baa0,ACADIA AWD,2.5,328,A,8,Полный,2026
+GMC,Acadia,epa-eb3680325f9b5045b60c,ACADIA AWD,3.6,310,A,6,Передний,2017|2018|2019
+GMC,Acadia,epa-1319cfcb8f92332f3587,ACADIA AWD,3.6,310,A,9,Передний,2020|2021|2022|2023
+GMC,Acadia,epa-f6d7e5ff41ad5cf38bbc,ACADIA FWD,2,237,A,9,Передний,2020|2021|2022|2023
+GMC,Acadia,epa-4e3fec5a80eb71bfdb99,ACADIA FWD,2.5,193,A,6,Передний,2019
+GMC,Acadia,epa-6976e38cf1101d767a84,ACADIA FWD,2.5,193,A,9,Передний,2020|2021
+GMC,Acadia,epa-98beb162a17d1209ad08,ACADIA FWD,3.6,310,A,6,Передний,2018|2019
+GMC,Acadia,epa-145731efd660ed224e52,ACADIA FWD,3.6,310,A,9,Передний,2020|2021|2022|2023
+GMC,Canyon,epa-61f4698197581570b9f2,CANYON 2WD,2.8,181,A,6,Задний,2016|2017|2018
+GMC,Canyon,epa-d8aab33df494b8da981f,CANYON 4WD,2.8,181,A,6,Задний,2016|2017|2018
+GMC,Canyon,epa-0b5d1044fb7a33620779,CANYON 4WD,3.6,308,A,8,Задний,2021
+GMC,Sierra,epa-0c0cc5a382a95a3aed22,SIERRA 2WD,2.7,310,A,8,Полный,2022|2024|2025|2026
+GMC,Sierra,epa-ccff528a7dcdfdc8fb24,SIERRA 2WD,5.3,355,A,10,Полный,2025
+GMC,Sierra,epa-1557fc7e3d1791201276,SIERRA 2WD,5.3,355,A,8,Задний,2020|2021
+GMC,Sierra,epa-8c47fccab47629c99758,SIERRA 4WD,2.7,310,A,8,Полный,2024|2025|2026
+GMC,Sierra,epa-bc9ad1d9fc07a3aa901b,SIERRA 4WD,3,305,A,10,Полный,2025|2026
+GMC,Sierra,epa-128acb6a8d9f6132e3e0,SIERRA 4WD,5.3,355,A,10,Задний,2020|2021
+GMC,Sierra,epa-4da221baf0db9ac81212,SIERRA 4WD,5.3,355,A,10,Полный,2022|2023|2025|2026
+GMC,Sierra,epa-d047cf4c291ccb4c2771,SIERRA 4WD,6.2,420,A,10,Полный,2024|2025|2026
+GMC,Sierra,epa-427e072bb0538eae4f4e,SIERRA 4WD,6.2,425,A,10,Задний,2021
+GMC,Sierra,epa-959eb246a2f5d173b35e,SIERRA 4WD,6.2,425,A,10,Полный,2022|2023
+GMC,Sierra EV,epa-d0f5d634fa06a1c05c09,SIERRA EV,0.001,590,A,1,Полный,2026
+GMC,Sierra EV,epa-2079b4e7f5c3e8d5551d,SIERRA EV,0.001,645,A,1,Полный,2025|2026
+GMC,Terrain,epa-6f69f0e10cf457999dda,TERRAIN AWD,1.5,170,A,6,Передний,2018|2019
+GMC,Terrain,epa-8870eadde3da8b2009d5,TERRAIN AWD,1.5,170,A,9,Передний,2020|2021|2022
+GMC,Terrain,epa-21d4699f21a0c53a09c1,TERRAIN AWD,1.5,175,A,8,Полный,2026
+GMC,Terrain,epa-26178d3585f15b04d79a,TERRAIN AWD,1.5,175,A,9,Передний,2023
+GMC,Terrain,epa-ee9f230e6c5a1ebeb84e,TERRAIN AWD,1.5,175,A,9,Полный,2024
+GMC,Terrain,epa-946ed4bdb03d2a2b2259,TERRAIN AWD,3,264,A,6,Передний,2014
+GMC,Terrain,epa-77323de513e87f071f63,TERRAIN FWD,1.5,170,A,9,Передний,2018|2019|2020|2021|2022
+GMC,Terrain,epa-48ac30481b3195994094,TERRAIN FWD,1.5,175,A,8,Полный,2025
+GMC,Terrain,epa-9a57c7096e3be3890c2a,TERRAIN FWD,1.5,175,A,9,Передний,2023|2024
+GMC,Terrain,epa-d6554891279dd87e4b4f,TERRAIN FWD,3,264,A,6,Передний,2012
+GMC,Yukon,epa-3b384009df27fd69a561,YUKON 2WD,3,277,A,10,Задний,2021
+Genesis,Electrified G80,epa-d674ea22b6087bb53706,Electrified G80,0.001,182,A,1,Полный,2023|2024|2025
+Genesis,Electrified G80,epa-18b652c7b50a884351c9,Electrified G80,0.001,364,A,1,Полный,2026
+Genesis,Electrified GV70,epa-37a0f6b22c241cd0dc4f,Electrified GV70,0.001,430,A,1,Полный,2023|2024|2025
+Genesis,Electrified GV70,epa-8de884f13b8d3e8561a5,Electrified GV70 AWD,0.001,430,A,1,Полный,2026
+Genesis,G70,epa-392235c66cd194ba320a,G70,2,252,SA,8,Задний,2019|2020|2021|2022|2023
+Genesis,G70,epa-dd55689b2275929f7373,G70,2,255,M,6,Задний,2019|2020|2021
+Genesis,G70,epa-98303950a7f31d85ae3c,G70,2.5,300,SA,8,Задний,2024|2025|2026
+Genesis,G70,epa-b8ff40e2444f48f64fbf,G70,3.3,365,SA,8,Задний,2019|2020|2021
+Genesis,G70,epa-da284970421070e07269,G70,3.3,368,SA,8,Задний,2022|2023|2024|2025|2026
+Genesis,G70,epa-eb9bb961ac4df9c72728,G70,3.3,368,SA,8,Полный,2022|2023|2024
+Genesis,G80,epa-3c56e87fbb99671c902c,G80,2.5,300,SA,8,Задний,2021|2022|2023|2024|2025|2026
+Genesis,G80,epa-aa810ed5d9ba54622e1d,G80,3.5,375,SA,8,Задний,2021|2022|2023|2024|2025|2026
+Genesis,G90,epa-6fd65dd334914e80c354,G90,3.3,365,SA,8,Задний,2020|2021|2022
+Genesis,G90,epa-e6168e784754785bf1f1,G90,3.5,375,SA,8,Задний,2023|2024|2025|2026
+Genesis,G90,epa-9382ad44e3b468be990e,G90,3.5,420,SA,8,Задний,2023|2024|2025|2026
+Genesis,G90,epa-29a1edd3ad6d4d41d6a3,G90,5,420,SA,8,Задний,2020|2021|2022
+Genesis,GV60,epa-3dbfe64529104f06dcec,GV60 RWD,0.001,225,A,1,Задний,2026
+Genesis,GV60 Performance,epa-63887e39ac50ca48d860,GV60 Performance,0.001,430,A,1,Полный,2023|2024|2025
+Genesis,GV70,epa-45249fe0644a17ecff19,GV70,2.5,300,SA,8,Задний,2022|2023|2024|2025|2026
+Genesis,GV70,epa-c5edd535246855b5cf1b,GV70,3.5,375,SA,8,Задний,2022|2023|2024|2025|2026
+Genesis,GV80,epa-4c33cc390ce865aa2f85,GV80,2.5,300,SA,8,Задний,2021|2022|2023|2024|2025|2026
+Genesis,GV80,epa-ed69c9cd2d276dea38e9,GV80,3.5,375,SA,8,Задний,2021|2022|2023|2024|2025|2026
+Genesis,GV80,epa-2885e02f2dee009d7e6a,GV80,3.5,409,SA,8,Задний,2025|2026
+Honda,Accord,epa-9f09a2fc37a1f383a3f3,ACCORD,1.5,192,CVT,1,Передний,2021|2022|2023|2024|2025|2026
+Honda,Accord,epa-946760290f4ce7087a94,ACCORD,1.5,192,M,6,Передний,2018|2019|2020
+Honda,Accord,epa-d7fd9f0826e8efacc702,ACCORD,1.5,192,SCV,7,Передний,2021|2022
+Honda,Accord,epa-caffbd06aa7c6e577046,ACCORD,1.5,193,CVT,1,Передний,2018|2019|2020
+Honda,Accord,epa-7fa5835a6f636654d348,ACCORD,1.5,193,SCV,7,Передний,2018|2019|2020
+Honda,Accord,epa-af621cf545b5c9c1721c,ACCORD,2,146,CVT,1,Передний,2023|2024|2025|2026
+Honda,Accord,epa-516378db055ddd9bff1f,ACCORD,2,252,M,6,Передний,2018|2019|2020
+Honda,Accord,epa-01befadcbedc9b964f56,ACCORD,2,252,SA,10,Передний,2018|2019|2020|2021|2022
+Honda,Accord,epa-1c786654ce7244892cad,ACCORD,2.4,183,CVT,1,Передний,2013|2014
+Honda,Accord,epa-75031e30d86d4e8ab279,ACCORD,2.4,185,CVT,1,Передний,2013|2014|2015
+Honda,Accord,epa-8f92703c43304a254013,ACCORD,2.4,185,M,6,Передний,2013|2014|2015|2016|2017
+Honda,Accord,epa-4b7907934bc337cf1b36,ACCORD,2.4,189,SCV,1,Передний,2013|2014
+Honda,Accord,epa-3ed918f152ebbb1ba3af,ACCORD,2.4,189,SCV,7,Передний,2015
+Honda,Accord,epa-7d63d5ad969d81dcef65,ACCORD,3.5,278,A,6,Передний,2014|2015|2016|2017
+Honda,Accord,epa-e25588a1a9ad70f8808b,ACCORD,3.5,278,M,6,Передний,2013|2014|2015|2016|2017
+Honda,Accord,epa-2faef2e8480037211ef8,ACCORD,3.5,278,SA,6,Передний,2013|2014|2015|2016|2017
+Honda,Accord Sport/Touring,epa-2fb3575db9092aa703e5,ACCORD SPORT/TOURING,2,146,CVT,1,Передний,2023|2024|2025|2026
+Honda,CR-V,epa-6ae4aef5299e2fb9e9a7,CR-V 2WD,2.4,185,CVT,1,Передний,2015|2016
+Honda,CR-V,epa-39bf0c6cc876d9fed9d4,CR-V 4WD,2.4,185,CVT,1,Передний,2015|2016
+Honda,CR-V,epa-b35c201cdf400bf7efdb,CR-V AWD,1.5,190,CVT,1,Передний,2023|2024|2025|2026
+Honda,CR-V,epa-8e52d07b95d7b31eed4d,CR-V AWD,2,143,CVT,1,Передний,2020|2021|2022
+Honda,CR-V,epa-c70fc870f511b8cbbd53,CR-V AWD,2,145,CVT,1,Передний,2023|2024|2025|2026
+Honda,CR-V,epa-4690ade30c5b53396e4e,CR-V FWD,1.5,190,CVT,1,Передний,2023|2024|2025|2026
+Honda,CR-V,epa-ac267846761b4e9fa6de,CR-V FWD,2,145,CVT,1,Передний,2023|2024|2025|2026
+Honda,CR-Z,epa-c66425777a73e601b12c,CR-Z,1.5,135,M,6,Передний,2013|2014|2015|2016
+Honda,CR-Z,epa-bc277d7e5392ddd7f4e8,CR-Z,1.5,135,SCV,7,Передний,2013|2014|2015|2016
+Honda,Civic,epa-67544d56fbb03e93e0f9,CIVIC,1.8,140,A,5,Передний,2013
+Honda,Civic,epa-d2320a759eb14732416f,CIVIC,1.8,140,M,5,Передний,2013
+Honda,Civic,epa-7b975df114ef70e3bce2,CIVIC,1.8,143,CVT,1,Передний,2014|2015
+Honda,Civic,epa-aa380d37be8fbd80395e,CIVIC,1.8,143,M,5,Передний,2014|2015
+Honda,Civic EX,epa-c4a6296c28f4feaf8d9c,CIVIC EX,1.8,140,A,5,Передний,2010|2011|2012
+Honda,Civic EX,epa-68be53f8ff05e31e5a32,CIVIC EX,1.8,140,M,5,Передний,2010|2011
+Honda,Civic LX,epa-6759712679b554c357a8,CIVIC LX,1.8,140,A,5,Передний,2012
+Honda,Civic LX,epa-4995b91528ad0fe1e422,CIVIC LX,1.8,140,M,5,Передний,2012
+Honda,Civic Si,epa-57881efadca48b72cd78,CIVIC SI,2,197,M,6,Передний,2010|2011
+Honda,Civic Si,epa-0f4fc2c1a247d50d9b3f,CIVIC SI,2.4,201,M,6,Передний,2012|2013|2014|2015
+Honda,Civic Si,epa-f9eac04c5b28117eb9b8,CIVIC Si,1.5,205,M,6,Передний,2017|2018|2019
+Honda,Clarity,epa-79b1808cf43038c543b7,Clarity,0.001,161,A,1,Передний,2017|2018|2019
+Honda,Element,epa-04875b05d074ba781f92,ELEMENT 2WD,2.4,166,A,5,Передний,2010|2011
+Honda,Element,epa-fdce709c600431d210bf,ELEMENT 2WD,2.4,166,M,5,Передний,2010
+Honda,Element,epa-65ad3b764a7f2a7dc4f9,ELEMENT 4WD,2.4,166,A,5,Передний,2010|2011
+Honda,Element,epa-d3720618c54fbf149b48,ELEMENT 4WD,2.4,166,M,5,Передний,2010|2011
+Honda,Fit,epa-e7f37f2b0f0bb9f2e7cb,FIT,1.5,117,A,5,Передний,2010|2011|2012|2013
+Honda,Fit,epa-1ba76642e34c2a11f2f3,FIT,1.5,117,M,5,Передний,2010|2011|2012|2013
+Honda,Fit,epa-a8b48fe4515f1e97a7e7,FIT,1.5,128,CVT,1,Передний,2018|2019|2020
+Honda,Fit,epa-69f0a67ca1ab3763ded4,FIT,1.5,128,SCV,7,Передний,2018|2019|2020
+Honda,Fit,epa-76819bb5db1a9a99360f,FIT,1.5,130,M,6,Передний,2018|2019|2020
+Honda,HR-V,epa-340849a51327641e6449,HR-V 2WD,1.8,138,M,6,Передний,2016|2017|2018
+Honda,HR-V,epa-5492a2bedd6be8e7eb0c,HR-V 2WD,1.8,138,SCV,7,Передний,2016|2017|2018
+Honda,HR-V,epa-d695dbf289dfb9a8741e,HR-V 4WD,1.8,138,SCV,7,Передний,2016|2017|2018
+Honda,HR-V,epa-cc48c6554ba702894c3e,HR-V AWD,1.8,141,CVT,1,Передний,2019|2020|2021|2022
+Honda,HR-V,epa-9b965b79eb9d7d5ba3f6,HR-V AWD,2,158,CVT,1,Передний,2023|2024|2025|2026
+Honda,HR-V,epa-3bab7fd2969b8e55cdaa,HR-V FWD,1.8,141,CVT,1,Передний,2019|2020|2021|2022
+Honda,HR-V,epa-c80bb40513fa44b3184a,HR-V FWD,2,158,CVT,1,Передний,2023|2024|2025|2026
+Honda,Insight,epa-efd8f8f8b0dd759b05a5,INSIGHT,1.3,98,CVT,1,Передний,2010
+Honda,Insight,epa-87cd564902546551715f,INSIGHT,1.5,107,CVT,1,Передний,2019|2020|2021|2022
+Honda,Odyssey,epa-a1a378df2bf2e074fbe4,ODYSSEY,3.5,280,SA,9,Передний,2018|2019
+Honda,Odyssey,epa-3ee75d723a6c76354984,ODYSSEY FWD,3.5,280,SA,10,Передний,2018|2019|2020|2021|2022|2023|2024|2025|2026
+Honda,Odyssey EX,epa-9834bbe13aef7d325e7c,ODYSSEY EX,3.5,244,A,5,Передний,2010
+Honda,Passport,epa-9b8c234b770091cba846,PASSPORT,3.5,280,SA,9,Передний,2019|2020|2021
+Honda,Passport,epa-82c4761bfc650a1c6609,PASSPORT AWD,3.5,285,SA,10,Передний,2026
+Honda,Passport,epa-6bae31c3c8375d22bcc9,Passport AWD,3.5,280,SA,9,Передний,2022|2023|2024|2025
+Honda,Passport,epa-2fe2089cc2481716a7d7,Passport FWD,3.5,280,SA,9,Передний,2022
+Honda,Pilot,epa-17a9bd44598e4013e469,PILOT,3.5,280,A,6,Передний,2017|2018|2019|2020
+Honda,Pilot,epa-bbd86aa9da4aa48046f5,PILOT,3.5,280,SA,9,Передний,2017|2018|2019|2020|2021|2022
+Honda,Pilot,epa-d5cdb270ad3b059ef787,Pilot AWD,3.5,285,SA,10,Передний,2023|2024|2025|2026
+Honda,Pilot,epa-288fc5a50a988e567b03,Pilot FWD,3.5,285,SA,10,Передний,2023|2024|2025|2026
+Honda,Prelude,epa-0bc3ff143873cf588331,PRELUDE,2,141,CVT,1,Передний,2026
+Honda,Prologue,epa-724dd2974f8ae569dd92,PROLOGUE AWD,0.001,288,A,1,Полный,2024
+Honda,Prologue,epa-57a56b2df7001ebe3383,PROLOGUE AWD,0.001,300,A,1,Полный,2025|2026
+Honda,Prologue,epa-6eded4a88bde6001b8e0,PROLOGUE FWD,0.001,212,A,1,Полный,2024
+Honda,Prologue,epa-da167b8050914c9bfabf,PROLOGUE FWD,0.001,220,A,1,Полный,2025|2026
+Honda,Ridgeline,epa-e317e3156bbdddcd1a8c,RIDGELINE,3.5,250,A,5,Передний,2012|2013|2014
+Honda,Ridgeline,epa-7b8e22e6f9bbdffed1a1,RIDGELINE AWD,3.5,280,A,6,Передний,2017|2018|2019
+Honda,Ridgeline,epa-993f5a682f88e3ed71b0,RIDGELINE AWD,3.5,280,SA,9,Передний,2020|2021|2022|2023|2024|2025|2026
+Honda,Ridgeline,epa-40ec62ee634e3cec3099,RIDGELINE FWD,3.5,280,A,6,Передний,2017|2018|2019
+Honda,Ridgeline,epa-3a837b1fd9206678d896,RIDGELINE FWD,3.5,280,SA,9,Передний,2020
+Hyundai,Accent,epa-1936a2de613ee7c0d0fd,ACCENT,1.6,110,A,4,Передний,2010|2011
+Hyundai,Accent,epa-f2c66542e986544e6489,ACCENT,1.6,110,M,5,Передний,2010|2011
+Hyundai,Accent,epa-3fd1c31caf9fa248b785,ACCENT,1.6,130,M,6,Передний,2018|2019
+Hyundai,Accent,epa-3bcd14d735cdf0afefbe,ACCENT,1.6,130,SA,6,Передний,2018|2019
+Hyundai,Accent,epa-a7b88579299335b1c6df,Accent,1.6,120,M,6,Передний,2020|2021|2022
+Hyundai,Accent,epa-6becb56d1f9409d63195,Accent,1.6,120,SCV,1,Передний,2020|2021|2022
+Hyundai,Accent,epa-27c37869b9a4c02f5119,Accent,1.6,138,A,6,Передний,2012|2013|2014|2015|2016|2017
+Hyundai,Accent,epa-51f41bca17173d3a7e37,Accent,1.6,138,M,6,Передний,2012|2013|2014|2015|2016|2017
+Hyundai,Azera,epa-2703f8f6d8db0335043f,AZERA,3.3,234,A,5,Передний,2010
+Hyundai,Azera,epa-7cba0766284b8e992cd6,AZERA,3.3,260,A,6,Передний,2011
+Hyundai,Azera,epa-477f22de4cd24780c9ee,AZERA,3.3,293,A,6,Передний,2012|2013
+Hyundai,Azera,epa-64b5d21d6f0b1b8ce192,AZERA,3.8,263,A,5,Передний,2010
+Hyundai,Azera,epa-41b27e8e04aa53ab8690,AZERA,3.8,283,A,6,Передний,2011
+Hyundai,Azera,epa-50a5b2f1529ef06f2407,Azera,3.3,293,A,6,Передний,2014|2015|2016|2017
+Hyundai,Elantra,epa-22711c2eb4746a5dba27,ELANTRA,1.8,145,A,6,Передний,2011|2012|2013
+Hyundai,Elantra,epa-6f40cbb328d59a02b65e,ELANTRA,1.8,148,A,6,Передний,2011|2012|2013
+Hyundai,Elantra,epa-562267368f7f3140c5a2,ELANTRA,1.8,148,M,6,Передний,2011|2012|2013
+Hyundai,Elantra,epa-453e78946f3cd9f21b6d,ELANTRA,2,132,A,4,Передний,2010
+Hyundai,Elantra,epa-340596d995782f36becc,ELANTRA,2,138,A,4,Передний,2010
+Hyundai,Elantra,epa-682b1d1debc78ff3f1f1,ELANTRA,2,138,M,5,Передний,2010
+Hyundai,Elantra,epa-27fccb5b35cbca22d939,Elantra,1.4,128,AM,7,Передний,2017|2018|2019|2020
+Hyundai,Elantra,epa-d84587781ccda37448cd,Elantra,1.6,195,AMS,7,Передний,2024|2025|2026
+Hyundai,Elantra,epa-1252a31984ec5325f50b,Elantra,1.6,201,AM,7,Передний,2017|2018|2019|2020
+Hyundai,Elantra,epa-1e09e4425f9ee14632e2,Elantra,1.6,201,AMS,7,Передний,2021|2022|2023
+Hyundai,Elantra,epa-175f79e9fdd1c5842961,Elantra,1.6,201,M,6,Передний,2017|2018|2019|2021|2022
+Hyundai,Elantra,epa-18746fa5971473deeffa,Elantra,1.8,145,A,6,Передний,2014|2015|2016
+Hyundai,Elantra,epa-e7cd4d357babb46a9594,Elantra,1.8,145,M,6,Передний,2014|2015|2016
+Hyundai,Elantra,epa-4ae0822d97fae73e96c3,Elantra,2,147,CVT,1,Передний,2020
+Hyundai,Elantra,epa-f3e4de3bfe7c6ced70dc,Elantra,2,147,M,6,Передний,2017|2018|2019
+Hyundai,Elantra,epa-886b2d64f625183d4225,Elantra,2,147,SA,6,Передний,2017|2018|2019
+Hyundai,Elantra,epa-8a2b26ff7a76ad3ca82b,Elantra,2,147,SCV,1,Передний,2021|2022|2023|2024|2025|2026
+Hyundai,Elantra,epa-742ba98680f905cbe791,Elantra,2,166,A,6,Передний,2014|2015|2016
+Hyundai,Elantra,epa-9e73afe12edc2263ae96,Elantra,2,173,A,6,Передний,2014|2015|2016
+Hyundai,Elantra,epa-d86934b2bd5ec5e57272,Elantra,2,173,M,6,Передний,2014|2015|2016
+Hyundai,Equus,epa-b66d3d30d4fc3edd6f41,EQUUS,4.6,385,A,6,Задний,2011
+Hyundai,Equus,epa-df348cb56884c2f4f268,EQUUS,5,429,A,8,Задний,2012|2013
+Hyundai,Equus,epa-062f7a95aee9b3eb6bd2,Equus,5,429,A,8,Задний,2014|2015|2016
+Hyundai,Genesis,epa-edc063bd584bb019918f,GENESIS,3.8,290,A,6,Задний,2010|2011
+Hyundai,Genesis,epa-0aa169df1999b0b8a18d,GENESIS,3.8,333,A,8,Задний,2012|2013
+Hyundai,Genesis,epa-ac2bd829b40e497c41c7,GENESIS,4.6,375,A,6,Задний,2010
+Hyundai,Genesis,epa-41051c0723c084c5a1e4,GENESIS,4.6,385,A,6,Задний,2011
+Hyundai,Genesis,epa-b96067926996797aab23,GENESIS,4.6,385,A,8,Задний,2012
+Hyundai,Genesis,epa-c72908c6db829e282584,GENESIS,5,429,A,8,Задний,2012
+Hyundai,Genesis,epa-5c0159c45886242c391e,Genesis,3.8,311,A,8,Задний,2015
+Hyundai,Genesis,epa-dd722467c4c4c995e230,Genesis,3.8,311,A,8,Полный,2015
+Hyundai,Genesis,epa-8852d0aaf3c909d71136,Genesis,3.8,311,SA,8,Задний,2016|2017
+Hyundai,Genesis,epa-7682a81f67a85ef4d346,Genesis,3.8,333,A,8,Задний,2014
+Hyundai,Genesis,epa-be0ab656539a85145847,Genesis,5,420,A,8,Задний,2015
+Hyundai,Genesis,epa-78a60a77a7b2f2d862d0,Genesis,5,420,SA,8,Задний,2016|2017
+Hyundai,Ioniq,epa-44518149b7776298dc1d,IONIQ,0.001,117,A,1,Передний,2017|2018|2019
+Hyundai,Ioniq,epa-74dccc6b3781cb35c023,IONIQ,1.6,104,AM,6,Передний,2017|2018|2019|2020
+Hyundai,Ioniq,epa-6ad91ba5ce2908bb377d,IONIQ,1.6,104,AMS,6,Передний,2021|2022
+Hyundai,Ioniq 5,epa-b1e85a086fb8fa0bbc0c,Ioniq 5,0.001,167,A,1,Задний,2022|2023|2024|2025|2026
+Hyundai,Ioniq 5,epa-15023aafc45e377b0bae,Ioniq 5,0.001,225,A,1,Задний,2022|2023|2024|2025|2026
+Hyundai,Ioniq 5,epa-e2eb73204f2512ccccfd,Ioniq 5,0.001,320,A,1,Полный,2022|2023|2024
+Hyundai,Ioniq 5,epa-94c51496193e5387c946,Ioniq 5,0.001,321,A,1,Полный,2025|2026
+Hyundai,Ioniq 9,epa-6ab017c5a35e21d17961,Ioniq 9 AWD,0.001,304,A,1,Полный,2026
+Hyundai,Ioniq 9,epa-4990a3e0c6252787c3c1,Ioniq 9 RWD,0.001,215,A,1,Задний,2026
+Hyundai,Kona,epa-4e5a6dcead3a35be15cf,KONA,2,147,SA,6,Передний,2018|2019|2020|2021
+Hyundai,Kona,epa-89490187aa5471633609,KONA,2,147,SA,6,Полный,2018|2019|2020|2021
+Hyundai,Kona,epa-fd820eb44bb5a564c738,Kona,1.6,175,AM,7,Передний,2018
+Hyundai,Kona,epa-e87847c8ccd7ef3adf5f,Kona,1.6,175,AM,7,Полный,2018
+Hyundai,Kona,epa-92e05f28b0ca74ebeeeb,Kona,1.6,175,AMS,7,Передний,2019|2020|2021
+Hyundai,Kona,epa-da6e5ee03c4fba816cd5,Kona,1.6,175,AMS,7,Полный,2019|2020|2021
+Hyundai,Kona,epa-a37e2ba41677642de215,Kona,1.6,190,SA,8,Передний,2024|2025|2026
+Hyundai,Kona,epa-2c9681854c1e594700c9,Kona,1.6,195,AMS,7,Передний,2022|2023
+Hyundai,Kona,epa-f8d3211115fe57b5868d,Kona,2,147,SCV,1,Передний,2022|2023|2024|2025|2026
+Hyundai,Nexo,epa-0183cbff7f45baf72fa1,NEXO,0.001,161,A,1,Передний,2019|2020|2021|2022|2023|2024|2025
+Hyundai,Nexo,epa-29f2c777ab892fd5c73f,NEXO,0.001,204,A,1,Передний,2026
+Hyundai,Palisade,epa-f3d045ebfd2d26438dd5,Palisade,3.5,287,SA,8,Передний,2026
+Hyundai,Palisade,epa-88fb909c54d3acf466f9,Palisade,3.8,291,SA,8,Передний,2020|2021|2022|2023|2024|2025
+Hyundai,Santa Cruz,epa-36138108d582008d82a1,Santa Cruz,2.5,191,SA,8,Передний,2022|2023|2024|2025|2026
+Hyundai,Santa Cruz,epa-b7edf07e04469f8a1457,Santa Cruz,2.5,281,AMS,8,Передний,2022|2023|2024|2025
+Hyundai,Santa Cruz,epa-dd5904cbd3d3f0441487,Santa Cruz,2.5,281,SA,8,Передний,2026
+Hyundai,Santa FE,epa-c6b925a92e4c2cf02e56,SANTA FE,2.4,175,A,6,Передний,2010|2011|2012
+Hyundai,Santa FE,epa-4cce98cdd4c5c30cff52,SANTA FE,2.4,175,A,6,Полный,2010|2011|2012
+Hyundai,Santa FE,epa-61ca1a57f4492c9d751b,SANTA FE,2.4,175,M,6,Передний,2010|2011|2012
+Hyundai,Santa FE,epa-db5f5021a9ff59e3fd38,SANTA FE,3.5,276,A,6,Передний,2010|2011|2012
+Hyundai,Santa FE,epa-a5e408c078522d8960ed,SANTA FE,3.5,276,A,6,Полный,2010|2011|2012
+Hyundai,Santa FE,epa-97d2e52d99276003d6f8,Santa Fe,2,235,SA,8,Передний,2019|2020
+Hyundai,Santa FE,epa-be1027b33550e3a8f47c,Santa Fe,2,235,SA,8,Полный,2019
+Hyundai,Santa FE,epa-e3d273368a51fefdefed,Santa Fe,2.4,185,SA,8,Передний,2019|2020
+Hyundai,Santa FE,epa-7ccd7f8ce35dd9abff1d,Santa Fe,2.4,185,SA,8,Полный,2019|2020
+Hyundai,Santa FE,epa-afe6c3149a11f3bb3154,Santa Fe,2.5,191,SA,8,Передний,2021|2022|2023
+Hyundai,Santa FE,epa-2630df9bf2859ff04b74,Santa Fe,2.5,281,AMS,8,Передний,2021|2022|2023|2024|2025
+Hyundai,Santa FE,epa-29671b92a0db37324540,Santa Fe,2.5,281,SA,8,Передний,2026
+Hyundai,Santa FE,epa-9c2a51f51eed4684f385,Santa Fe,3.3,290,A,6,Передний,2013|2014|2015|2016|2017|2018|2019
+Hyundai,Santa FE,epa-8681bbcad138682a8c11,Santa Fe,3.3,290,A,6,Полный,2013|2014|2015|2016|2017|2018|2019
+Hyundai,Sonata,epa-9983e60260f0deff5a31,SONATA,2,274,A,6,Передний,2011|2012|2013
+Hyundai,Sonata,epa-be7a2a63938c0423d4dc,SONATA,2.4,168,A,5,Передний,2010
+Hyundai,Sonata,epa-1a884190475a4e0cacc8,SONATA,2.4,175,A,5,Передний,2010
+Hyundai,Sonata,epa-78707daf8e83a5fe23cb,SONATA,2.4,175,M,5,Передний,2010
+Hyundai,Sonata,epa-1654cad6196dabcdefdf,SONATA,2.4,190,A,6,Передний,2011|2012|2013
+Hyundai,Sonata,epa-6f060b27522a7171f688,SONATA,2.4,198,A,6,Передний,2012|2013
+Hyundai,Sonata,epa-de14d606acf527fdb7cb,SONATA,2.4,198,M,6,Передний,2011|2012|2013
+Hyundai,Sonata,epa-3eccb20665ac0341be89,SONATA,2.4,200,A,6,Передний,2011
+Hyundai,Sonata,epa-d7dfaad9eb5851f86869,SONATA,3.3,249,A,5,Передний,2010
+Hyundai,Sonata,epa-c33eb1925a15780679f7,Sonata,1.6,178,AM,7,Передний,2015|2016|2017|2018|2019
+Hyundai,Sonata,epa-daa83cf13ebe0058fc21,Sonata,1.6,180,SA,8,Передний,2020|2021|2022|2023
+Hyundai,Sonata,epa-2b90108227e74a352645,Sonata,2,245,SA,6,Передний,2015|2016|2017
+Hyundai,Sonata,epa-5e83edacec5464984fcd,Sonata,2,248,SA,8,Передний,2018|2019
+Hyundai,Sonata,epa-c6905384a4c17cc32ec0,Sonata,2,274,A,6,Передний,2014
+Hyundai,Sonata,epa-99a8ad2a189e792ce47c,Sonata,2.4,185,SA,6,Передний,2015|2016|2017|2018|2019
+Hyundai,Sonata,epa-b349c94beaa84dc0c1f0,Sonata,2.4,190,A,6,Передний,2014
+Hyundai,Sonata,epa-72082efcc07ce2da6ae4,Sonata,2.5,191,SA,8,Передний,2020|2021|2022|2023|2024|2025|2026
+Hyundai,Sonata,epa-fab6645e69598ad1ba9b,Sonata,2.5,290,AMS,8,Передний,2021|2022|2023|2024|2025|2026
+Hyundai,Tucson,epa-6093e63d9c0b12dc4525,TUCSON,2,165,A,6,Передний,2011|2012|2013
+Hyundai,Tucson,epa-7ceea9e6841bae7b407d,TUCSON,2,165,M,5,Передний,2011|2012|2013
+Hyundai,Tucson,epa-3d6391f393a32139be68,TUCSON,2.4,170,A,6,Передний,2010|2011|2012|2013
+Hyundai,Tucson,epa-ed440ac7a28b6d9508fb,TUCSON,2.4,170,A,6,Полный,2010|2011|2012|2013
+Hyundai,Tucson,epa-295c3515f6a591499e61,TUCSON,2.4,176,A,6,Передний,2010|2011|2012|2013
+Hyundai,Tucson,epa-751a7e864aee2e31a92c,TUCSON,2.4,176,A,6,Полный,2010|2011|2012|2013
+Hyundai,Tucson,epa-953ad9e00823b8752faa,TUCSON,2.4,176,M,6,Передний,2010|2011|2012|2013
+Hyundai,Tucson,epa-22c090ce9d6bed19809d,TUCSON,2.4,176,M,6,Полный,2010|2011|2012|2013
+Hyundai,Tucson,epa-6952f05294e9abaa35e5,Tucson,1.6,175,AM,7,Передний,2016|2017|2018
+Hyundai,Tucson,epa-f27b3b38fcaf44571564,Tucson,1.6,175,AM,7,Полный,2016|2017|2018
+Hyundai,Tucson,epa-45494ddeb4be3a5fbc11,Tucson,2,161,SA,6,Передний,2019|2020|2021
+Hyundai,Tucson,epa-c0fab43378be24af3a69,Tucson,2,161,SA,6,Полный,2019|2020|2021
+Hyundai,Tucson,epa-7d40fed02c48e10cc8e7,Tucson,2,164,A,6,Передний,2014|2015
+Hyundai,Tucson,epa-ec30e39a194d0b5f8f94,Tucson,2,164,A,6,Полный,2014|2015
+Hyundai,Tucson,epa-f0e5512b46535eb932c4,Tucson,2,164,SA,6,Передний,2016|2017|2018
+Hyundai,Tucson,epa-237936f05667be45aca9,Tucson,2,164,SA,6,Полный,2016|2017|2018
+Hyundai,Tucson,epa-30d831ff749c41048059,Tucson,2.4,180,A,6,Полный,2014|2015
+Hyundai,Tucson,epa-8679b2da967dc61bf1f6,Tucson,2.4,181,SA,6,Передний,2018|2019|2020|2021
+Hyundai,Tucson,epa-8024d9438f8e49b84a91,Tucson,2.4,181,SA,6,Полный,2018|2019|2020|2021
+Hyundai,Tucson,epa-a87be2a9f0021efd3197,Tucson,2.4,182,A,6,Передний,2014|2015
+Hyundai,Tucson,epa-83b40fc6794602073fcc,Tucson,2.4,182,A,6,Полный,2014|2015
+Hyundai,Tucson,epa-7e49be084c898b4cb6bb,Tucson,2.5,187,SA,8,Передний,2025|2026
+Hyundai,Tucson,epa-e58421b7551a51518088,Tucson,2.5,188,SA,8,Передний,2022|2023|2024
+Hyundai,Veloster,epa-00b28e2d2e5c8d26c0a6,VELOSTER,1.6,201,AM,7,Передний,2019|2020|2021
+Hyundai,Veloster,epa-09ddf25797889f05e37d,VELOSTER,1.6,201,M,6,Передний,2019|2020|2021
+Hyundai,Veloster,epa-76d1a5cbb3fb9afc486c,VELOSTER,2,147,M,6,Передний,2019|2020|2021
+Hyundai,Veloster,epa-a29d0a0a920bec217720,VELOSTER,2,147,SA,6,Передний,2019|2020|2021
+Hyundai,Veloster,epa-b4397b4b1a31bc200b93,Veloster,1.6,132,AM,6,Передний,2016|2017
+Hyundai,Veloster,epa-fafaa541dd839da1af85,Veloster,1.6,132,M,6,Передний,2016|2017
+Hyundai,Veloster,epa-8a2f38a94fb53fbef5af,Veloster,1.6,133,AM,6,Передний,2013
+Hyundai,Veloster,epa-d2a2efca09c92dae90e9,Veloster,1.6,138,AM,6,Передний,2012|2014|2015
+Hyundai,Veloster,epa-232cc220bfc711963c34,Veloster,1.6,138,M,6,Передний,2012|2013|2014|2015
+Hyundai,Veloster,epa-609ff1f6d288b782bce5,Veloster,1.6,201,A,6,Передний,2013|2014|2015
+Hyundai,Veloster,epa-2f5fa346e75c64eb7d2c,Veloster,1.6,201,AM,7,Передний,2016|2017
+Hyundai,Veloster,epa-f7d3ff949d92332d27b4,Veloster,1.6,201,M,6,Передний,2013|2014|2015|2016|2017
+Hyundai,Venue,epa-24a5e31b1477ad89f1c2,Venue,1.6,121,M,6,Передний,2020
+Hyundai,Venue,epa-2c1691f77477421ed044,Venue,1.6,121,SCV,1,Передний,2020|2021|2022|2023|2024|2025|2026
+Hyundai,Veracruz,epa-60faf67485f09b7e12e0,VERACRUZ,3.8,260,A,6,Передний,2010|2011|2012
+Hyundai,Veracruz,epa-2a5bba09325901cc7bfd,VERACRUZ,3.8,260,A,6,Полный,2010|2011|2012
+Infiniti,M45,epa-652434c946660b612a3d,M45,4.5,335,SA,5,Задний,2010
+Infiniti,Q50,epa-d9a0045ba31c60b3870f,Q50,3,300,SA,7,Задний,2016|2017|2018|2019|2020
+Infiniti,Q50,epa-d24547a5c232701bc6d3,Q50 AWD,3,300,SA,7,Задний,2016|2017|2018|2019|2020
+Infiniti,Q50S,epa-a3f1a2e5973ad442bb25,Q50S,3,300,SA,7,Задний,2016|2017
+Infiniti,Q50S,epa-aa50ba905b6fb82d0613,Q50S AWD,3,300,SA,7,Задний,2016|2017
+Infiniti,Q60,epa-d7fb8a45d750cafba51e,Q60,2,208,SA,7,Задний,2017|2018|2019
+Infiniti,Q60,epa-f08c96315cc20a68bef3,Q60,3,300,SA,7,Задний,2017|2018|2019|2020
+Infiniti,Q60,epa-d609edf514554ba8f2fa,Q60 AWD,2,208,SA,7,Задний,2017|2018|2019
+Infiniti,Q60,epa-07920d6c9f263a2ed97e,Q60 AWD,3,300,SA,7,Задний,2018|2019|2020
+Infiniti,Q70,epa-e7eaedb9b0eb042ce984,Q70,3.7,330,SA,7,Задний,2019
+Infiniti,Q70,epa-65911e2fd37151525c45,Q70,5.6,416,SA,7,Задний,2019
+Infiniti,Q70,epa-7b28d94084bed7be558a,Q70 4WD,3.7,330,SA,7,Задний,2019
+Infiniti,Q70,epa-1b0be1da7d1f34cb8416,Q70 AWD,5.6,416,SA,7,Задний,2019
+Infiniti,QX50,epa-1160939a8e0b540c47ef,QX50,2,268,CVT,1,Передний,2019|2020
+Infiniti,QX50,epa-b17ae7774803b7a7664d,QX50 AWD,2,268,CVT,1,Передний,2019|2020
+Infiniti,QX60,epa-29da9c6d36c1534e6b6d,QX60 AWD,3.5,295,CVT,1,Передний,2017|2018|2019|2020
+Infiniti,QX60,epa-811781538f335377f2e4,QX60 FWD,3.5,295,CVT,1,Передний,2017|2018|2019|2020
+Infiniti,QX80,epa-77eb53db3bf54d45adef,QX80 2WD,5.6,400,SA,7,Задний,2020
+Infiniti,QX80,epa-43cd243e5451fb5f74f6,QX80 4WD,5.6,400,SA,7,Задний,2018|2019|2020
+Jaguar,E-Pace,epa-6248ca67511a9c837309,E-PACE,2,249,SA,9,Полный,2021|2022|2023|2024
+Jaguar,F-Pace,epa-cccbc85fa4d9975b4e51,F-PACE,2,180,SA,8,Полный,2017|2018|2019
+Jaguar,F-Pace,epa-bd258e18564489615944,F-PACE,2,250,SA,8,Полный,2024|2025|2026
+Jaguar,F-Pace,epa-6743f48fb3f1c58eacca,F-PACE,3,340,SA,8,Полный,2017|2018|2019|2020
+Jaguar,F-Pace,epa-1237f2bac5da3fc34215,F-Pace,2,250,SA,8,Полный,2018|2019|2020|2021|2022|2023
+Jaguar,F-Pace,epa-3c1ccd324acdb3f503c2,F-Pace,2,300,SA,8,Полный,2018|2019|2020
+Jaguar,F-Pace,epa-256a8abe0eb90d28829a,F-Pace,5,550,SA,8,Полный,2021|2022|2023
+Jaguar,F-Type,epa-e16495daf4f86d7b0811,F-TYPE,3,340,SA,8,Задний,2017|2018|2019|2020|2021
+Jaguar,F-Type,epa-de4dfe4cc9e72b8423b6,F-Type,5,495,SA,8,Полный,2014|2015|2016
+Jaguar,F-Type,epa-4b8dfc7dc9a9c0b74714,F-Type AWD,3,380,SA,8,Полный,2016|2017|2018|2019|2020|2021
+Jaguar,F-Type,epa-3219b23192533dc00b26,F-Type AWD,5,550,SA,8,Полный,2016|2017|2018|2019
+Jaguar,I-Pace,epa-186ab741d2c2189a55d5,I-PACE,0.01,400,A,1,Полный,2019|2020|2021
+Jaguar,I-Pace,epa-6c967a7b5a8dddad72bb,I-PACE,0.01,400,OT,1,Полный,2019|2020|2021
+Jaguar,XF,epa-d1bf198bb40c1b8038ab,XF,2,240,SA,8,Задний,2013|2014|2015
+Jaguar,XF,epa-1278df90a0e33a23ca9e,XF,2,250,SA,8,Задний,2018|2019|2020|2021|2022|2023
+Jaguar,XF,epa-ba89f479109a13a150e0,XF,2,300,SA,8,Задний,2018|2019|2020
+Jaguar,XF,epa-c9afbf8e58fa1eb8a7f7,XF,3,340,SA,8,Полный,2016|2017|2018|2019
+Jaguar,XF,epa-97670123ad90bd891be2,XF,4.2,300,A,6,Задний,2010
+Jaguar,XF,epa-bbfcb510846975eee646,XF AWD,2,250,SA,8,Полный,2018|2019|2020|2021|2022|2023
+Jaguar,XF,epa-71cf2b592c15ff1d5479,XF AWD,3,340,SA,8,Полный,2015|2016|2017|2018|2019|2020
+Jaguar,XJ,epa-26fe38e16fc1faf9a57c,XJ,3,340,SA,8,Задний,2016|2017|2018|2019
+Jaguar,XJ,epa-24d7de634fde9e159df8,XJ,3,340,SA,8,Полный,2016|2017|2018|2019
+Jaguar,XJ,epa-1b52b2371abf8cb0f578,XJ,5,385,SA,6,Задний,2010|2011|2012
+Jaguar,Xe,epa-60891405d04cb455babd,XE,2,180,SA,8,Задний,2017|2018|2019
+Jaguar,Xe,epa-3f21b4baf510496c0a8c,XE,2,240,SA,8,Полный,2017
+Jaguar,Xe,epa-6da218b5626ec10a1adf,XE,2,300,SA,8,Задний,2018|2019|2020
+Jaguar,Xe,epa-9e295458633355b4b33a,XE,3,340,SA,8,Полный,2017|2018|2019
+Jaguar,Xe,epa-ecd593ec447686120b25,XE AWD,2,180,SA,8,Полный,2017|2018|2019
+Jaguar,Xe,epa-c6a64ad77b3755f91a4c,XE AWD,2,250,SA,8,Полный,2018|2019|2020|2021
+Jaguar,Xe,epa-de8b6f6b44f72f75cd9e,XE AWD,3,340,SA,8,Полный,2017|2018|2019
+Jeep,Cherokee,epa-0f7316c26723beabb10e,Cherokee,2.4,184,A,9,Передний,2015|2016|2017|2018
+Jeep,Cherokee,epa-99d2ce9e0b29a811b194,Cherokee,2.4,184,A,9,Полный,2014|2015|2016|2017|2018
+Jeep,Cherokee,epa-bc2cd3a6bc84fac39ea8,Cherokee AWD,1.6,170,CVT,1,Передний,2026
+Jeep,Cherokee,epa-d6ade745ae1ae817d246,Cherokee FWD,2,270,A,9,Передний,2019|2020|2021|2022
+Jeep,Cherokee,epa-d1a4cb4c300b42a77c95,Cherokee FWD,2.4,184,A,9,Передний,2014|2015|2016|2017|2018|2019|2020|2021|2022
+Jeep,Cherokee,epa-0a4da3e637cbc34848ec,Cherokee FWD,3.2,271,A,9,Передний,2014|2015|2016|2017|2018|2019|2020|2021|2022
+Jeep,Commander,epa-a384421eb1631fb88202,COMMANDER 2WD,3.7,210,A,5,Задний,2010
+Jeep,Commander,epa-ad689333b0529a426896,COMMANDER 2WD,4.7,235,A,5,Задний,2010
+Jeep,Commander,epa-b40373ccda48e9929ee1,COMMANDER 4WD,3.7,210,A,5,Передний,2010
+Jeep,Compass,epa-c9f9f2dcf4a5974cfdd0,COMPASS,2.4,165,M,5,Полный,2011|2012
+Jeep,Compass,epa-49528043e6824fa686c4,COMPASS 2WD,2.4,165,CVT,1,Задний,2010
+Jeep,Compass,epa-71f1c928081786e92d30,COMPASS 4WD,2.4,165,M,5,Передний,2010
+Jeep,Compass,epa-7fb0d85a32704cad67ed,COMPASS 4WD,2.4,165,M,5,Полный,2010|2013|2014|2015|2016|2017
+Jeep,Compass,epa-b6250c5e4a57fbbbc3ac,Compass,2,158,M,5,Передний,2011|2012
+Jeep,Compass,epa-9c32dac6c365c51061f4,Compass,2.4,165,M,5,Передний,2010
+Jeep,Compass,epa-9825c9a0656ba0426b28,Compass,2.4,172,CVT,1,Передний,2011|2012
+Jeep,Compass,epa-77d1d642424ee709bfad,Compass 2WD,2,158,A,6,Передний,2014
+Jeep,Compass,epa-ca66e905191845dc8802,Compass 2WD,2,158,CVT,1,Передний,2013|2014|2015|2016|2017
+Jeep,Compass,epa-fc46e1cb7e63fade54d2,Compass FWD,2.4,172,A,6,Передний,2014|2015|2016|2017
+Jeep,Grand Cherokee,epa-cc5ec34ac828b1578476,Grand Cherokee,3.7,210,A,5,Задний,2010
+Jeep,Grand Cherokee,epa-8e3210cab77615d56e64,Grand Cherokee,3.7,345,A,5,Полный,2010
+Jeep,Grand Cherokee,epa-ba780b0814ae4435c725,Grand Cherokee 2wd,3.6,290,A,5,Задний,2011
+Jeep,Grand Cherokee,epa-7527d64b8a0a9a4cd0da,Grand Cherokee 4WD,6.4,470,A,5,Полный,2012|2013
+Jeep,Grand Cherokee,epa-d635c45c93217c463d0e,Grand Cherokee 4wd,3.6,290,A,5,Задний,2011
+Jeep,Grand Cherokee,epa-12605060c3e84d8470b3,Grand Cherokee 4wd,3.6,290,A,5,Передний,2011
+Jeep,Grand Cherokee,epa-763ee1042c63856be32d,Grand Cherokee 4wd,3.6,290,A,5,Полный,2011
+Jeep,Patriot,epa-f2de00b10f2a52ff96a9,Patriot,2,165,M,4,Передний,2010
+Jeep,Patriot,epa-ff1434a2d7ef997c55c0,Patriot,2.4,172,M,5,Передний,2011|2012
+Jeep,Patriot,epa-327bdee07c3b620ecea0,Patriot 2WD,2,158,M,5,Передний,2015|2016|2017
+Jeep,Patriot,epa-f7e2afa57508bfa21c36,Patriot 4wd,2.4,172,CVT,1,Передний,2011|2012|2013|2014|2015|2016|2017
+Jeep,Wrangler,epa-14324b7118142863b145,WRANGLER 2WD,3.8,190,A,4,Задний,2010
+Jeep,Wrangler,epa-8f50b5d25cec19ed8af6,WRANGLER 4WD,3.8,190,A,4,Задний,2010
+Jeep,Wrangler,epa-6248539c9d042745eb61,WRANGLER 4WD,3.8,190,M,6,Задний,2010
+Jeep,Wrangler,epa-fccaed2fb969b42e1ba5,WRANGLER 4WD,3.8,210,A,4,Полный,2010
+Jeep,Wrangler,epa-4a72cd9a3406baf38ab2,Wrangler 4WD,3.6,290,A,5,Полный,2012|2013|2014|2015|2016|2017|2018
+Jeep,Wrangler,epa-aa8ead2d5ca32b806891,Wrangler 4WD,3.6,290,M,6,Полный,2012|2013|2014|2015|2016|2017|2018
+Jeep,Wrangler,epa-282410c40995a7f79072,Wrangler 4wd,3.8,200,A,4,Задний,2011
+Jeep,Wrangler,epa-156d1032e18ba165c9ec,Wrangler 4wd,3.8,200,M,6,Задний,2011
+Karma,Revero,epa-723d57d71f9557b80a89,Revero,2,255,A,1,Задний,2018|2019
+Karma,Revero GT,epa-992b33ccddbe58eca167,Revero GT,1.5,228,A,1,Задний,2020|2021|2022|2025
+Kia,Borrego,epa-5eff6605c0e3a2bfe4f0,BORREGO,3.8,276,A,5,Задний,2010|2011
+Kia,Borrego,epa-50a69494def2bee0f802,BORREGO,3.8,276,A,5,Полный,2010|2011
+Kia,Borrego,epa-9da2ecbd8dde503f6903,BORREGO,4.6,337,A,6,Задний,2010|2011
+Kia,Borrego,epa-882ffac06a050cd5e59b,BORREGO,4.6,337,A,6,Полный,2010|2011
+Kia,Cadenza,epa-93aa0af313a02d9a1fe3,Cadenza,3.3,290,SA,8,Передний,2017|2018|2019|2020
+Kia,Cadenza,epa-e94f286f2be112b03229,Cadenza,3.3,293,A,6,Передний,2014|2015|2016
+Kia,Carnival,epa-24c94e2369b0cfcd4a5b,CARNIVAL,3.5,287,SA,8,Передний,2025|2026
+Kia,Carnival,epa-b6a8e3091786a7a53d39,CARNIVAL,3.5,290,SA,8,Передний,2022|2023|2024
+Kia,EV6,epa-960cd59952fd8946764e,EV6,0.001,167,A,1,Задний,2025|2026
+Kia,EV6,epa-46141f5689b64f587826,EV6,0.001,225,A,1,Задний,2025|2026
+Kia,EV6,epa-428c07ddbb06c93af56b,EV6,0.001,320,A,1,Полный,2022
+Kia,EV6,epa-f0e97462b113bf2240d2,EV6,0.001,321,A,1,Полный,2025|2026
+Kia,Forte,epa-de43c19cf4554a8ffbf6,FORTE,2,154,A,4,Передний,2010
+Kia,Forte,epa-db70f0ac2633211aa214,FORTE,2,154,A,5,Передний,2010
+Kia,Forte,epa-3ae2750f678d4712405c,FORTE,2,154,A,6,Передний,2011|2012|2013
+Kia,Forte,epa-32b936cf9a5d9b7e717c,FORTE,2,156,A,4,Передний,2010
+Kia,Forte,epa-4194b1e214332a5a01fa,FORTE,2,156,A,5,Передний,2010
+Kia,Forte,epa-974827c336eb07a255eb,FORTE,2,156,A,6,Передний,2011|2012|2013
+Kia,Forte,epa-2085f852c95fdf4e2d78,FORTE,2,156,M,5,Передний,2010
+Kia,Forte,epa-cd1c2452b66c1ec0bf30,FORTE,2,156,M,6,Передний,2011|2012|2013
+Kia,Forte,epa-91ba6b91562e68da9103,FORTE,2.4,165,A,5,Передний,2010
+Kia,Forte,epa-38b8df9d4a98bd63915d,FORTE,2.4,165,A,6,Передний,2011|2012|2013
+Kia,Forte,epa-63bba7b35877c81eb145,FORTE,2.4,173,A,5,Передний,2010
+Kia,Forte,epa-56b78cd84a803e7e0134,FORTE,2.4,173,A,6,Передний,2011|2012|2013
+Kia,Forte,epa-f31b8858a464128b39fa,FORTE,2.4,173,M,6,Передний,2010|2011|2012|2013
+Kia,Forte,epa-68a7b319170110c7edb5,Forte,1.6,201,AMS,7,Передний,2020|2021|2022|2023|2024
+Kia,Forte,epa-ed41b960d48c1b2732d4,Forte,1.6,201,M,6,Передний,2020|2021|2022|2023|2024
+Kia,Forte,epa-9e721f34c85656d5a9a4,Forte,1.8,145,A,6,Передний,2014|2015|2016
+Kia,Forte,epa-1a579dbbf042f276c7f9,Forte,1.8,145,M,6,Передний,2014|2015|2016
+Kia,Forte,epa-8b4ca389d04b66c0feb4,Forte,2,147,CVT,1,Передний,2019|2020|2021|2022|2023|2024
+Kia,Forte,epa-9f8ffc73eec820054eda,Forte,2,147,M,6,Передний,2017|2018|2019|2020|2021
+Kia,Forte,epa-ca329404ce17629e30b6,Forte,2,147,SA,6,Передний,2017|2018
+Kia,Forte,epa-b6396c98e9ca82e3264f,Forte,2,160,SA,6,Передний,2017|2018
+Kia,Forte,epa-05f43eac39bfecae2bf3,Forte,2,164,SA,6,Передний,2017|2018
+Kia,Forte,epa-d6e7b3e9d5854ceea983,Forte,2,166,A,6,Передний,2014|2015|2016
+Kia,Forte,epa-02f0847945ede2aa8c72,Forte,2,173,A,6,Передний,2014|2015|2016
+Kia,Forte,epa-eb9611568d2bae09d353,Forte,2,173,M,6,Передний,2014
+Kia,K4,epa-bdc6745ec878fa90cf74,K4,1.6,190,SA,8,Передний,2025|2026
+Kia,K4,epa-ad916c7ae1b3784984f8,K4,2,147,SCV,1,Передний,2025|2026
+Kia,K5,epa-8a0b97af16b94942dac1,K5,1.6,180,SA,8,Передний,2021|2022|2023|2024
+Kia,K5,epa-9aebfe26a5e3295e6d82,K5,2.5,191,SA,8,Передний,2025|2026
+Kia,K5,epa-8fae8402bf69e5fc1fea,K5,2.5,290,AMS,8,Передний,2021|2022|2023|2024|2025|2026
+Kia,K900,epa-1fa2bb89de43c8db4d7d,K900,3.3,365,SA,8,Задний,2019|2020
+Kia,K900,epa-a4ea12d9c3752a355f16,K900,5,420,A,8,Задний,2015
+Kia,K900,epa-3d7a0fdfd4772e3380ee,K900,5,420,SA,8,Задний,2016|2017|2018
+Kia,Niro,epa-04cde81409e96445a326,NIRO,1.6,104,AM,6,Передний,2017|2018|2019|2020
+Kia,Niro,epa-c76ba1167fb3f16aac45,NIRO,1.6,104,AMS,6,Передний,2021|2022
+Kia,Optima,epa-cb3dab4674d722fe764a,OPTIMA,2,274,A,6,Передний,2011|2012|2013
+Kia,Optima,epa-34c523d139603e83ba1b,OPTIMA,2.4,166,A,6,Передний,2011|2012
+Kia,Optima,epa-0b98e335aa874f64754e,OPTIMA,2.4,175,A,5,Передний,2010
+Kia,Optima,epa-18d06af66d9dcad4bf49,OPTIMA,2.4,175,M,5,Передний,2010
+Kia,Optima,epa-8ae2dfe086d13b27c2be,OPTIMA,2.4,192,A,6,Передний,2011|2012|2013
+Kia,Optima,epa-c5da29e37f3b317f955c,OPTIMA,2.4,200,A,6,Передний,2011|2012|2013
+Kia,Optima,epa-eb63998763c8cf78c9d1,OPTIMA,2.4,200,M,6,Передний,2011|2012|2013
+Kia,Optima,epa-74d75ce84292d479fe36,OPTIMA,2.7,194,A,5,Передний,2010
+Kia,Optima,epa-a5ee4127f4277fc199e9,Optima,1.6,178,AM,7,Передний,2016|2017|2018|2019|2020
+Kia,Optima,epa-eaefc83ba835334f8b13,Optima,2,245,SA,6,Передний,2016|2017|2018|2019|2020
+Kia,Optima,epa-9c9b7151ce8fcc69c2e2,Optima,2,274,SA,6,Передний,2014|2015
+Kia,Optima,epa-3e3dd1b81d3c82ba1203,Optima,2.4,185,SA,6,Передний,2016|2017|2018|2019|2020
+Kia,Optima,epa-b279f37ac7ea99e2197d,Optima,2.4,192,A,6,Передний,2014|2015
+Kia,Optima,epa-eb4e4116ea9220eae079,Optima,2.4,192,SA,6,Передний,2014|2015
+Kia,Rio,epa-00f4c8ebc05dd136b724,RIO,1.6,110,A,4,Передний,2010|2011
+Kia,Rio,epa-e4793984695cfa00a539,RIO,1.6,110,M,5,Передний,2010|2011
+Kia,Rio,epa-51f49af86cc56807e978,RIO,1.6,138,A,6,Передний,2012|2013
+Kia,Rio,epa-722f9ac5f79d64d589b9,RIO,1.6,138,M,6,Передний,2012|2013
+Kia,Rio,epa-bc080702ac2576f1a22d,Rio,1.6,120,SCV,1,Передний,2020|2021|2022|2023
+Kia,Rio,epa-69b2a0412436ec2f079e,Rio,1.6,130,A,6,Передний,2018|2019
+Kia,Rio,epa-e2c6d06f128e22c304a5,Rio,1.6,130,M,6,Передний,2018|2019
+Kia,Rio,epa-a94df87b4a3a928ddddf,Rio,1.6,138,A,6,Передний,2014|2015|2016|2017
+Kia,Rio,epa-2bec17554f9f60705f2b,Rio,1.6,138,M,6,Передний,2014|2015|2016|2017
+Kia,Rondo,epa-df494ba3d004ba1492a2,RONDO,2.4,167,A,4,Передний,2010
+Kia,Rondo,epa-a6e84155f8fa9f5b16df,RONDO,2.4,175,A,4,Передний,2010|2011|2012
+Kia,Rondo,epa-2fe42015ea184c354afc,RONDO,2.7,192,A,5,Передний,2010|2011|2012
+Kia,Sedona,epa-af0f88a8b4a9778675af,SEDONA,3.3,276,SA,8,Передний,2019|2020|2021
+Kia,Sedona,epa-21233f235351422dab55,SEDONA,3.5,271,A,6,Передний,2011|2012
+Kia,Sedona,epa-30bba04fe45109f508d6,SEDONA,3.8,250,A,5,Передний,2010
+Kia,Sedona,epa-960b17e0b728f296bb05,Sedona,3.3,276,SA,6,Передний,2015|2016|2017|2018
+Kia,Sedona,epa-13834314305f64451795,Sedona,3.5,269,A,6,Передний,2014
+Kia,Seltos,epa-be6378740667427286e3,Seltos,1.6,175,AMS,7,Передний,2021|2022|2023
+Kia,Seltos,epa-0b484dda8868ede396b6,Seltos,1.6,190,SA,8,Передний,2025|2026
+Kia,Seltos,epa-87c34de120c15f7914c8,Seltos,1.6,195,SA,8,Передний,2024
+Kia,Seltos,epa-6a8f92e496e2ce6bafaf,Seltos,2,147,SCV,1,Передний,2024|2025|2026
+Kia,Seltos,epa-d954addbecb254a2659f,Seltos,2,147,SCV,8,Передний,2021|2022|2023
+Kia,Sorento,epa-d08279df1ab1ec600d9d,SORENTO,2.4,175,A,6,Передний,2011|2012|2013
+Kia,Sorento,epa-9c4a1c7a6652881b5bbe,SORENTO,2.4,175,A,6,Полный,2011|2012|2013
+Kia,Sorento,epa-fd50c2fcf08cae0933ac,SORENTO,2.4,175,M,6,Передний,2011|2012|2013
+Kia,Sorento,epa-d44f753e16c40f2ade6d,SORENTO,2.4,191,A,6,Передний,2012|2013
+Kia,Sorento,epa-3584054161f3f78f2ee1,SORENTO,2.4,191,A,6,Полный,2012|2013
+Kia,Sorento,epa-22b5e0c5aad949120392,SORENTO,3.5,276,A,6,Передний,2011|2012|2013
+Kia,Sorento,epa-b44afadb56609fbb32a5,SORENTO,3.5,276,A,6,Полный,2011|2012|2013
+Kia,Sorento,epa-8b04e5ca55dc9db5fa77,Sorento,2,240,SA,6,Передний,2016|2017|2018
+Kia,Sorento,epa-2d1392f162b153999d00,Sorento,2,240,SA,6,Полный,2016|2017|2018
+Kia,Sorento,epa-35705742a0701c10ca27,Sorento,2.4,185,SA,6,Передний,2016|2017|2018|2019|2020
+Kia,Sorento,epa-e2295e679018f462c70e,Sorento,2.4,185,SA,6,Полный,2016|2017|2018
+Kia,Sorento,epa-cddbdf146c9b58e1f3d7,Sorento,2.4,191,A,6,Передний,2014|2015
+Kia,Sorento,epa-8cdeeac5cc1e47876eb3,Sorento,2.4,191,A,6,Полный,2014|2015
+Kia,Sorento,epa-40950c85611ef778e2ff,Sorento,2.4,191,M,6,Передний,2014
+Kia,Sorento,epa-87f2502da56d9d76108d,Sorento,2.5,191,SA,8,Передний,2021|2022|2023|2024|2025|2026
+Kia,Sorento,epa-084f1c54fb729ceb5622,Sorento,2.5,281,AMS,8,Передний,2021|2022|2023|2024|2025|2026
+Kia,Sorento,epa-286dca6dcba95c572587,Sorento,3.3,287,SA,8,Передний,2019|2020
+Kia,Sorento,epa-92788fc615a0146c6141,Sorento,3.3,290,A,6,Передний,2014|2015
+Kia,Sorento,epa-dbf8f1b4dd5e12b21c3e,Sorento,3.3,290,A,6,Полный,2014|2015
+Kia,Sorento,epa-788441b5d22af14b377b,Sorento,3.3,290,SA,6,Передний,2016|2017|2018
+Kia,Sorento,epa-f9974f9db82d216d2425,Sorento,3.3,290,SA,6,Полный,2016|2017|2018
+Kia,Soul,epa-d68a06ddb17f70b5ac89,SOUL,1.6,124,A,4,Передний,2010|2011
+Kia,Soul,epa-08c995a0ae0d0f72cd85,SOUL,1.6,124,M,5,Передний,2010|2011
+Kia,Soul,epa-e619f1b101bbb2b0e74f,SOUL,1.6,138,A,6,Передний,2012|2013
+Kia,Soul,epa-7efa87bb6d96a412ab65,SOUL,1.6,138,M,6,Передний,2012|2013
+Kia,Soul,epa-3f1ecb2f08c8663c655c,SOUL,2,142,A,4,Передний,2010|2011
+Kia,Soul,epa-09e03660ec469a30022c,SOUL,2,142,M,5,Передний,2010|2011
+Kia,Soul,epa-d4cf66c63f788931760e,SOUL,2,164,A,6,Передний,2012|2013
+Kia,Soul,epa-2de60e985938a72a0ad8,SOUL,2,164,M,6,Передний,2012|2013
+Kia,Soul,epa-eb65e59530191eb1540e,Soul,1.6,130,A,6,Передний,2014|2015|2016
+Kia,Soul,epa-2f5dddddfa9b2d83e429,Soul,1.6,130,M,6,Передний,2014|2015|2016|2017|2018|2019
+Kia,Soul,epa-a8718657181726bb15f3,Soul,1.6,130,SA,6,Передний,2017|2018|2019
+Kia,Soul,epa-74caa777b6aada498bd2,Soul,1.6,201,AM,7,Передний,2017|2018|2019
+Kia,Soul,epa-4b87854ee9a97bc4b32b,Soul,1.6,201,AMS,7,Передний,2020|2021|2022
+Kia,Soul,epa-8a11da16e3b0b4bbb456,Soul,2,147,CVT,1,Передний,2020|2021|2022|2023|2024|2025
+Kia,Soul,epa-92fc9c13623379007241,Soul,2,147,M,6,Передний,2020|2021
+Kia,Soul,epa-c399c4bd21848d262632,Soul,2,160,SA,6,Передний,2017|2018|2019
+Kia,Soul,epa-3fe1a9b3f6a74e3edb30,Soul,2,161,SA,6,Передний,2017|2018|2019
+Kia,Soul,epa-16363e8ea398de7958d7,Soul,2,164,A,6,Передний,2014|2015
+Kia,Soul,epa-15962e50c3b26a31d8c0,Soul,2,164,SA,6,Передний,2016
+Kia,Sportage,epa-bffb3a51fc62aa236763,SPORTAGE,2,140,A,4,Передний,2010
+Kia,Sportage,epa-65e0fe236be18d126cf1,SPORTAGE,2,140,M,5,Передний,2010
+Kia,Sportage,epa-a778fad64d53d1f1369a,SPORTAGE,2,140,M,5,Полный,2010
+Kia,Sportage,epa-433126c178fd8b3f641d,SPORTAGE,2.7,173,A,4,Передний,2010
+Kia,Sportage,epa-48bb1ebda446e248fb6a,SPORTAGE,2.7,173,A,4,Полный,2010
+Kia,Sportage,epa-0df44d3ebe8fa63deb86,Sportage,2,235,SA,6,Передний,2020|2021|2022
+Kia,Sportage,epa-09e65673ca5d56b3e337,Sportage,2,235,SA,6,Полный,2020|2021|2022
+Kia,Sportage,epa-e159f67f3ab9b8a9e263,Sportage,2,237,SA,6,Полный,2017|2018|2019
+Kia,Sportage,epa-a7271e4b14b295e1f231,Sportage,2,240,SA,6,Передний,2017|2018|2019
+Kia,Sportage,epa-5d503d1c67ad96d8dc85,Sportage,2,260,A,6,Передний,2011|2012|2013|2014|2015
+Kia,Sportage,epa-8d1f94825a2fb785d7ce,Sportage,2,260,A,6,Полный,2011|2012|2013|2014|2015
+Kia,Sportage,epa-6cea474ec8da2fcabc1c,Sportage,2,260,SA,6,Передний,2015|2016
+Kia,Sportage,epa-d1cad5f863a4812baeff,Sportage,2,260,SA,6,Полный,2015|2016
+Kia,Sportage,epa-cebc91a0e10c503e48b7,Sportage,2.4,170,A,6,Передний,2011|2012|2013
+Kia,Sportage,epa-9e0483c1f939f9161dc8,Sportage,2.4,170,A,6,Полный,2011|2012|2013
+Kia,Sportage,epa-b9157b4355e0a2fe35bd,Sportage,2.4,176,A,6,Передний,2011|2012|2013
+Kia,Sportage,epa-561585723b92a91eb3d3,Sportage,2.4,176,A,6,Полный,2011|2012|2013
+Kia,Sportage,epa-8a216f22a549daaf178e,Sportage,2.4,176,M,6,Передний,2011|2012|2013
+Kia,Sportage,epa-555443d9d23a6d41fac2,Sportage,2.4,176,M,6,Полный,2011|2012|2013
+Kia,Sportage,epa-df990ab731d8acc39fda,Sportage,2.4,180,A,6,Полный,2014|2015|2016
+Kia,Sportage,epa-8be55367387d9f65f864,Sportage,2.4,181,SA,6,Передний,2017|2018|2019
+Kia,Sportage,epa-84176fd89b4f832b4ac5,Sportage,2.4,181,SA,6,Полный,2017|2018|2019
+Kia,Sportage,epa-c446d4ab54d2d68bac48,Sportage,2.4,182,A,6,Передний,2014|2015|2016
+Kia,Sportage,epa-05c489d8affc11a1fae3,Sportage,2.4,182,A,6,Полный,2014|2015|2016
+Kia,Sportage,epa-1e077aa37db9338c8e5c,Sportage,2.4,260,SA,6,Передний,2020|2021|2022
+Kia,Sportage,epa-599486f19561a53ba340,Sportage,2.4,260,SA,6,Полный,2020|2021|2022
+Kia,Sportage,epa-71f4da2ee32292629fb0,Sportage,2.5,188,SA,8,Передний,2023|2024|2025|2026
+Kia,Stinger,epa-33888c64b9e94e4508d5,STINGER,2.5,300,SA,8,Задний,2022|2023
+Kia,Stinger,epa-b73668215276ada176db,STINGER,3.3,368,SA,8,Задний,2022|2023
+Kia,Stinger,epa-1196dccd9e41a327a0fe,Stinger,2,255,SA,8,Задний,2019|2020|2021
+Kia,Stinger,epa-e744ce5756492d4dea6a,Stinger,3.3,365,SA,8,Задний,2019|2020|2021
+Kia,Telluride,epa-fc393f9cd802096e5317,Telluride,3.8,291,SA,8,Передний,2020|2021|2022|2023|2024|2025
+Lamborghini,Aventador,epa-d6d30eb80c608e3ed1ce,AVENTADOR,6.498,700,AMS,7,Задний,2013|2014|2015|2016|2017|2018
+Lamborghini,Aventador,epa-579553475a46b196a9da,AVENTADOR,6.498,740,SA,7,Задний,2017|2018
+Lamborghini,Aventador S,epa-d91a6994a1ab7642b4cc,AVENTADOR S,6.498,740,SA,7,Задний,2020
+Lamborghini,Aventador S,epa-3ecb428875d8d81d7e54,Aventador S,6.498,740,SA,7,Полный,2021
+Lamborghini,Aventador Svj,epa-295bf775b731109b9695,Aventador SVJ,6.498,760,SA,7,Задний,2019|2020
+Lamborghini,Aventador Svj,epa-654c0fc7c194ef87fdea,Aventador SVJ,6.498,760,SA,7,Полный,2021
+Lamborghini,Countach,epa-05b03e971e840f400a32,Countach,6.498,769,SA,7,Полный,2022
+Lamborghini,Revuelto,epa-d76437c5f96ce813f6cd,Revuelto,6.498,814,AMS,8,Полный,2024|2025|2026
+Lamborghini,Temerario,epa-a7fbd0cc08e9d6b5b772,Temerario,3.995,788,AMS,8,Полный,2026
+Lamborghini,Urus,epa-b6bccb652f8bd560fdfe,Urus,3.993,640,A,8,Полный,2019|2020|2021|2022
+Lamborghini,Urus Performante,epa-3fff6d5b00673dba89a0,Urus performante,3.996,657,A,8,Полный,2023|2024
+Lamborghini,Urus Se,epa-16a7a50e70d98ba05417,URUS SE,3.996,612,AMS,8,Полный,2025|2026
+Land Rover,Defender,epa-8a0562788da83ce9e1b0,Defender,2,300,SA,8,Полный,2020|2021|2022
+Land Rover,Defender,epa-ee40bcfc155fad727617,Defender,3,400,SA,8,Полный,2020|2021|2022|2023
+Land Rover,Discovery,epa-5a532f04fe5f0b9e5076,Discovery,2,300,SA,8,Полный,2021|2022|2023|2024|2025|2026
+Land Rover,Discovery,epa-a77d665aff9354a58f9b,Discovery,3,258,SA,8,Полный,2017|2018|2019|2020
+Land Rover,Discovery,epa-be5b9ec8ed7e9cd47225,Discovery,3,340,SA,8,Полный,2017|2018|2019|2020
+Land Rover,Discovery Sport,epa-40bd39e7967fc39947bc,Discovery Sport,2,240,SA,9,Передний,2015|2016|2017
+Land Rover,Discovery Sport,epa-8c83afd13f8283af0ec0,Discovery Sport,2,240,SA,9,Полный,2020|2021|2022|2023|2024|2025|2026
+Land Rover,LR2,epa-5e2bc56a82090ce42824,LR2,2,240,SA,6,Передний,2013|2014|2015
+Land Rover,LR2,epa-f1dd6430d496781a10db,LR2,3.2,230,A,6,Полный,2010|2011|2012
+Land Rover,LR3,epa-1c418814f0350c569ad7,LR3,5,375,A,6,Задний,2010|2011|2012|2013
+Land Rover,LR4,epa-2d0a078289209a1a0ae6,LR4,3,306,SA,8,Полный,2014|2015|2016
+Land Rover,Range Rover,epa-259656da0a0e851c5669,Range Rover,3,400,SA,8,Полный,2020|2021|2022
+Land Rover,Range Rover,epa-c2fa5cecb7b531393883,Range Rover,4.4,530,SA,8,Полный,2024|2025|2026
+Land Rover,Range Rover,epa-65de88c7ae756086abca,Range Rover,5,375,A,6,Задний,2010|2011|2012
+Land Rover,Range Rover,epa-638aaed956daee41002f,Range Rover,5,375,SA,8,Полный,2013
+Land Rover,Range Rover,epa-09593be0c5ffbac876cc,Range Rover,5,525,SA,8,Полный,2018|2019|2020|2021|2022
+Land Rover,Range Rover Evoque,epa-8bade5a6c772962cba3b,Range Rover Evoque,2,240,SA,6,Передний,2012|2013
+Land Rover,Range Rover Evoque,epa-4489e3c24e9f20a6e58e,Range Rover Evoque,2,240,SA,9,Передний,2014|2015|2016|2017
+Land Rover,Range Rover Sport,epa-c5a7762080553b7f9eb1,Range Rover Sport,2,400,A,1,Полный,2019|2020|2021|2022
+Land Rover,Range Rover Sport,epa-907e915b7a9117fd834c,Range Rover Sport,3,258,SA,8,Полный,2016|2017|2018|2019|2020|2021
+Land Rover,Range Rover Sport,epa-b66d54bfce7c561c230a,Range Rover Sport,3,306,SA,8,Полный,2014
+Land Rover,Range Rover Sport,epa-c79c44b933eac6728133,Range Rover Sport,3,400,SA,8,Полный,2019|2020|2021|2022
+Land Rover,Range Rover Sport,epa-94af51986de53bba31af,Range Rover Sport,5,375,A,6,Задний,2010|2011|2012
+Land Rover,Range Rover Sport,epa-b4341f8252befb69d66c,Range Rover Sport,5,375,SA,6,Задний,2013
+Land Rover,Range Rover Sport,epa-60a26ed135bbdfc88453,Range Rover Sport,5,510,SA,8,Полный,2014|2015|2016|2017
+Land Rover,Range Rover Sport,epa-2c165bc479402c0656d8,Range Rover Sport,5,525,SA,8,Полный,2018|2019|2020|2021|2022
+Land Rover,Range Rover Velar,epa-32c9ba4f553fe9e22cfa,Range Rover Velar,2,180,SA,8,Полный,2018|2019
+Land Rover,Range Rover Velar,epa-a9d88bde28df7e7a1667,Range Rover Velar,2,250,SA,8,Полный,2018|2019|2020|2021|2022|2023|2024|2025|2026
+Land Rover,Range Rover Velar,epa-5461ba5ee057419fffc1,Range Rover Velar,2,300,SA,8,Полный,2019|2020
+Lexus,GS F,epa-87752da8a098ebe1537c,GS F,4.969,467,A,8,Задний,2016|2017|2018|2019|2020
+Lexus,IS F,epa-bb79bdb973135749d5c9,IS F,4.969,416,A,8,Задний,2010|2011|2012|2013|2014
+Lexus,LFA,epa-d0545f85038b88f237ea,LFA,4.805,553,A,6,Задний,2012
+Lexus,LFA,epa-6334e74b93c968c05a29,LFA,4.805,553,SA,6,Задний,2012
+Lexus,RC F,epa-ffb0b3809cde77020799,RC F,4.969,467,A,8,Задний,2015|2016|2017|2018|2019
+Lexus,RC F,epa-9c3433f85f3addf215d1,RC F,4.969,472,A,8,Задний,2020|2021|2022|2023|2024|2025
+Lincoln,Aviator,epa-4bfe75183d7d84270281,AVIATOR AWD,3,400,SA,10,Задний,2025|2026
+Lincoln,Aviator,epa-59e4dce0c19da3a7e5f4,Aviator,3,393,SA,10,Задний,2020|2021|2022|2023|2024
+Lincoln,Continental,epa-5fbe5623a0ec9db9d199,Continental,2.7,325,A,6,Передний,2017|2018|2019|2020
+Lincoln,Continental,epa-32d7b8d24805247d76f4,Continental,3,393,A,6,Передний,2017|2018|2019|2020
+Lincoln,Continental,epa-4d2ee5387ba731282745,Continental,3.7,305,A,6,Передний,2017|2018|2019|2020
+Lincoln,Continental,epa-45a98a3c8420a13b2d5a,Continental,3.7,305,A,6,Полный,2017|2018|2019|2020
+Lincoln,Corsair,epa-4b45f2cdf57a997599be,CORSAIR AWD,2,250,A,8,Передний,2023|2024|2025|2026
+Lincoln,Corsair,epa-8f313654eee4d49d9787,CORSAIR FWD,2,250,A,8,Передний,2023|2024|2025|2026
+Lincoln,Corsair,epa-417dce95a64e44a796c7,Corsair,2,235,SA,8,Передний,2020|2021|2022
+Lincoln,Corsair,epa-340fdc127927912dd00a,Corsair,2,235,SA,8,Полный,2020|2021|2022
+Lincoln,Corsair,epa-2273efda352f065160a1,Corsair,2.3,285,SA,8,Передний,2020|2021|2022
+Lincoln,MKC,epa-d3535056d9c4313d4fed,MKC,2,240,SA,6,Полный,2015|2016
+Lincoln,MKC,epa-b13d07e3c264d5460753,MKC,2,245,SA,6,Передний,2017|2018|2019
+Lincoln,MKC,epa-20228c5a772b75272c8f,MKC,2.3,275,SA,6,Передний,2017|2018|2019
+Lincoln,MKC,epa-9180cfce5a569dac62d2,MKC,2.3,275,SA,6,Полный,2015|2016
+Lincoln,MKX,epa-98ad66b426d157484cbd,MKX AWD,2.7,325,A,6,Передний,2016|2017|2018
+Lincoln,MKX,epa-9fefd4a147bbc9901725,MKX AWD,3.7,303,SA,6,Полный,2016|2017|2018
+Lincoln,MKX,epa-792536e1f17798c918f3,MKX FWD,2.7,325,A,6,Передний,2016
+Lincoln,MKX,epa-7370dabb1e1a74c0b9e3,MKX FWD,3.7,303,A,6,Передний,2016|2017|2018
+Lincoln,MKX,epa-5cdd0b10c97ba41ffa86,MKX FWD,3.7,305,A,6,Полный,2015
+Lincoln,MKZ,epa-2dfceba3f987ccb4c6ae,MKZ AWD,3.7,305,A,6,Полный,2013|2014|2015|2016
+Lincoln,Mks,epa-d5d6540eadee32b95f04,MKS,3.7,276,SA,6,Передний,2012
+Lincoln,Mks,epa-64a5b9f5c15e588a8a7a,MKS,3.7,304,SA,6,Передний,2013
+Lincoln,Mks,epa-f8421077429c7b33e030,MKS AWD,3.7,304,SA,6,Полный,2016
+Lincoln,Mks,epa-946f233ad1de1e925ed5,MKS FWD,3.7,304,SA,6,Передний,2013|2014|2015
+Lincoln,Mkt,epa-a143d0a8dd30f002d56c,MKT,3.5,355,SA,6,Передний,2017|2019
+Lincoln,Mkt,epa-4cc8a4640673c934cdbb,MKT,3.7,270,SA,6,Полный,2014|2015|2016|2017|2018|2019
+Lincoln,Mkt,epa-72ad81dc9e93ffb60f8f,MKT,3.7,287,SA,6,Передний,2019
+Lincoln,Mkt,epa-929a125ed61ed4e48f60,MKT,3.7,300,SA,6,Полный,2013
+Lincoln,Mkt,epa-b37d856aed3aabed8478,MKT AWD,3.7,265,A,6,Полный,2010|2011
+Lincoln,Mkt,epa-0ced1c34bba80f4773d7,MKT FWD,3.7,268,A,6,Полный,2012
+Lincoln,Nautilus,epa-7e5864b719bebfac9d1a,Nautilus,2,245,SA,8,Передний,2019|2022|2023
+Lincoln,Nautilus,epa-759fee46affd544ed707,Nautilus,2.7,335,SA,8,Передний,2019
+Lincoln,Nautilus,epa-495f168ca0bedb693662,Nautilus AWD,2,250,A,8,Передний,2026
+Lincoln,Nautilus,epa-983f376f138309c763bd,Nautilus AWD,2,250,SA,8,Передний,2024|2025
+Lincoln,Navigator,epa-89823d09a2ab974cc7b9,Navigator,3.5,450,A,10,Задний,2018|2019|2020|2021
+Lincoln,Navigator,epa-e684757d434e2944ed8e,Navigator,3.5,450,SA,10,Задний,2018|2019|2021
+Lotus,Emira,epa-12ec2053cf368b95bcbf,Emira,2,360,SA,8,Задний,2024
+Lotus,Emira,epa-426afe00af953d407ba5,Emira,2,416,SA,8,Задний,2026
+Lotus,Emira,epa-d20ddc746765eb67d2dc,Emira,3.5,400,M,6,Задний,2024|2025
+Lotus,Emira,epa-081d8849f7950a8ca364,Emira,3.5,400,SA,6,Задний,2024|2025
+Lotus,Emira,epa-1a5e9ca0bcd352b803b8,Emira,3.5,416,M,6,Задний,2026
+Lotus,Evora,epa-c628c5b4df07ae307730,EVORA,3.5,276,M,6,Задний,2010|2011|2012|2013|2014
+Lotus,Evora,epa-2c1a79273ff532a6b7a6,EVORA,3.5,276,SA,6,Задний,2011|2012|2013|2014
+Lotus,Evora,epa-776e902c9d76124a9a72,EVORA,3.5,345,M,6,Задний,2011|2012|2013|2014
+Lotus,Evora 400,epa-a12dfff2bbb65949a4e6,Evora 400,3.5,400,M,6,Задний,2017|2020
+Lotus,Evora 400,epa-8174b64bf362c845dec4,Evora 400,3.5,400,SA,6,Задний,2017|2020
+Maserati,Ghibli,epa-49c29e5098e62e289623,Ghibli,3,345,A,8,Задний,2021
+Maserati,Levante,epa-5ead17180deb0e4b2a8a,LEVANTE,3,345,A,8,Задний,2017|2018|2019|2020
+Maserati,Levante,epa-467c1f6e1a3193b84152,Levante,3,345,A,8,Задний,2021|2022|2023|2024
+Maserati,MC20,epa-08b915d37e96605d0b07,MC20,3,621,SA,8,Задний,2022|2023|2024|2025|2026
+Maserati,Quattroporte,epa-b688b99a2b2bc2735660,QUATTROPORTE,4.2,396,A,6,Задний,2010|2011
+Mazda,CX-3,epa-2d8175dd1bcce7e5ae12,CX-3,2,146,SA,6,Передний,2016|2017|2018
+Mazda,CX-3,epa-ec87b5b5247222865544,CX-3,2,148,A,6,Передний,2019|2020|2021
+Mazda,CX-30,epa-de3bd3e2628997617585,CX-30,2.5,186,A,6,Передний,2020|2021|2022
+Mazda,CX-30,epa-f5c080c1834468e009b3,CX-30,2.5,227,A,6,Передний,2021|2022|2023|2024|2025|2026
+Mazda,CX-5,epa-9727e274b6e95be1172f,CX-5,2,154,SA,6,Передний,2013|2014|2015
+Mazda,CX-5,epa-66a4c56a1291074d5209,CX-5,2,155,M,6,Передний,2013|2014|2015|2016
+Mazda,CX-5,epa-59d6d3566a7bddda017c,CX-5,2,155,SA,6,Передний,2013|2014|2015
+Mazda,CX-5,epa-21ebd98a61347fff59ca,CX-5,2.2,168,A,6,Передний,2018|2019
+Mazda,CX-5,epa-10ef5b154dd7935b29a9,CX-5,2.5,184,SA,6,Передний,2014|2015|2016
+Mazda,CX-5,epa-3de9bdf62c5ca1d716a6,CX-5,2.5,187,A,6,Передний,2017|2018|2019|2020|2021|2022|2023|2024|2025
+Mazda,CX-5,epa-a402afb5eb79ef36077f,CX-5,2.5,227,A,6,Передний,2019|2021
+Mazda,CX-5,epa-1402efdc508402d5ee71,CX-5,2.5,227,A,6,Полный,2019|2020|2021|2022|2023|2024|2025
+Mazda,CX-50,epa-41dd0ffa993b5fb916d9,CX-50,2.5,176,CVT,1,Передний,2025|2026
+Mazda,CX-50,epa-4b4cee91d94b880da8ba,CX-50,2.5,187,A,6,Передний,2023|2024
+Mazda,CX-50,epa-e1aff91757125bf376a4,CX-50,2.5,227,A,6,Передний,2023|2024|2025|2026
+Mazda,CX-7,epa-672cc2cbd3d7754ebc69,CX-7,2.3,244,A,6,Передний,2010|2011|2012
+Mazda,CX-7,epa-cead5e87fc12063b1599,CX-7,2.3,244,A,6,Полный,2010|2011|2012
+Mazda,CX-7,epa-268083812c9b3692484f,CX-7,2.5,161,A,5,Передний,2010|2011|2012
+Mazda,CX-9,epa-1c4acf54fcd2a96da5af,CX-9,2.5,227,A,6,Передний,2016|2017|2018|2019|2020|2021|2022|2023
+Mazda,CX-9,epa-286b820878eafb67bc12,CX-9 AWD,3.7,274,A,6,Передний,2011|2012|2013|2014|2015
+Mazda,CX-9,epa-a126d231b0282299b778,CX-9 FWD,3.7,273,A,6,Передний,2011|2012|2013|2014|2015
+Mazda,MAZDA2,epa-ddb63c1710b2304bc063,MAZDA2,1.5,100,A,4,Передний,2011|2012|2013|2014
+Mazda,MAZDA2,epa-d9a3a91ecaf0d1452eaa,MAZDA2,1.5,100,M,5,Передний,2011|2012|2013|2014
+Mazda,MAZDA2,epa-ad1856e60629d002cd09,MAZDA2,1.5,106,A,6,Передний,2017|2018|2019|2020
+Mazda,MAZDA2,epa-c0ad3ee0b1b2464732cd,MAZDA2,1.5,106,M,6,Передний,2016|2017|2018|2019|2020|2021
+Mazda,MAZDA2,epa-021d9aedab04cbcc8709,MAZDA2,1.5,106,SA,6,Передний,2016
+Mazda,MAZDA2,epa-5379d4111e8a92e4ebff,Mazda2,1.5,106,A,6,Передний,2019|2020|2021
+Mazda,MAZDA3,epa-682b626d015aece35025,MAZDA3,2,155,A,6,Передний,2017|2018
+Mazda,MAZDA3,epa-72ef195e6cbdd7b0d118,MAZDA3,2,155,M,6,Передний,2014|2015|2016|2017|2018
+Mazda,MAZDA3,epa-d140fe6f5e884badacda,MAZDA3,2,155,SA,6,Передний,2014|2015|2016
+Mazda,MAZDA3,epa-4e3afaecd6f833ae3651,MAZDA3,2.5,165,A,5,Передний,2010
+Mazda,MAZDA3,epa-9995f25968ee626416ed,MAZDA3,2.5,165,M,6,Передний,2010|2011|2012
+Mazda,MAZDA3,epa-5e281cd4c68bc5c7ee60,MAZDA3,2.5,167,A,5,Передний,2010|2011|2012|2013
+Mazda,MAZDA3,epa-836810c2949eb9ab9457,MAZDA3,2.5,167,M,6,Передний,2010|2011|2012|2013
+Mazda,MAZDA3,epa-00906aa138d7e5cb4256,MAZDA3,2.5,184,A,6,Передний,2017|2018
+Mazda,MAZDA3,epa-22ebf7bbf6c8b47d7ac0,MAZDA3,2.5,184,M,6,Передний,2015|2016|2017
+Mazda,MAZDA3,epa-d1f2abe1daaa92d845fd,MAZDA3,2.5,184,SA,6,Передний,2014|2015|2016
+Mazda,MAZDA3,epa-49eeafe9d77e358fb3fc,MAZDA3,2.5,186,A,6,Передний,2021|2022|2026
+Mazda,MAZDA3,epa-ab2640f471febfdf015a,MAZDA3,2.5,186,M,6,Передний,2021|2022|2026
+Mazda,MAZDA3,epa-e397088da49a6eec1f29,MAZDA3,2.5,191,A,6,Передний,2023|2024|2025
+Mazda,MAZDA3,epa-b491767de01de6b46b09,MAZDA3,2.5,191,M,6,Передний,2023|2024|2025
+Mazda,MAZDA3,epa-fd149c085677c42750c5,MAZDA3,2.5,227,A,6,Передний,2021|2022|2023|2024|2025|2026
+Mazda,MAZDA3,epa-c0ddc406636b10880545,Mazda3,2,144,M,5,Передний,2010|2011
+Mazda,MAZDA3,epa-2ca4eb23ad9f81ca00e5,Mazda3,2,144,SA,5,Передний,2010|2011
+Mazda,MAZDA3,epa-ae15c6d152e2825448fb,Mazda3,2,148,M,5,Передний,2010|2011|2012|2013
+Mazda,MAZDA3,epa-2941aa7e55781aa0c007,Mazda3,2,148,SA,5,Передний,2010|2011|2012|2013
+Mazda,MAZDA3,epa-c24386f165c8a61d75b0,Mazda3,2,154,M,6,Передний,2012|2013
+Mazda,MAZDA3,epa-08981c2a8865bc2103b3,Mazda3,2,155,A,6,Передний,2021|2022|2023
+Mazda,MAZDA3,epa-0003418e538f70203db0,Mazda3,2.5,165,A,5,Передний,2011|2012
+Mazda,MAZDA3,epa-663e15905eff92ca9061,Mazda3,2.5,186,A,6,Передний,2019|2020|2021|2022
+Mazda,MAZDA3,epa-3d2e43900fa4f7df5be0,Mazda3,2.5,186,M,6,Передний,2019|2020
+Mazda,MAZDA5,epa-7080959db5f5c8c9af4f,MAZDA5,2.5,157,M,6,Передний,2012|2013|2014
+Mazda,MAZDA5,epa-bd624b237acdc0fb8818,MAZDA5,2.5,157,SA,5,Передний,2012|2013|2014|2015
+Mazda,MAZDA5,epa-3971bfed36580b7d015f,Mazda5,2.3,153,A,5,Передний,2010
+Mazda,MAZDA5,epa-c99cb7d5f2526deb27f9,Mazda5,2.3,153,M,5,Передний,2010
+Mazda,MAZDA6,epa-4565c1f1581852c610db,MAZDA6,2.5,168,A,5,Передний,2010
+Mazda,MAZDA6,epa-d4c620f03245f013fc1a,MAZDA6,2.5,168,SA,5,Передний,2011|2012
+Mazda,MAZDA6,epa-44ac484625ab6ab3fed4,MAZDA6,2.5,170,A,5,Передний,2010
+Mazda,MAZDA6,epa-2306db6cc47e3c094872,MAZDA6,2.5,170,M,6,Передний,2010|2011|2012|2013
+Mazda,MAZDA6,epa-931147d15a047136cd5c,MAZDA6,2.5,170,SA,5,Передний,2011|2012|2013
+Mazda,MAZDA6,epa-2fabba8e19bb05701563,MAZDA6,2.5,183,M,6,Передний,2014|2016
+Mazda,MAZDA6,epa-6021f36ea3d2d5d9529e,MAZDA6,2.5,183,SA,6,Передний,2014|2016
+Mazda,MAZDA6,epa-7604b79e306f77dd4b3a,MAZDA6,2.5,184,A,6,Передний,2017
+Mazda,MAZDA6,epa-ea444bf9946d8d724169,MAZDA6,2.5,184,M,6,Передний,2014|2015|2016|2017
+Mazda,MAZDA6,epa-feb663a7322d9128c629,MAZDA6,2.5,184,SA,6,Передний,2014|2015|2016
+Mazda,MAZDA6,epa-c1a8bf2c895bad784568,MAZDA6,3.7,272,A,6,Передний,2010
+Mazda,MAZDA6,epa-d00a26d21f79aa7350c7,Mazda6,2.5,187,A,6,Передний,2018|2019|2020|2021
+Mazda,MAZDA6,epa-2f7825fc09ba1bda07f1,Mazda6,2.5,187,M,6,Передний,2018|2019
+Mazda,MAZDA6,epa-1dedb5c7b24f943796ab,Mazda6,2.5,227,A,6,Передний,2018|2019|2020|2021
+Mazda,MX-30,epa-99747ea239cca6e7d772,MX-30,0.001,108,A,1,Передний,2022|2023
+Mazda,MX-5,epa-d9563dc80b0e51b9a1e7,MX-5,2,155,A,6,Задний,2017|2018
+Mazda,MX-5,epa-f159aa57ee98efa27408,MX-5,2,155,M,6,Задний,2016|2017|2018
+Mazda,MX-5,epa-78d272e79db021f4683c,MX-5,2,155,SA,6,Задний,2016
+Mazda,MX-5,epa-c7803ddf0841bb067dbe,MX-5,2,158,A,6,Задний,2010|2011|2012|2013|2014|2015
+Mazda,MX-5,epa-8d7225b7747dc3378029,MX-5,2,158,M,6,Задний,2010|2011|2012|2013|2014|2015
+Mazda,MX-5,epa-ab421786ffa9cc71dd88,MX-5,2,167,M,5,Задний,2010|2011|2012|2013|2014|2015
+Mazda,MX-5,epa-93099a280aecd295d30d,MX-5,2,167,M,6,Задний,2010|2011|2012|2013|2014|2015
+Mazda,MX-5,epa-cbbac4b85d147fb1451a,MX-5,2,181,A,6,Задний,2019|2020|2021|2022|2023|2024|2025|2026
+Mazda,MX-5,epa-520e667274df2f94e209,MX-5,2,181,M,6,Задний,2019|2020|2021|2022|2023|2024|2025|2026
+Mazda,RX-8,epa-7aab5a1d202a0072f1d0,RX-8,1.3,212,A,6,Задний,2010|2011
+Mazda,RX-8,epa-1f43c8b49d79be00a140,RX-8,1.3,212,M,6,Задний,2010|2011
+Mazda,RX-8,epa-71ab6924a24197ede7b1,RX-8,1.3,232,M,6,Задний,2010|2011
+McLaren,750S Spider,epa-ee3f178d9437c319a94d,750S Spider,3.994,740,A,7,Задний,2024
+McLaren,Artura,epa-c1c0c39720fe163fd82f,Artura,2.993,577,A,8,Задний,2023|2024
+McLaren,GT,epa-f21dd9c658b07d2cf4c9,GT,3.994,612,A,7,Задний,2020|2021|2022|2023
+McLaren,P1,epa-61ca461c45dd0af4da36,P1,3.799,904,A,7,Задний,2014|2015
+McLaren,Senna,epa-f79f362aa24f4b8b4cb6,Senna,3.994,789,A,7,Задний,2019
+McLaren,Speedtail,epa-5839f683962d04042b3f,Speedtail,3.994,747,A,7,Задний,2020
+Mercedes-Benz,AMG GT,epa-98e983ac555224ff3778,AMG GT,3.982,469,A,7,Задний,2021
+Mercedes-Benz,Metris,epa-5ba2f2c228512140eb7c,Metris,1.991,208,A,9,Задний,2023
+Mitsubishi,Eclipse,epa-6bb610a0b4f6f863a63a,ECLIPSE,2.378,162,M,5,Передний,2010|2011|2012
+Mitsubishi,Eclipse,epa-c026c9af42a9d817dbf2,ECLIPSE,2.378,162,SA,4,Передний,2010|2011|2012
+Mitsubishi,Eclipse,epa-8891e778cdbf7bee7a67,ECLIPSE,3.828,263,SA,5,Передний,2011|2012
+Mitsubishi,Eclipse Cross,epa-53cbe94b3feeb23858ad,ECLIPSE CROSS 2WD,1.499,152,SCV,8,Передний,2018|2019|2020|2022|2023
+Mitsubishi,Eclipse Cross,epa-5c0cb602e9e93b96870b,ECLIPSE CROSS 2WD,1.5,152,SCV,8,Передний,2024|2025
+Mitsubishi,Eclipse Cross,epa-5d98157ee133b0298f1e,ECLIPSE CROSS 4WD,1.499,152,SCV,8,Передний,2018|2019|2020|2022|2023
+Mitsubishi,Eclipse Cross,epa-ac6c3a04498ea031fa10,ECLIPSE CROSS 4WD,1.5,152,SCV,8,Передний,2024|2025|2026
+Mitsubishi,Endeavor,epa-91a67c57cec7e522e924,ENDEAVOR 2WD,3.828,225,SA,4,Передний,2010|2011
+Mitsubishi,Endeavor,epa-e1a22f22e5bfa6fae2b9,ENDEAVOR AWD,3.828,225,SA,4,Передний,2010|2011
+Mitsubishi,Galant,epa-adee65c02e4842689f6a,GALANT,2.378,155,SA,4,Передний,2010|2011
+Mitsubishi,Galant,epa-71a74c1d42cc57cafe9d,GALANT,2.378,160,SA,4,Передний,2010|2011|2012
+Mitsubishi,Lancer,epa-6ceb6b530f3a0a32c99d,LANCER,1.998,143,M,5,Передний,2010|2011
+Mitsubishi,Lancer,epa-cbfa65921b39932914fd,LANCER,1.998,143,OT,1,Передний,2010|2011
+Mitsubishi,Lancer,epa-5f647b3e5930420f293e,LANCER,1.998,143,SCV,6,Передний,2015|2016
+Mitsubishi,Lancer,epa-0bef3c5fa81fe5bb0f81,LANCER,1.998,148,M,5,Передний,2011|2012|2013|2014|2015|2016|2017
+Mitsubishi,Lancer,epa-e0aded75dee36dd24d49,LANCER,1.998,148,SCV,6,Передний,2011|2012|2013|2014|2015|2016|2017
+Mitsubishi,Lancer,epa-490ab051a1d23bd6da5b,LANCER,1.998,152,M,5,Передний,2010
+Mitsubishi,Lancer,epa-ea84b12914ca48c9c570,LANCER,1.998,152,OT,1,Передний,2010
+Mitsubishi,Lancer,epa-8ce01a808a9fbeff8557,LANCER,1.998,237,AM,6,Передний,2010
+Mitsubishi,Lancer,epa-a79b318f374fb2a8a3b2,LANCER,2.359,161,M,5,Передний,2011
+Mitsubishi,Lancer,epa-7e6438113afa4d0256f6,LANCER,2.359,161,OT,1,Передний,2011
+Mitsubishi,Lancer,epa-8b40eb2d8b1a07bd9f46,LANCER,2.359,168,M,5,Передний,2011|2012|2013|2014|2015|2016
+Mitsubishi,Lancer,epa-efd8cd4c571a9c3b037c,LANCER,2.359,168,SCV,6,Передний,2011|2012|2013|2014|2015|2016
+Mitsubishi,Lancer,epa-b7822acf69e88c43d5d3,LANCER,2.378,161,M,5,Передний,2010
+Mitsubishi,Lancer,epa-dcb2ba622c672f21f0c8,LANCER,2.378,161,OT,1,Передний,2010
+Mitsubishi,Lancer,epa-0b434fc4c84f04906f62,LANCER,2.378,168,M,5,Передний,2010
+Mitsubishi,Lancer,epa-58d8d7026a748d7fc5c5,LANCER,2.378,168,OT,1,Передний,2010
+Mitsubishi,Lancer,epa-a189a3158f588623a700,LANCER AWD,2.359,168,SCV,6,Передний,2016|2017
+Mitsubishi,Lancer Evolution,epa-0188b3a00ac35a6bc048,LANCER EVOLUTION,1.998,291,AM,6,Полный,2010|2011|2012|2013|2014|2015
+Mitsubishi,Lancer Evolution,epa-8353754ee4080d8f13ff,LANCER EVOLUTION,1.998,291,M,5,Полный,2010|2011|2012|2013|2014|2015
+Mitsubishi,Mirage,epa-7601251ca1966bc47644,MIRAGE,1.193,74,CVT,1,Передний,2014|2015
+Mitsubishi,Mirage,epa-03d6c790526bf500cd35,MIRAGE,1.193,74,M,5,Передний,2014|2015
+Mitsubishi,Mirage,epa-539042eae2a62904fdba,MIRAGE,1.193,78,CVT,1,Передний,2017|2018|2019|2020|2021|2022|2023|2024
+Mitsubishi,Mirage,epa-b203f1ef0bb3d3b4f1f2,MIRAGE,1.193,78,M,5,Передний,2017|2018|2019|2020|2021|2022|2023
+Mitsubishi,Outlander,epa-1b94a3f5bff906fd9a7c,OUTLANDER 2WD,2.359,168,SCV,6,Передний,2011|2012|2013
+Mitsubishi,Outlander,epa-19c9fd6d68cce038634c,OUTLANDER 2WD,2.36,166,SCV,6,Передний,2014|2015|2016|2017|2018|2019|2020
+Mitsubishi,Outlander,epa-b347d4872993355f746b,OUTLANDER 2WD,2.378,168,OT,1,Передний,2010
+Mitsubishi,Outlander,epa-d72aa4cbde1693964c65,OUTLANDER 2WD,2.998,223,SA,6,Передний,2010
+Mitsubishi,Outlander,epa-f8ef2c3a62e31a60ad96,OUTLANDER 2WD,2.998,230,SA,6,Передний,2010|2011|2012|2013
+Mitsubishi,Outlander,epa-6a56f1d59eecd07e2df6,OUTLANDER 4WD,2.359,168,SCV,6,Передний,2011|2012|2013
+Mitsubishi,Outlander,epa-8b6f46718818a3308714,OUTLANDER 4WD,2.36,166,SCV,6,Передний,2014|2015|2016|2017|2018|2019|2020
+Mitsubishi,Outlander,epa-c8f46d3a91ca5e3484ae,OUTLANDER 4WD,2.378,168,OT,1,Передний,2010
+Mitsubishi,Outlander,epa-2b3f735e903e5a7cf5c0,OUTLANDER 4WD,2.998,223,SA,6,Передний,2010
+Mitsubishi,Outlander,epa-d32d5460f5cfbbb3c5a8,OUTLANDER 4WD,2.998,224,SA,6,Передний,2014|2015|2016|2017|2018|2019|2020
+Mitsubishi,Outlander,epa-2dc389b6e2fa960d25d3,OUTLANDER 4WD,2.998,230,SA,6,Передний,2010|2011|2012|2013
+Mitsubishi,Outlander,epa-43d78a3cd8bbbd907def,Outlander 2WD,1.499,174,SCV,8,Передний,2026
+Mitsubishi,Outlander,epa-ec9888287c2e90198614,Outlander 4WD,1.499,174,SCV,8,Передний,2026
+Mitsubishi,Outlander Sport,epa-d31e8e152da280cf7fb9,OUTLANDER SPORT 2WD,1.998,143,OT,1,Передний,2011
+Mitsubishi,Outlander Sport,epa-2f342e807369e57ddbc4,OUTLANDER SPORT 2WD,1.998,148,M,5,Передний,2011|2012|2013|2014|2015|2016|2017|2018|2019
+Mitsubishi,Outlander Sport,epa-55f1b865aab2605b5392,OUTLANDER SPORT 2WD,1.998,148,OT,1,Передний,2011
+Mitsubishi,Outlander Sport,epa-530ed9991009b5345a88,OUTLANDER SPORT 2WD,1.998,148,SCV,6,Передний,2012|2013|2014|2015|2016|2017|2018|2019|2020|2021|2022
+Mitsubishi,Outlander Sport,epa-e26763ae79e19ad7a2b4,OUTLANDER SPORT 2WD,2,148,SCV,6,Передний,2023|2024
+Mitsubishi,Outlander Sport,epa-91eabb88de5b873a32f0,OUTLANDER SPORT 2WD,2.359,168,SCV,6,Передний,2015|2016|2017|2018|2019|2020|2021|2022
+Mitsubishi,Outlander Sport,epa-5f4d5342985d8bbf2d01,OUTLANDER SPORT 2WD,2.4,168,SCV,6,Передний,2023
+Mitsubishi,Outlander Sport,epa-c79c033f062b87387b20,OUTLANDER SPORT 4WD,1.998,148,OT,1,Передний,2011
+Mitsubishi,Outlander Sport,epa-d6c4513c44201520a4b2,OUTLANDER SPORT 4WD,1.998,148,SCV,6,Передний,2012|2013|2014|2015|2016|2017|2018|2019|2020|2021|2022|2026
+Mitsubishi,Outlander Sport,epa-6688b55b038b5cc95019,OUTLANDER SPORT 4WD,2,148,SCV,6,Передний,2023|2024|2025
+Mitsubishi,Outlander Sport,epa-23fad17d894b96e7f32a,OUTLANDER SPORT 4WD,2.359,168,SCV,6,Передний,2015|2016|2017|2018|2019|2020|2021|2022|2026
+Mitsubishi,Outlander Sport,epa-e76e29811f3e8d300aef,OUTLANDER SPORT 4WD,2.4,168,SCV,6,Передний,2023|2024|2025
+Mitsubishi,i-MiEV,epa-a46f531eabc7da1557e0,i-MiEV,0.001,66,A,1,Задний,2012|2013|2014|2016|2017
+Nissan,Altima,epa-b88723aeed2fab6303ac,ALTIMA,2.5,179,CVT,1,Передний,2018
+Nissan,Altima,epa-af94b2faad14428a6cab,ALTIMA,2.5,182,CVT,1,Передний,2019|2020
+Nissan,Altima,epa-07dc4e0a792a48c2ce00,ALTIMA,2.5,188,CVT,1,Передний,2019|2020|2021
+Nissan,Altima,epa-bff2e0071a183aa26dc1,ALTIMA AWD,2.5,182,CVT,1,Передний,2021
+Nissan,Armada,epa-719aa9114968da1a8943,ARMADA 2WD,5.6,381,SA,7,Задний,2017|2018|2019
+Nissan,Armada,epa-3197eeaeccf6920617f2,ARMADA 2WD,5.6,390,SA,7,Задний,2020
+Nissan,Armada,epa-5c51ae84fa56d6bba8ac,ARMADA 4WD,5.6,381,SA,7,Задний,2017|2018|2019
+Nissan,Armada,epa-9df27f6dfd76e1722b50,ARMADA 4WD,5.6,390,SA,7,Задний,2018|2019|2020
+Nissan,Frontier,epa-19987e6ed34338c48492,FRONTIER 2WD,2.5,152,A,5,Задний,2017|2018|2019
+Nissan,Frontier,epa-363d07795cbfb4ec089d,FRONTIER 2WD,2.5,152,M,5,Задний,2019
+Nissan,Frontier,epa-e3726c99ec4bc8ad3a54,FRONTIER 2WD,4,261,A,5,Задний,2017|2018|2019
+Nissan,Frontier,epa-a82a63bdb86930c80cd8,FRONTIER 2WD,4,261,M,6,Задний,2017|2018|2019
+Nissan,Frontier,epa-bb141942aba106ae6c37,FRONTIER 4WD,4,261,A,5,Задний,2017|2018|2019
+Nissan,Frontier,epa-8cbdc0553cbfa59ae16e,FRONTIER 4WD,4,261,M,6,Задний,2017|2018|2019
+Nissan,GT-R,epa-591963d1590a7c4b73f1,GT-R,3.8,565,AM,6,Задний,2019|2020|2021
+Nissan,Juke,epa-fdfa2ceb8a7cafb90b91,JUKE,1.6,188,CVT,1,Передний,2017
+Nissan,Juke,epa-51a236d1ff52a3e5f27c,JUKE,1.6,188,M,6,Передний,2017
+Nissan,Juke,epa-05434f78edcc65001e2f,JUKE AWD,1.6,188,CVT,1,Передний,2017
+Nissan,Kicks,epa-4cd54fba7aafe5d5465d,Kicks,1.6,122,CVT,1,Передний,2020|2021|2022|2023|2024|2025
+Nissan,Kicks,epa-55e6eab0c8c7ba3e1701,Kicks,1.6,91,CVT,1,Передний,2018|2019
+Nissan,Leaf,epa-1e0c315849f31b093651,LEAF,,147,OT,1,Передний,2018|2019|2020|2021|2022|2023|2024|2025
+Nissan,Leaf,epa-56a5884bfea9f0cb4cdd,LEAF,,214,OT,1,Передний,2019|2020|2021|2022
+Nissan,Maxima,epa-d44a6ef3ff86a768ed3e,MAXIMA,3.5,300,CVT,1,Передний,2017|2018|2019|2020
+Nissan,Murano,epa-cd2093af194053d6b07b,MURANO AWD,3.5,260,CVT,1,Передний,2019|2020
+Nissan,Murano,epa-d35886ac401d4c2046e0,MURANO FWD,3.5,260,CVT,1,Передний,2019|2020
+Nissan,Pathfinder,epa-cfd24c0078c42faacce7,PATHFINDER 2WD,3.5,284,CVT,1,Передний,2017|2018|2019|2020
+Nissan,Pathfinder,epa-5bcf71b79aea8ef6d2a6,PATHFINDER 4WD,3.5,284,CVT,1,Передний,2017|2018|2019|2020
+Nissan,Rogue,epa-07d268d5e101932157eb,ROGUE AWD,2.5,170,CVT,1,Передний,2017|2018|2019|2020
+Nissan,Rogue,epa-0954cf599a92d4d2c44d,ROGUE FWD,2.5,170,CVT,1,Передний,2017|2018|2019|2020
+Nissan,Rogue Sport,epa-3bebb5024a4e4090199d,Rogue Sport,2,141,CVT,1,Передний,2019|2020
+Nissan,Rogue Sport,epa-82e7fad0258a883496a2,Rogue Sport,2,145,CVT,1,Передний,2017|2018
+Nissan,Rogue Sport,epa-148d2d9d41bfb8c0b138,Rogue Sport AWD,2,141,CVT,1,Передний,2019|2020
+Nissan,Rogue Sport,epa-6344219bb6ee48618b54,Rogue Sport AWD,2,145,CVT,1,Передний,2017|2018
+Nissan,Sentra,epa-3614b13c193007a020c9,SENTRA,1.6,188,CVT,1,Передний,2017|2018|2019
+Nissan,Sentra,epa-01350b89954d6a5cacaa,SENTRA,1.6,188,M,6,Передний,2017|2018
+Nissan,Sentra,epa-25e1635beaeb33e20853,SENTRA,1.8,124,CVT,1,Передний,2018|2019
+Nissan,Sentra,epa-46cab2fb1e06ebeb98a2,SENTRA,1.8,130,M,6,Передний,2018|2019
+Nissan,Sentra,epa-3fe92283448b91639a2b,Sentra,2,149,CVT,1,Передний,2020|2021
+Nissan,Sentra Sv,epa-47d2db5cb430358076cb,SENTRA SV,2,147,CVT,1,Передний,2026
+Nissan,Sentra Sv,epa-1bb3b23989d9e9befa1f,SENTRA SV,2,149,CVT,1,Передний,2021|2022|2023|2024|2025
+Nissan,Titan,epa-07285562801e0c0fbfc4,TITAN 2WD,5.6,381,SA,7,Задний,2017|2018|2019
+Nissan,Titan,epa-1be81e01d5d30f36e5f9,TITAN 2WD,5.6,400,SA,9,Задний,2020
+Nissan,Titan,epa-455a4f2c1b8d649d42f8,TITAN 4WD,5.6,381,SA,7,Задний,2017|2018|2019
+Nissan,Titan,epa-262323dd53693ecf1c06,TITAN 4WD,5.6,400,SA,9,Задний,2020
+Nissan,Versa,epa-29eaed0df4a8b18eb8ae,VERSA,1.6,109,A,4,Передний,2018
+Nissan,Versa,epa-1cf556159f9d58b774ce,VERSA,1.6,109,CVT,1,Передний,2018|2019
+Nissan,Versa,epa-916d561cc807d3e07540,VERSA,1.6,109,M,5,Передний,2018|2019
+Nissan,Versa,epa-515aa3b26a9d3090d6c1,VERSA,1.6,122,CVT,1,Передний,2020|2021|2022|2023|2024|2025
+Nissan,Versa,epa-9957914d1c597980cd44,VERSA,1.6,122,M,5,Передний,2020|2021|2022|2023|2024|2025
+Polestar,Polestar 2,epa-50ec50efeddca5ca43af,Polestar 2,0.001,402,OT,1,Полный,2021
+Pontiac,Vibe,epa-9ba7ad61fe3da733bae0,VIBE,1.798,132,A,4,Передний,2010
+Pontiac,Vibe,epa-9401743b76d4e1f40ecc,VIBE,1.798,132,M,5,Передний,2010
+Pontiac,Vibe,epa-da0f255418f5de643216,VIBE,2.362,158,A,4,Полный,2010
+Pontiac,Vibe,epa-bde04ad95627ca5673ea,VIBE,2.362,158,A,5,Передний,2010
+Pontiac,Vibe,epa-a37c3209d3b3fc9d4439,VIBE,2.362,158,M,5,Полный,2010
+Porsche,Boxster,epa-a1b4d34f8929657150ab,Boxster,2,295,AMS,7,Задний,2017|2018|2019
+Porsche,Boxster,epa-7ce92fa13f078a43d069,Boxster,2,295,M,6,Задний,2017|2018|2019
+Porsche,Boxster,epa-8c861b6ac8e68c67f5ec,Boxster,2,300,AMS,7,Задний,2020|2021|2022|2023|2024|2025
+Porsche,Boxster,epa-2cf07f2626aeda201f44,Boxster,2,300,M,6,Задний,2020|2021|2022|2023|2024|2025
+Porsche,Boxster,epa-dc816212f022e092c3f1,Boxster,2.7,265,AMS,7,Задний,2013|2014|2015|2016
+Porsche,Boxster,epa-eb214e1334387b623cc7,Boxster,2.7,265,M,6,Задний,2013|2014|2015|2016
+Porsche,Cayenne,epa-a0273d677d87dedfec88,Cayenne,3,335,SA,8,Задний,2019|2020|2021|2022|2023
+Porsche,Cayenne,epa-114ae720dca1dab949c8,Cayenne,3,348,SA,8,Полный,2024|2025|2026
+Porsche,Cayenne,epa-a26bea8c4c2325291565,Cayenne,3.6,290,A,6,Полный,2010
+Porsche,Cayenne,epa-e64cd03d025c51c014cc,Cayenne,3.6,290,M,6,Полный,2010
+Porsche,Cayenne,epa-964a43fa0e9956f21562,Cayenne,3.6,300,M,6,Задний,2011|2012|2013|2014
+Porsche,Cayenne,epa-4bba7d9ec9418d98a4bb,Cayenne,3.6,300,SA,8,Задний,2011|2012|2013|2014
+Porsche,Cayenne,epa-2e1c0b593e1b4c1bb1eb,Cayenne,3.6,300,SA,8,Полный,2016|2017|2018
+Porsche,Cayman,epa-3f4121a0d17b98d5faa0,Cayman,2.9,265,A,7,Задний,2010|2011|2012
+Porsche,Cayman,epa-fbafb927f7984b5807d6,Cayman,2.9,265,M,6,Задний,2010|2011|2012
+Porsche,Macan,epa-8a92c96a6636888c38b5,Macan,2,239,AMS,7,Задний,2017|2018
+Porsche,Macan,epa-ace470af0cbc74b87c17,Macan,2,248,AMS,7,Задний,2019|2020|2021
+Porsche,Macan,epa-070e07a840912d7f27a4,Macan,2,261,AMS,7,Полный,2022|2023|2024|2025|2026
+Porsche,Panamera,epa-6d2cd10d6fa24f0d59b0,Panamera,2.9,325,AMS,8,Полный,2021|2022|2023
+Porsche,Panamera,epa-b83bdfd8ca846ae2c100,Panamera,2.9,348,AMS,8,Задний,2024|2025|2026
+Porsche,Panamera,epa-b5b222d1101d782de675,Panamera,3,330,AMS,8,Задний,2017|2018|2019|2020
+Porsche,Panamera,epa-724ef1ffeb8682b94dd0,Panamera,3.6,300,A,7,Задний,2011|2012|2013
+Porsche,Panamera,epa-74de31a8e64b4d13ba19,Panamera,3.6,310,AMS,7,Задний,2014|2015|2016
+Porsche,Taycan,epa-feb84d685a8a0d2c7fe8,Taycan,0.001,402,A,2,Задний,2025|2026
+Porsche,Taycan,epa-b07a2ac05cd3f11964fd,Taycan,0.001,429,A,2,Задний,2025|2026
+Ram,1500,epa-0f3763b9c51c817f9011,1500 2WD,3.6,290,A,8,Задний,2013|2014|2015|2016|2017|2018|2019|2020|2021|2022|2023|2024
+Ram,1500,epa-80600e92eb15b10944e9,1500 2WD,5.7,390,A,8,Задний,2013|2014|2015|2016|2017|2018|2019|2020|2021|2022|2023|2024
+Ram,Promaster City,epa-ed3112333e63d6d1d7b5,Promaster City,2.4,184,A,9,Передний,2015|2016|2017|2018|2019|2020|2021|2022
+Rivian,R1S,epa-f99738704a82347112b7,R1S,,872,A,1,,2022
+Rivian,R1T,epa-665e477f63ee35482ee9,R1T,,872,A,1,,2022
+Scion,Im,epa-a9a6eef54bd2b20d4c28,iM,1.798,137,CVT,1,Передний,2016|2017|2018
+Scion,Im,epa-69f2d608b155f1fb2890,iM,1.798,137,M,6,Передний,2016|2017|2018
+Scion,Tc,epa-c26d1cf2af2b9feb6b28,tC,2.494,179,A,6,Передний,2014|2015|2016
+Scion,Tc,epa-1808d386d496fcb6cdbb,tC,2.494,179,M,6,Передний,2014|2015|2016
+Scion,Tc,epa-7cfa6f4414b4d5cac87e,tC,2.494,180,A,6,Передний,2011|2012|2013
+Scion,Tc,epa-4b2968abb4c8cfe6f496,tC,2.494,180,M,6,Передний,2011|2012|2013
+Scion,iQ,epa-05c02648fc5092312f10,iQ,1.329,94,CVT,1,Передний,2011|2012|2013|2014|2015
+Spyker,C8,epa-841eff4aa632853f7aae,C8,4.163,344,A,6,Задний,2010|2011
+Srt,Viper,epa-d37cdc0236c725c57a08,Viper,8.4,640,M,6,Задний,2013|2014|2015
+Srt,Viper,epa-d06bda2b827544983a15,Viper,8.4,645,M,6,Задний,2015|2016
+Subaru,Ascent,epa-ede48e788421bf090828,ASCENT,2.4,260,SCV,8,Передний,2019|2020|2021|2022
+Subaru,Ascent,epa-0fdf860b7c27672b8a90,ASCENT AWD,2.4,260,SCV,8,Передний,2023|2024|2025|2026
+Subaru,BRZ,epa-ec0ceb0b65f1137e7cc7,BRZ,2,200,M,6,Задний,2013|2014|2015|2016
+Subaru,BRZ,epa-8a4b5a1beb5946e5effc,BRZ,2,200,SA,6,Задний,2013|2014|2015|2016|2017|2018|2019|2020
+Subaru,BRZ,epa-e81d96a33a5aff4e2ace,BRZ,2,205,M,6,Задний,2017|2018|2019|2020
+Subaru,BRZ,epa-955e3789d734e12deb75,BRZ,2.4,228,M,6,Задний,2022|2023|2024|2025|2026
+Subaru,BRZ,epa-d98498ad1a86282a7070,BRZ,2.4,228,SA,6,Задний,2022|2023|2024|2025|2026
+Subaru,Crosstrek,epa-b121307adcd85654e048,CROSSTREK,2,137,CVT,1,Передний,2019|2020|2021|2022|2023
+Subaru,Crosstrek,epa-515e8a754a2b967a293a,CROSSTREK,2,152,CVT,1,Передний,2018|2019
+Subaru,Crosstrek,epa-dbea5c33548052f99186,CROSSTREK,2,152,M,6,Передний,2018|2019|2020|2021|2022|2023
+Subaru,Crosstrek,epa-63328117e647d3d76990,CROSSTREK,2,152,SCV,7,Передний,2018|2019
+Subaru,Crosstrek,epa-8355491b2b884a47f2c2,CROSSTREK AWD,2,152,SCV,8,Передний,2020|2021|2022|2023|2024|2025
+Subaru,Crosstrek,epa-4979e5188ce4a5e36922,CROSSTREK AWD,2.5,180,SCV,8,Передний,2026
+Subaru,Crosstrek,epa-e9f4b78ba9af4c7c0505,CROSSTREK AWD,2.5,182,SCV,8,Передний,2021|2022|2023|2024|2025
+Subaru,Forester,epa-84f20f50d511fc72ec40,FORESTER,2,250,CVT,1,Передний,2014|2015|2016|2017|2018
+Subaru,Forester,epa-fb41368a3e8a26119635,FORESTER,2.5,170,CVT,1,Передний,2014|2015|2016
+Subaru,Forester,epa-a89ab37181202c0a1bf2,FORESTER,2.5,170,M,6,Передний,2014|2015|2016|2017|2018
+Subaru,Forester,epa-2b70ff38ea8634f586d0,FORESTER,2.5,170,SCV,6,Передний,2017|2018
+Subaru,Forester,epa-8f05f9f0b43ae4bd0cf4,FORESTER,2.5,182,SCV,7,Передний,2019|2020|2021|2022|2023|2024
+Subaru,Forester,epa-4b29b914bf28e0ef5aeb,FORESTER AWD,2.5,170,M,5,Передний,2010|2011|2012|2013
+Subaru,Forester,epa-2639d788f8a9e7058143,FORESTER AWD,2.5,170,SA,4,Передний,2010|2011|2012|2013
+Subaru,Forester,epa-ac43acd8f056b036d08b,FORESTER AWD,2.5,224,SA,4,Передний,2010|2011|2012|2013
+Subaru,Impreza,epa-35bf828a80445344e65c,IMPREZA,2,148,M,5,Передний,2015|2016
+Subaru,Impreza,epa-b8bd522fce3928a8071f,IMPREZA,2,148,SCV,6,Передний,2015|2016
+Subaru,Impreza,epa-a3fdd5ea587dd265ef09,IMPREZA,2,152,CVT,1,Передний,2024|2025
+Subaru,Impreza,epa-39e5b024aeaba204058a,IMPREZA,2,152,SCV,8,Передний,2024|2025|2026
+Subaru,Impreza,epa-840964a0b7eea95704e3,IMPREZA,2.5,180,SCV,8,Передний,2026
+Subaru,Impreza,epa-13cf136e8d88a955210c,IMPREZA,2.5,182,SCV,8,Передний,2024|2025
+Subaru,Impreza,epa-d9b9c6b6d223b7bcea50,IMPREZA AWD,2,148,CVT,1,Передний,2012|2013|2014
+Subaru,Impreza,epa-e4f26ca6252c9c6dbf80,IMPREZA AWD,2,148,M,5,Передний,2012|2013|2014
+Subaru,Impreza,epa-f411051e60a88dbdd4c2,IMPREZA AWD,2.5,265,M,5,Передний,2010
+Subaru,Impreza,epa-56ec0dd0a1673f5489f2,IMPREZA AWD,2.5,305,M,6,Передний,2011|2012|2013|2014
+Subaru,Legacy,epa-79f34a0226556e922377,LEGACY,2.4,260,SCV,8,Передний,2020|2021|2022|2023|2024|2025
+Subaru,Legacy,epa-2cb35357d247d3bbc31e,LEGACY,2.5,175,SCV,1,Передний,2015|2016|2017|2018|2019
+Subaru,Legacy,epa-72892a61bb76344c7f66,LEGACY,2.5,175,SCV,6,Передний,2017|2018|2019
+Subaru,Legacy,epa-cae81e9befd7e7dacb1a,LEGACY,2.5,182,SCV,8,Передний,2020|2021|2022|2023|2024|2025
+Subaru,Legacy,epa-3ad77dd542f596fe72a8,LEGACY,3.6,256,SCV,1,Передний,2015|2016|2017|2018|2019
+Subaru,Legacy,epa-b71b913d4219f1444fe3,LEGACY AWD,2.5,173,CVT,1,Передний,2013|2014
+Subaru,Legacy,epa-cd22bbe61691041dbbb3,LEGACY AWD,2.5,173,M,6,Передний,2013|2014
+Subaru,Legacy,epa-a7f3a4f0be436dc43ace,LEGACY AWD,2.5,173,SCV,6,Передний,2013|2014
+Subaru,Outback,epa-e9ca8503a7395f898b71,OUTBACK,2.5,175,SCV,1,Передний,2015|2016|2017|2018|2019
+Subaru,Outback,epa-1c5a78ff399c0266e67f,OUTBACK,3.6,256,SCV,1,Передний,2015|2016|2017|2018|2019
+Subaru,Outback,epa-cb3dff32f2f7ce007c42,OUTBACK AWD,2.4,260,SCV,8,Передний,2020|2021|2022|2023|2024|2025|2026
+Subaru,Outback,epa-bbd2ac564f6ceede6909,OUTBACK AWD,2.5,170,CVT,1,Передний,2010|2011|2012
+Subaru,Outback,epa-cab4d01603b788b81909,OUTBACK AWD,2.5,170,M,6,Передний,2010|2011|2012
+Subaru,Outback,epa-21c9e35eb72de15a9448,OUTBACK AWD,2.5,180,SCV,8,Передний,2026
+Subaru,Outback,epa-59340ee35e89b83426f2,OUTBACK AWD,2.5,182,SCV,8,Передний,2020|2021|2022|2023|2024|2025
+Subaru,Outback,epa-ae69c430545249be607a,OUTBACK AWD,3.6,256,A,5,Передний,2010|2011|2012|2013|2014
+Subaru,Solterra,epa-e0d917e36bfa25782096,SOLTERRA,0.001,98,A,1,Передний,2026
+Subaru,Solterra,epa-ea9bcdc99b0af87a43f6,SOLTERRA AWD,0.001,158,A,1,Полный,2023|2024|2025
+Subaru,Trailseeker,epa-76f4d63854d65554b9f5,TRAILSEEKER AWD,0.001,86,A,1,Полный,2026
+Subaru,Tribeca,epa-7c4b60bdff9385a6fff3,TRIBECA AWD,3.6,256,SA,5,Передний,2010|2011|2012|2013|2014
+Subaru,Uncharted,epa-5555f5dfbb89dc39afd4,UNCHARTED,0.001,86,A,1,Передний,2026
+Subaru,Uncharted,epa-3e03da1b14f1f1775dc6,UNCHARTED AWD,0.001,182,A,1,Полный,2026
+Subaru,WRX,epa-c0b9d30043ce7a34f658,WRX,2,268,M,6,Передний,2015|2016|2017|2018|2019|2020|2021
+Subaru,WRX,epa-b1e3d88c26a3e529d646,WRX,2,268,SCV,1,Передний,2015|2016|2017
+Subaru,WRX,epa-085b1ffd5f0e49607001,WRX,2,268,SCV,8,Передний,2016|2017|2018|2019|2020|2021
+Subaru,WRX,epa-ee034996dcf04d0640e1,WRX,2.4,271,M,6,Передний,2022|2023|2024|2025|2026
+Subaru,WRX,epa-0722a9b08f61020516d0,WRX,2.4,271,SCV,8,Передний,2022|2023|2024|2025|2026
+Subaru,WRX,epa-89a90b5411b2ad457eec,WRX,2.5,310,M,6,Передний,2019|2020
+Suzuki,Grand Vitara,epa-ab7a09fd743df2fd45a8,GRAND VITARA,2.393,166,A,4,Задний,2010|2011|2012|2013
+Suzuki,Grand Vitara,epa-300efb642c295e604690,GRAND VITARA,2.393,166,M,5,Задний,2010|2011|2012|2013
+Suzuki,Grand Vitara,epa-71dfa2e65d3eec77e5a6,GRAND VITARA,3.195,230,A,5,Задний,2010
+Suzuki,Grand Vitara,epa-c3585d5faaa57d9b0423,GRAND VITARA 4WD,2.393,166,A,4,Полный,2010|2011|2012|2013
+Suzuki,Grand Vitara,epa-f95c7f9d371bac5fb63e,GRAND VITARA 4WD,2.393,166,M,5,Полный,2010
+Suzuki,Grand Vitara,epa-b76045961bf22e4a55c5,GRAND VITARA 4WD,3.195,230,A,5,Полный,2010
+Suzuki,Kizashi,epa-a63b3b6972d628c63222,KIZASHI AWD,2.393,185,CVT,1,Передний,2010|2011|2012|2013
+Suzuki,Kizashi,epa-8ef00ec9fd3c3e7dc5f6,KIZASHI FWD,2.393,185,CVT,1,Передний,2010|2011|2012|2013
+Suzuki,Kizashi,epa-683e55d2a33cac332d3a,KIZASHI FWD,2.393,185,M,6,Передний,2010|2011|2012|2013
+Suzuki,SX4,epa-52a01c10192b1763b4c9,SX4 2WD,1.995,150,CVT,1,Передний,2010|2011|2012|2013
+Suzuki,SX4,epa-327ed1a8922d928403b1,SX4 2WD,1.995,150,M,6,Передний,2010|2011|2012|2013
+Suzuki,SX4,epa-bea9590dd86a2dadf5bd,SX4 4WD,1.995,150,CVT,1,Передний,2010|2011|2012|2013
+Suzuki,SX4,epa-f960d70b2dd8a7de7830,SX4 4WD,1.995,150,M,6,Передний,2010|2011|2012|2013
+Tesla,Cybertruck,epa-394c34d82029e9ec8bfa,Cybertruck AWD,0.001,621,A,1,Полный,2025|2026
+Tesla,Model 3,epa-05f8f67d82d192610b3f,Model 3 RWD,0.001,257,A,1,Задний,2022|2023
+Tesla,Model 3,epa-80142c43c337bffcf220,Model 3 RWD,0.001,257,A,1,Полный,2024
+Tesla,Model X,epa-95290868899be1f47e00,Model X,0.001,666,OT,1,Полный,2026
+Tesla,Model Y,epa-33a517c6a4f23b13769b,Model Y AWD,0.001,390,A,1,Полный,2022|2023
+Tesla,Model Y,epa-d150e4dde1ce372b29fc,Model Y RWD,0.001,272,A,1,Задний,2023|2024
+Toyota,86,epa-146634dea4f54b041e1b,86,2,200,SA,6,Задний,2017|2018|2019|2020
+Toyota,86,epa-5377b932255ddb976366,86,2,205,M,6,Задний,2017|2018|2019|2020
+Toyota,Avalon,epa-b44af92ae3f856d938e8,AVALON,3.456,301,A,8,Передний,2019|2020|2021|2022
+Toyota,Avalon,epa-434ae1fa6dc4b30d38ba,Avalon,3.456,268,A,6,Передний,2012
+Toyota,Bz,epa-75d7eb218ebb39de47da,bZ,0.001,98,A,1,Передний,2026
+Toyota,Bz,epa-ec260f80838d053b24d8,bZ AWD,0.001,98,A,1,Передний,2026
+Toyota,Bz Limited,epa-62939c158d8dbf18593c,bZ Limited,0.001,98,A,1,Передний,2026
+Toyota,Bz Limited,epa-802147ba1c8a0eb9ab91,bZ Limited AWD,0.001,98,A,1,Передний,2026
+Toyota,C-HR,epa-5418dedc07250fcc8e32,C-HR,1.987,145,CVT,1,Передний,2018|2019|2020|2021|2022
+Toyota,C-HR,epa-f345b536554bf18a863d,C-HR AWD,0.001,182,A,1,Полный,2026
+Toyota,Camry,epa-3c024f84df1d4add9633,CAMRY,2.487,203,A,8,Передний,2018|2019|2020
+Toyota,Camry,epa-cfb2d229d6bd59dcc87b,CAMRY,2.494,169,A,6,Передний,2010|2011
+Toyota,Camry,epa-ab68473dabd3c8db448e,CAMRY,2.494,169,M,6,Передний,2010|2011
+Toyota,Camry,epa-9859193dcd76b61ac34a,CAMRY,2.494,178,A,6,Передний,2012|2013|2014|2015|2016|2017
+Toyota,Camry,epa-715fd4b7dbe2a1da5ad7,CAMRY,2.494,179,A,6,Передний,2010|2011
+Toyota,Camry,epa-6f15c846fb334410a8c3,CAMRY,3.456,268,A,6,Передний,2010|2011|2012|2013|2014|2015|2016|2017
+Toyota,Camry,epa-b4a39e29df21aca0335b,CAMRY,3.456,301,A,8,Передний,2018|2019|2020|2021|2022|2023|2024
+Toyota,Corolla,epa-1732e9feed2b3a6d5cce,COROLLA,1.798,132,A,4,Передний,2010|2011|2012|2013|2014|2015|2016
+Toyota,Corolla,epa-d06b5fed44338be51a6d,COROLLA,1.798,132,CVT,1,Передний,2014|2015|2016|2017|2018|2019
+Toyota,Corolla,epa-3508051b164f8072bcbc,COROLLA,1.798,132,M,5,Передний,2010|2011|2012|2013
+Toyota,Corolla,epa-4858f70aa4dd08ed3550,COROLLA,1.798,132,M,6,Передний,2014|2015|2016|2017|2018|2019
+Toyota,Corolla,epa-ff08ba7c85f880fe1209,COROLLA,1.798,139,CVT,1,Передний,2020|2021|2022
+Toyota,Corolla,epa-2a0818e73b5fdc33ff39,COROLLA,1.798,139,M,6,Передний,2020|2021|2022
+Toyota,Corolla,epa-f4af5953615b20ed1e85,COROLLA,1.987,169,CVT,1,Передний,2020|2021|2022|2023|2024|2025|2026
+Toyota,Corolla,epa-288fcf64724f1cb7e7b5,COROLLA,1.987,169,M,6,Передний,2020|2021|2022
+Toyota,Corolla,epa-77a64ea861a4c49e2215,COROLLA,2.362,158,A,5,Передний,2010|2011
+Toyota,Corolla,epa-14d902336e8590ccfd10,COROLLA,2.362,158,M,5,Передний,2010|2011
+Toyota,Corolla Cross,epa-13302b160b7afa8e208f,COROLLA CROSS,1.987,169,CVT,1,Передний,2024|2025|2026
+Toyota,Corolla Cross,epa-3316a9f9f6ff82da44f9,COROLLA CROSS,1.987,169,SCV,1,Передний,2022|2023
+Toyota,Corolla Cross,epa-9bffb6c92c3586c288bc,COROLLA CROSS AWD,1.987,169,CVT,1,Передний,2024|2025|2026
+Toyota,Corolla Cross,epa-2eda10e01537fbf4c2d1,COROLLA CROSS AWD,1.987,169,SCV,1,Передний,2022|2023
+Toyota,Fj Cruiser,epa-5ad3be28820d95c09ecc,FJ CRUISER 2WD,3.956,260,A,5,Задний,2010|2011|2012|2013|2014
+Toyota,Fj Cruiser,epa-28d70e86a4bf00d6a8b6,FJ CRUISER 4WD,3.956,260,A,5,,2010|2011|2012
+Toyota,Fj Cruiser,epa-117dc171e38d41a3997f,FJ CRUISER 4WD,3.956,260,A,5,Задний,2012|2013|2014
+Toyota,Fj Cruiser,epa-fd16177e9159218c9f2e,FJ CRUISER 4WD,3.956,260,M,6,Задний,2012|2013|2014
+Toyota,Fj Cruiser,epa-4c7f09518b508d9dac7a,FJ CRUISER 4WD,3.956,260,M,6,Полный,2010|2011
+Toyota,Gr Corolla,epa-ae9d9f6f435803e996aa,GR COROLLA,1.618,300,A,8,Передний,2025|2026
+Toyota,Gr Corolla,epa-eca361a23b10b5e05647,GR COROLLA,1.618,300,M,6,Передний,2023|2024|2025|2026
+Toyota,Highlander,epa-183d60ceea4822589aed,HIGHLANDER,2.393,264,A,8,Передний,2023|2024|2025
+Toyota,Highlander,epa-c3fa64f90703193ac176,HIGHLANDER,2.672,185,A,6,Передний,2014|2015|2016|2017|2018|2019
+Toyota,Highlander,epa-98837ed94e62d07ddc0e,HIGHLANDER,3.456,270,A,6,Передний,2014|2015|2016
+Toyota,Highlander,epa-ef7dc9c85dbd5dbd8cd3,HIGHLANDER,3.456,295,A,8,Передний,2017|2018|2019
+Toyota,Highlander,epa-f5dddceb95aae5651169,HIGHLANDER,3.456,295,SA,8,Передний,2020|2021|2022
+Toyota,Highlander,epa-ec2872326e0c72ba3c9f,HIGHLANDER 2WD,2.672,187,A,6,Передний,2010|2011|2012|2013
+Toyota,Highlander,epa-9b8ebe3243d56ab49cf2,HIGHLANDER 2WD,3.456,270,A,5,Передний,2010|2011|2012|2013
+Toyota,Highlander,epa-83aab22e9aa5d89a49bb,HIGHLANDER 4WD,3.456,270,A,5,Передний,2011|2012|2013
+Toyota,Highlander,epa-5cb26dc9cacc859dbad2,HIGHLANDER 4WD,3.456,270,A,5,Полный,2010
+Toyota,Highlander,epa-9be2e32355bd09282737,HIGHLANDER AWD,2.393,264,A,8,Передний,2023|2024|2025|2026
+Toyota,Highlander,epa-5b584e8f66d2f6e5befa,HIGHLANDER AWD,3.456,270,A,6,Передний,2014|2015|2016
+Toyota,Highlander,epa-cea81fbde0e62b167112,HIGHLANDER AWD,3.456,295,A,8,Передний,2017|2018|2019
+Toyota,Highlander,epa-b596dbc35abd31ac52c0,HIGHLANDER AWD,3.456,295,SA,8,Передний,2020|2021|2022
+Toyota,Highlander,epa-13bf795c5242fa558800,Highlander 2WD,2.672,187,A,6,Передний,2011|2012|2013
+Toyota,Land Cruiser,epa-692de337ec2247c8f730,LAND CRUISER,2.393,278,A,8,Задний,2024|2025|2026
+Toyota,Mirai,epa-4fcdf875526ee39c3e90,MIRAI,0.001,1,CVT,1,Задний,2021|2022|2023|2024|2025|2026
+Toyota,Mirai,epa-122de87bddcce86abc67,MIRAI,0.001,1,CVT,1,Передний,2016|2017|2018|2019|2020
+Toyota,Prius,epa-a6b368206f3924433a43,PRIUS,1.798,96,CVT,1,Передний,2016|2017|2018|2019|2020|2021|2022
+Toyota,Prius,epa-f4ebe36fb03f686e2fab,PRIUS,1.798,98,CVT,1,Передний,2010|2011|2012|2013|2014|2015
+Toyota,Prius,epa-27e6401c269727a37589,PRIUS,1.987,150,CVT,1,Передний,2023|2024|2025|2026
+Toyota,Prius,epa-7e223059a17d18cb91e6,PRIUS AWD,1.798,96,CVT,1,Передний,2019|2020|2021|2022
+Toyota,Prius,epa-e949cb012a86826d0f94,PRIUS AWD,1.987,150,CVT,1,Передний,2023|2024|2025|2026
+Toyota,Prius C,epa-659fcf7ccfaf99f46364,PRIUS c,1.497,72,CVT,1,Передний,2017|2018|2019
+Toyota,Prius C,epa-37ba955c014eed9abded,PRIUS c,1.497,82,CVT,1,Передний,2012|2013|2014|2015|2016
+Toyota,Prius Prime,epa-6d4ec673564570eca7a7,PRIUS PRIME,1.798,96,CVT,1,Передний,2017|2018|2019|2020|2021|2022
+Toyota,Prius Prime,epa-61816df5f7af36f26e25,PRIUS PRIME,1.987,150,CVT,1,Передний,2023|2024|2025|2026
+Toyota,RAV4,epa-46d883d2c29c235c34be,RAV4,2.487,184,CVT,1,Передний,2026
+Toyota,RAV4,epa-029d34126a483f02417c,RAV4,2.487,203,A,8,Передний,2019|2020|2021|2022|2023|2024|2025
+Toyota,RAV4,epa-ca1695637b7a6c591074,RAV4,2.494,176,A,6,Передний,2013|2014|2015|2016|2017|2018
+Toyota,RAV4,epa-3a2e52048c1db35eda65,RAV4 2WD,2.494,180,A,4,Передний,2010|2011|2012
+Toyota,RAV4,epa-62fab1fb9d820bc102f9,RAV4 2WD,3.456,269,A,5,Передний,2010|2011|2012
+Toyota,RAV4,epa-beb477b25b6089e835b1,RAV4 4WD,2.494,180,A,4,Полный,2010|2011|2012
+Toyota,RAV4,epa-9b8ae568da1f20b7f1ec,RAV4 4WD,3.456,269,A,5,Передний,2012
+Toyota,RAV4,epa-de637ef6934e8071e7f3,RAV4 4WD,3.456,269,A,5,Полный,2010|2011
+Toyota,RAV4,epa-16368d42df7a4c32e4e5,RAV4 AWD,2.487,184,CVT,1,Передний,2026
+Toyota,RAV4,epa-06a29772efe791b41316,RAV4 AWD,2.487,203,A,8,Передний,2019|2020|2021|2022|2023|2024|2025
+Toyota,RAV4,epa-68336b51495783fbef11,RAV4 AWD,2.494,176,A,6,Передний,2013|2014|2015|2016|2017|2018
+Toyota,RAV4 Prime,epa-de4defd546eb1af93165,RAV4 PRIME AWD,2.487,177,CVT,1,Передний,2021|2022|2023|2024|2025
+Toyota,Sequoia,epa-450b24ccd833ef8708a9,SEQUOIA 2WD,3.445,389,A,10,Задний,2023|2024|2025|2026
+Toyota,Sequoia,epa-142464bdd2e1df1847d1,SEQUOIA 2WD,4.608,310,A,6,Задний,2010|2011|2012
+Toyota,Sequoia,epa-d100c961bc9c85f3dccf,SEQUOIA 2WD,5.663,381,A,6,Задний,2010|2011|2012|2013|2014|2015|2016|2017|2018|2019|2020|2021|2022
+Toyota,Sequoia,epa-f0571db3feb44bc5d755,SEQUOIA 4WD,3.445,389,A,10,Задний,2023|2024|2025|2026
+Toyota,Sequoia,epa-d9895ba98ab5c8392126,SEQUOIA 4WD,4.608,310,A,6,,2010|2011|2012|2013
+Toyota,Sequoia,epa-f2724345138296ac7c6c,SEQUOIA 4WD,5.663,381,A,6,,2010|2011
+Toyota,Sequoia,epa-96ad9ef297d1fa7c2c8d,SEQUOIA 4WD,5.663,381,A,6,Задний,2012|2013|2014|2015|2016|2017|2018|2019|2020|2021|2022
+Toyota,Sienna,epa-ff97ac0b4ae99f2fa2f0,SIENNA,2.487,189,CVT,1,Передний,2021|2022|2023|2024|2025|2026
+Toyota,Sienna,epa-8ad89cb7a7b3fab579ca,SIENNA,2.672,187,A,6,Передний,2011|2012|2013
+Toyota,Sienna,epa-2316ed4792555dd9f2e0,SIENNA,3.456,266,A,6,Передний,2011|2012|2013|2014|2015|2016
+Toyota,Sienna,epa-88cd47d4227a33d81b04,SIENNA,3.456,295,A,8,Передний,2017|2018|2019|2020
+Toyota,Sienna,epa-66604b2f7823aa34dd0a,SIENNA 2WD,3.456,266,A,5,Передний,2010
+Toyota,Sienna,epa-71456ba58d55ee9dbb90,SIENNA 4WD,3.456,266,A,5,Полный,2010
+Toyota,Sienna,epa-b770265942c595bce02c,SIENNA AWD,2.487,189,CVT,1,Передний,2021|2022|2023|2024|2025|2026
+Toyota,Sienna,epa-7b39af23f7ec667fcb11,SIENNA AWD,3.456,266,A,6,Передний,2012|2013|2014|2015|2016
+Toyota,Sienna,epa-658e37a34216894c7ba7,SIENNA AWD,3.456,266,A,6,Полный,2011
+Toyota,Sienna,epa-e72ed4912dc9ee21ddb3,SIENNA AWD,3.456,295,A,8,Передний,2017|2018|2019|2020
+Toyota,Tacoma,epa-bc3daf92e3a135774d7d,TACOMA 2WD,2.393,228,A,8,Задний,2024|2025|2026
+Toyota,Tacoma,epa-7038fd26838c8e140256,TACOMA 2WD,2.393,278,A,8,Задний,2024|2025|2026
+Toyota,Tacoma,epa-51d6fe98a3cb3fcc534f,TACOMA 2WD,2.694,159,A,4,Задний,2011|2012|2013|2014|2015
+Toyota,Tacoma,epa-92106830c2ce4f229055,TACOMA 2WD,2.694,159,A,6,Задний,2016|2017|2018|2019|2020|2021|2022|2023
+Toyota,Tacoma,epa-c48a27026d62adba1c36,TACOMA 2WD,2.694,159,M,5,Задний,2011|2012|2013|2014|2015
+Toyota,Tacoma,epa-a6c56613117d8ec1de0b,TACOMA 2WD,3.456,278,A,6,Задний,2016|2017|2018|2019|2020|2021|2022|2023
+Toyota,Tacoma,epa-9ee8a4ace73b8f0e7b12,TACOMA 2WD,3.956,236,A,5,Задний,2012|2013|2014|2015
+Toyota,Tacoma,epa-affc49affc09881613be,TACOMA 2WD,3.956,236,M,6,Задний,2011|2012|2013|2014|2015
+Toyota,Tacoma,epa-38415b6e95f6e6dce5a4,TACOMA 4WD,2.393,228,A,8,Задний,2024|2025|2026
+Toyota,Tacoma,epa-0866bd3fea42d4fbf556,TACOMA 4WD,2.393,270,M,6,Задний,2024|2025|2026
+Toyota,Tacoma,epa-7de7bd8f3b32ce764f7a,TACOMA 4WD,2.393,278,A,8,Задний,2024|2025|2026
+Toyota,Tacoma,epa-6c9f5806a00343791b0a,TACOMA 4WD,2.694,159,A,4,,2011
+Toyota,Tacoma,epa-06dfbc33320881de0fd4,TACOMA 4WD,2.694,159,A,4,Задний,2012|2013|2014|2015
+Toyota,Tacoma,epa-d917c77163a80b7d907a,TACOMA 4WD,2.694,159,A,6,Задний,2016|2017|2018|2019|2020|2021|2022|2023
+Toyota,Tacoma,epa-a1ab615c3c93c6e0f479,TACOMA 4WD,2.694,159,M,5,,2011|2012
+Toyota,Tacoma,epa-bd21377a8c712892c5b0,TACOMA 4WD,2.694,159,M,5,Задний,2013|2014|2015|2016|2017
+Toyota,Tacoma,epa-d49affb882c4181f7d71,TACOMA 4WD,3.456,278,A,6,Задний,2016|2017|2018|2019|2020|2021|2022|2023
+Toyota,Tacoma,epa-019e44b1cd1693ba06f6,TACOMA 4WD,3.456,278,M,6,Задний,2016|2017|2018|2019|2020|2021|2022|2023
+Toyota,Tacoma,epa-19ada0257ec04fbc7a2e,TACOMA 4WD,3.956,236,A,5,Задний,2012|2013|2014|2015
+Toyota,Tacoma,epa-b70edc59497b35a23f47,TACOMA 4WD,3.956,236,M,6,Задний,2012|2013|2014|2015
+Toyota,Tundra,epa-e1f793cd6de574a57395,TUNDRA 2WD,3.445,358,A,10,Задний,2022|2023|2024|2025|2026
+Toyota,Tundra,epa-3bf7dddeef230e3d5630,TUNDRA 2WD,3.445,389,A,10,Задний,2022|2023|2024|2025|2026
+Toyota,Tundra,epa-97fbc832529d63d8aba3,TUNDRA 2WD,3.956,270,A,5,Задний,2011|2012|2013|2014
+Toyota,Tundra,epa-b297eef99d8d78c0a2ef,TUNDRA 2WD,4.608,310,A,6,Задний,2014|2015|2016|2017|2018|2019
+Toyota,Tundra,epa-004d53a90b78f032807b,TUNDRA 2WD,5.663,381,A,6,Задний,2011|2012|2013|2014|2015|2016|2017|2018|2019|2020|2021
+Toyota,Tundra,epa-a73f16577e757ec165b0,TUNDRA 4WD,3.445,358,A,10,Задний,2022|2023|2024
+Toyota,Tundra,epa-4194a125a381d318ba39,TUNDRA 4WD,3.445,389,A,10,Задний,2022|2023|2024|2025|2026
+Toyota,Tundra,epa-9e00cd935eed0fdabf6e,TUNDRA 4WD,4.608,310,A,6,Задний,2012|2014|2015|2016|2017|2018|2019
+Toyota,Tundra,epa-79c3a5395139968d17fc,TUNDRA 4WD,5.663,381,A,6,Задний,2012|2013|2014|2015|2016|2017|2018|2019|2020|2021
+Toyota,Venza,epa-1d70893c40456fdf29d0,VENZA,2.672,181,A,6,Передний,2013|2014|2015
+Toyota,Venza,epa-c96238f02c8d1d27fbac,VENZA,2.672,182,A,6,Передний,2010|2011|2012
+Toyota,Venza,epa-31e6d1ce840a8b066702,VENZA,3.456,268,A,6,Передний,2010|2011|2012|2013|2014|2015
+Toyota,Venza,epa-488fac6310388c510b26,VENZA AWD,2.487,176,CVT,1,Передний,2021|2022|2023|2024
+Toyota,Venza,epa-5b3644ce871d0587c5b5,VENZA AWD,2.672,181,A,6,Передний,2013|2014|2015
+Toyota,Venza,epa-1156eeaf733012d1e44d,VENZA AWD,2.672,182,A,6,Полный,2010|2011|2012
+Toyota,Venza,epa-11cba6ddfca75a3c3305,VENZA AWD,3.456,268,A,6,Передний,2012|2013|2014|2015
+Toyota,Venza,epa-fbd6222b56cc30014e2a,VENZA AWD,3.456,268,A,6,Полный,2010|2011
+Toyota,Yaris,epa-a1b4aa654096f289a0ff,YARIS,1.497,106,A,4,Передний,2010|2011|2012|2013|2014|2015|2016|2017|2018|2019
+Toyota,Yaris,epa-68fbd31d1c211829aaa4,YARIS,1.497,106,M,5,Передний,2010|2011|2012|2013|2014|2015|2016|2017|2018
+Toyota,bZ4X,epa-5c20a66d066d2d3fdabd,bZ4X,0.001,98,A,1,Передний,2023|2024|2025
+Toyota,bZ4X,epa-628b5ea22ec976e93680,bZ4X AWD,0.001,158,A,1,Полный,2023|2024|2025
+Volkswagen,Arteon,epa-f9d8d3587d1223c8db6b,Arteon,1.984,268,SA,8,Передний,2019|2020
+Volkswagen,Arteon,epa-b5727007734a5156779d,Arteon,1.984,268,SA,8,Полный,2019|2020
+Volkswagen,Arteon,epa-940a7add2066e4e0ffc4,Arteon,1.984,300,AMS,7,Передний,2022|2023
+Volkswagen,Arteon,epa-ecb17b83d679399578e9,Arteon,1.984,300,AMS,7,Полный,2023|2024
+Volkswagen,Atlas,epa-8037ef4a68e30471b935,Atlas,1.984,235,SA,8,Передний,2019|2021|2022|2023
+Volkswagen,Atlas,epa-ec605c50be658482469e,Atlas,1.984,238,SA,8,Передний,2018
+Volkswagen,Atlas,epa-8a5dd333cbf99c5990cf,Atlas,2,235,SA,8,Передний,2020|2021
+Volkswagen,Atlas,epa-fcb7325a1a45dc79fec3,Atlas,2,235,SA,8,Полный,2021
+Volkswagen,Atlas,epa-69d2ed4e9920fdb05c3e,Atlas,2,269,SA,8,Передний,2024|2026
+Volkswagen,Atlas,epa-483c451c12953904015a,Atlas,3.6,276,SA,8,Передний,2020|2021|2022|2023
+Volkswagen,Atlas,epa-db8383dd461d92a8d6f8,Atlas,3.6,276,SA,8,Полный,2020|2021
+Volkswagen,Atlas,epa-1c4fe04c3f059084838e,Atlas,3.6,280,A,8,Полный,2018|2019
+Volkswagen,Atlas,epa-8d682fd8ef82e9249116,Atlas,3.6,280,AMS,8,Передний,2019
+Volkswagen,Atlas Cross Sport,epa-aa1e00bb1cfee9dee971,Atlas Cross Sport,1.984,270,SA,8,Передний,2025
+Volkswagen,Atlas Cross Sport,epa-ed33263bb284d5c3ae67,Atlas Cross Sport,2,269,SA,8,Передний,2026
+Volkswagen,Atlas Cross Sport,epa-8d7cd2cf1fad30eaafc5,Atlas Cross Sport,3.597,276,SA,8,Полный,2021
+Volkswagen,Atlas Cross Sport,epa-2b7e479c976460a5a9f9,Atlas Cross Sport AWD,2,235,SA,8,Полный,2020
+Volkswagen,Beetle,epa-f770dae20e04c495f402,Beetle,1.798,170,M,5,Передний,2014|2015|2016
+Volkswagen,Beetle,epa-7dc011d77d3f1d17c5b6,Beetle,1.968,140,AMS,6,Передний,2013|2014
+Volkswagen,Beetle,epa-30186d83ac2bff7c2181,Beetle,1.968,140,M,6,Передний,2013|2014
+Volkswagen,Beetle,epa-5cc1b7ff3791310cdbe2,Beetle,1.968,150,M,6,Передний,2015
+Volkswagen,Beetle,epa-a0bd14ecd2ada56fabbe,Beetle,1.984,174,SA,6,Передний,2018|2019
+Volkswagen,Beetle,epa-784171283f82e6d4b4fb,Beetle,1.984,200,M,6,Передний,2012|2013
+Volkswagen,Beetle,epa-3a2b0880cdcd2d46938e,Beetle,1.984,208,AMS,6,Передний,2014|2015
+Volkswagen,Beetle,epa-a1d5ca366dcd0e57735f,Beetle,1.984,208,M,6,Передний,2014|2015|2016
+Volkswagen,Beetle,epa-1dd4f91b298c3c2bd8df,Beetle,1.984,210,AMS,6,Передний,2014|2015|2016|2017|2018
+Volkswagen,Beetle,epa-2cf2f27e1e0f8b2aad4f,Beetle,1.984,210,M,6,Передний,2016
+Volkswagen,Beetle,epa-676680cdbd90dff422e9,Beetle,2.48,170,M,5,Передний,2012|2013|2014
+Volkswagen,Beetle,epa-b2a719c3e21d621dd6f8,Beetle,2.48,170,SA,6,Передний,2012|2013|2014
+Volkswagen,CC,epa-fdcdd8946c6658e0c007,CC,1.984,200,A,6,Передний,2010|2011|2012|2013|2014|2015|2016|2017
+Volkswagen,Eos,epa-5d7d02e248330c821cba,EOS,1.984,200,SA,6,Передний,2012|2013
+Volkswagen,Eos,epa-f46391be6c34a3e9c6f7,Eos,1.984,200,A,6,Передний,2010|2011|2012|2013|2014|2015|2016
+Volkswagen,Eos,epa-c53e9a0b01ac7b306357,Eos,1.984,200,M,6,Передний,2010|2011
+Volkswagen,Eos,epa-f930e83a4a8018c843a4,Eos,1.984,200,SA,6,Передний,2012|2013
+Volkswagen,Golf,epa-f74d934bac8e431024e5,Golf,1.395,147,A,8,Передний,2020|2021
+Volkswagen,Golf,epa-4cda2eed9cac5d0c05e4,Golf,1.395,147,AMS,8,Передний,2019
+Volkswagen,Golf,epa-f6ff330b7143a68e709e,Golf,1.395,147,M,6,Передний,2019|2020|2021
+Volkswagen,Golf,epa-9a7fe2b769cd1a4cf7b3,Golf,1.798,170,A,6,Передний,2018
+Volkswagen,Golf,epa-e094621ee4dcb586ecff,Golf,1.798,170,M,5,Передний,2015|2016|2017|2018
+Volkswagen,Golf,epa-0a5ce2c6c9079758fa8d,Golf,1.798,170,SA,6,Передний,2015|2016|2017
+Volkswagen,Golf,epa-affbefc8eec54230fc02,Golf,1.968,140,A,6,Передний,2010|2011|2012|2013|2014
+Volkswagen,Golf,epa-f71ac0ac79ac96293d99,Golf,1.968,140,M,6,Передний,2010|2011|2012|2013|2014
+Volkswagen,Golf,epa-ce296f9d55fdefc49edd,Golf,1.968,150,A,6,Передний,2015
+Volkswagen,Golf,epa-b08205d762e4b844bc1b,Golf,1.968,150,AMS,6,Передний,2015
+Volkswagen,Golf,epa-6d156c413b0507e8ac3f,Golf,1.968,150,M,6,Передний,2015
+Volkswagen,Golf,epa-2cf449d65a8c73620a8d,Golf,2.48,170,M,5,Передний,2010
+Volkswagen,ID. Buzz,epa-253ef31133237371bf99,ID. Buzz,0.01,282,OT,1,Задний,2025|2026
+Volkswagen,ID.4,epa-0cde7bd08626b317e785,ID.4,0.001,201,OT,1,Задний,2024|2025
+Volkswagen,Jetta,epa-72ebaf76954447d3669c,JETTA,2.48,150,A,6,Передний,2010
+Volkswagen,Jetta,epa-1e1a3d5107acd0c9cb1d,JETTA,2.48,150,M,5,Передний,2010
+Volkswagen,Jetta,epa-133adbd975f20f0d5797,Jetta,1.395,147,A,8,Передний,2020|2021
+Volkswagen,Jetta,epa-26cc4545842d685eed1e,Jetta,1.395,147,AMS,8,Передний,2019
+Volkswagen,Jetta,epa-2d6543996f15a168aded,Jetta,1.395,147,M,6,Передний,2019|2020|2021
+Volkswagen,Jetta,epa-53129c8275a9229c95f2,Jetta,1.395,147,SA,8,Передний,2019|2020
+Volkswagen,Jetta,epa-40e5bd1e1a6607e0db43,Jetta,1.395,150,M,5,Передний,2016|2017|2018
+Volkswagen,Jetta,epa-5e7ac4068f37681f2e25,Jetta,1.395,150,SA,6,Передний,2016|2017|2018
+Volkswagen,Jetta,epa-aa538000b12757d61e3f,Jetta,1.498,158,M,6,Передний,2022|2023|2024
+Volkswagen,Jetta,epa-1a5f395337bb3d6d92fb,Jetta,1.498,158,SA,8,Передний,2022|2023|2024|2025|2026
+Volkswagen,Jetta,epa-9444a7f7f760c36025a6,Jetta,1.789,170,SA,6,Передний,2018
+Volkswagen,Jetta,epa-49b155047c23b263c164,Jetta,1.798,170,M,5,Передний,2014|2015|2016
+Volkswagen,Jetta,epa-11066a5eb5d4c654d7d7,Jetta,1.798,170,SA,6,Передний,2014|2015|2016|2017
+Volkswagen,Jetta,epa-3b41bf5aad48ea5b0de9,Jetta,1.968,140,A,6,Передний,2011|2012|2013|2014
+Volkswagen,Jetta,epa-0922dccabcd66e91b2d7,Jetta,1.968,140,AMS,6,Передний,2013|2014
+Volkswagen,Jetta,epa-4997a1ec393009b232d6,Jetta,1.968,140,M,6,Передний,2010|2011|2012|2013|2014
+Volkswagen,Jetta,epa-7c3739b90eb6103f8972,Jetta,1.968,150,AMS,6,Передний,2015
+Volkswagen,Jetta,epa-bf1b29dc1d11cb5822e2,Jetta,1.984,115,M,5,Передний,2011|2012|2013|2014|2015
+Volkswagen,Jetta,epa-e61dc0ab857f4c57d265,Jetta,1.984,115,SA,6,Передний,2011|2012|2013|2014|2015
+Volkswagen,Jetta,epa-849aef66dbfe250a77e6,Jetta,1.984,200,A,6,Передний,2010
+Volkswagen,Jetta,epa-b7d3058085875aeb3b3e,Jetta,1.984,200,M,6,Передний,2012|2013
+Volkswagen,Jetta,epa-1ca86ccf2918076d3d53,Jetta,1.984,210,M,6,Передний,2014|2015|2016|2017
+Volkswagen,Jetta,epa-dfc5b7a1108952f66360,Jetta,2.48,170,A,6,Передний,2010
+Volkswagen,Jetta,epa-e1f697e2df590e0c8451,Jetta,2.48,170,M,5,Передний,2010
+Volkswagen,Passat,epa-7a3fa2f065ffcb305a75,Passat,1.798,170,M,5,Передний,2014|2015
+Volkswagen,Passat,epa-0712e9abba8c8a5842ec,Passat,1.798,170,SA,6,Передний,2014|2015|2016|2017
+Volkswagen,Passat,epa-7138cb5a35a4431e774d,Passat,1.968,140,M,6,Передний,2012|2013|2014
+Volkswagen,Passat,epa-3dd2597bd5efd7ce5d0a,Passat,1.968,140,SA,6,Передний,2012|2013|2014
+Volkswagen,Passat,epa-dca054dc396025e217f7,Passat,1.984,174,A,6,Передний,2021|2022
+Volkswagen,Passat,epa-72d914c68e8ebcba87c0,Passat,1.984,174,SA,6,Передний,2018|2019
+Volkswagen,Passat,epa-c11cf2141899702aca84,Passat,1.984,200,A,6,Передний,2010|2011|2012|2013|2014|2015|2016|2017
+Volkswagen,Passat,epa-1669ac5c21726390ab9e,Passat,1.984,200,M,6,Передний,2011|2012|2013|2014|2015|2016
+Volkswagen,Passat,epa-31578b57206bd245b12b,Passat,2,174,SA,6,Передний,2020
+Volkswagen,Passat,epa-3a0e5ef0697590589fca,Passat,3.596,280,AMS,6,Передний,2018
+Volkswagen,Passat,epa-3fb8893301ddacba213e,Passat,3.596,280,SA,6,Передний,2012|2013|2014|2015|2016|2017
+Volkswagen,Taos,epa-694df25baa26db7baeee,TAOS,1.5,158,A,7,Полный,2022|2023
+Volkswagen,Taos,epa-fac3fe00e3d558bcd8cf,Taos,1.498,158,A,8,Передний,2022|2023
+Volkswagen,Taos,epa-765375c2436da0518d9c,Taos,1.498,158,SA,8,Полный,2024
+Volkswagen,Taos,epa-20f727b5f82185daa896,Taos,1.5,174,SA,8,Передний,2025|2026
+Volkswagen,Tiguan,epa-8f6a67b1b084c2a43f89,TIGUAN,1.984,200,M,6,Передний,2011|2012|2013|2014
+Volkswagen,Tiguan,epa-1b71f1ab521579f78155,TIGUAN,1.984,200,SA,6,Передний,2011
+Volkswagen,Tiguan,epa-32f82e55b9f3597b2d80,Tiguan,1.984,164,SA,8,Полный,2022|2023|2024
+Volkswagen,Tiguan,epa-af6f6784b0b995d0e13c,Tiguan,1.984,184,SA,8,Полный,2019
+Volkswagen,Tiguan,epa-f6ddece4d094875133fc,Tiguan,1.984,186,SA,8,Передний,2018|2019
+Volkswagen,Tiguan,epa-f44af06e7b8c48d16649,Tiguan,1.984,200,SA,6,Передний,2012|2013|2014|2015|2016|2017
+Volkswagen,Tiguan,epa-99af2702f5ee97a2d558,Tiguan,1.984,200,SA,6,Полный,2017
+Volkswagen,Tiguan,epa-014928986254b67634cb,Tiguan,2,164,SA,8,Передний,2024
+Volkswagen,Tiguan,epa-3ced59e5a4590978865b,Tiguan,2,186,SA,8,Передний,2020
+Volkswagen,Tiguan,epa-ce8e12e5bd997320de17,Tiguan,2,201,SA,8,Передний,2025|2026
+Volkswagen,Tiguan,epa-39c12fdf7474917c11da,Tiguan AWD,1.984,184,SA,8,Полный,2021
+Volkswagen,Tiguan,epa-07253dc9435a8618a0de,Tiguan AWD,2,186,SA,8,Полный,2020
+Volkswagen,Tiguan,epa-b14d52b38688e92f0817,Tiguan FWD,1.984,184,SA,8,Передний,2021|2022
+Volkswagen,Tiguan,epa-c83f21ff90549d21dd4d,Tiguan FWD,2,164,SA,8,Передний,2023|2024
+Volkswagen,Touareg,epa-065687c0b57d006cd81c,Touareg,2.967,240,SA,8,Полный,2016
+Volkswagen,Touareg,epa-60dc8acb908f9b2615a0,Touareg,3.596,280,A,6,Передний,2010
+Volkswagen,Touareg,epa-7235a2678648392540cf,Touareg,3.596,280,A,8,Передний,2011|2012|2013|2014|2015|2016|2017
+Volkswagen,e-Golf,epa-958f5c60f31ac5e47517,e-Golf,0.1,115,A,1,Полный,2015|2016
+Volkswagen,e-Golf,epa-2de1d0abff81021dbcd4,e-Golf,0.1,134,A,1,Полный,2017|2018|2019
+Volvo,EC40,epa-5ec0b70af9f084cae1ec,EC40,0.001,248,A,1,Полный,2025|2026
+Volvo,EX40,epa-4f189b1c054303d6f6f3,EX40,0.001,248,A,1,Полный,2025|2026
+Volvo,EX90,epa-f97b0da2e1a2f06d6b82,EX90,0.001,328,A,1,Задний,2026
+Volvo,EX90,epa-35f3febab3623ab04966,EX90,0.001,328,A,1,Полный,2026
+Volvo,XC60,epa-851abd722aab4b66b703,XC60 AWD,2.953,281,SA,6,Передний,2010
+Volvo,XC70,epa-dea2342dcc63b3045ce6,XC70 AWD,3.192,235,SA,6,Передний,2010
+Volvo,XC90,epa-b54ee615e1d419e4759f,XC90 AWD,3.192,235,SA,6,Полный,2010
+Volvo,XC90,epa-56704e1ee897de188f81,XC90 FWD,3.192,235,SA,6,Передний,2010

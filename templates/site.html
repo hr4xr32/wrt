@@ -1,0 +1,72 @@
+{% macro icon(name) %}<svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#{{ name }}"/></svg>{% endmacro %}
+{% macro image(item,size='small') -%}
+{% if item.media %}/photo/{{item.media[0]}}/{{size}}{% elif item.demo_photo %}/assets/cars/{{item.demo_photo}}.webp{% else %}/assets/blank.svg{% endif %}
+{%- endmacro %}
+{% macro card(item) %}
+<article class="card{% if item.highlighted %} highlighted{% endif %}" data-offer="{{item.id}}">
+  <a href="/offer/{{item.id}}" class="shot"><img loading="lazy" src="{{image(item)}}" alt="{{item.title}}">{% if item.promoted %}<span class="paid">Продвижение</span>{% elif item.highlighted %}<span class="paid highlight-tag">Выделено</span>{% endif %}</a>
+  <button type="button" class="heart" aria-label="В избранное" aria-pressed="false" data-mark="favorite" data-id="{{item.id}}">{{icon('heart')}}</button>
+  <a class="card-info" href="/offer/{{item.id}}"><strong>{{item.price|price}} ₽</strong><h3>{{item.title}}{% if item.year %}, {{item.year}}{% endif %}</h3>
+  <div class="meta">{% if item.km is not none %}{{item.km|price}} км{% endif %}{% if item.attrs['Объём, л'] %} · {{item.attrs['Объём, л']}} л{% endif %}{% if item.attrs['Коробка'] %} · {{item.attrs['Коробка']}}{% endif %}</div><div class="city">{{icon('pin')}}{{item.city}}</div></a>
+  <button type="button" class="compare" aria-label="Сравнить" aria-pressed="false" data-mark="compare" data-id="{{item.id}}">{{icon('compare')}}</button>
+</article>{% endmacro %}
+<!DOCTYPE html><html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>{{title}} · {{site_name}}</title>
+<link rel="icon" href="/assets/logo.svg"><link rel="canonical" href="{{canonical}}"><meta name="description" content="{{description}}"><meta property="og:title" content="{{title}}"><meta property="og:description" content="{{description}}"><meta property="og:url" content="{{canonical}}">
+{% if not indexed %}<meta name="robots" content="noindex,follow">{% endif %}{% if metrika %}<meta name="yandex-metrika" content="{{metrika}}">{% endif %}
+{% if schema %}<script type="application/ld+json">{{schema|safe}}</script>{% endif %}
+{% if pager.prev %}<link rel="prev" href="{{pager.prev}}">{% endif %}
+{% if pager.next %}<link rel="next" href="{{pager.next}}">{% endif %}
+<link rel="preload" href="/assets/manrope.ttf" as="font" type="font/ttf" crossorigin><link rel="stylesheet" href="/assets/main.css">
+<script type="application/json" id="payload">{{payload|safe}}</script><script type="module" src="/assets/app.js"></script></head>
+<body class="{{mode}}">
+<a class="skip-link" href="#main">Перейти к содержимому</a>
+<header><nav class="wrap" aria-label="Основная навигация"><a class="logo" href="/"><img src="/assets/logo.svg" alt="">{{site_name}}</a><a class="desktop navlink" href="/catalog">{{icon('grid')}}Каталог</a><button type="button" class="desktop navlink" data-city>{{icon('pin')}}<span id="city">Вся Россия</span>{{icon('down')}}</button><div class="spacer"></div>
+<a class="navicon desktop" aria-label="Сравнение" href="/compare">{{icon('compare')}}</a><a class="navicon desktop" aria-label="Избранное" href="/favorites">{{icon('heart')}}</a><a class="navicon" aria-label="Сообщения" href="/messages">{{icon('chat')}}</a>
+<a class="navlink profile" href="/account">{{icon('person')}}<span id="username">Войти</span></a><a href="/sell" class="button accent desktop">{{icon('plus')}}Подать объявление</a><button type="button" id="more" class="mobile navicon" aria-label="Меню">{{icon('menu')}}</button></nav></header>
+{% if mode=='home' %}
+<section class="hero" aria-label="Главный баннер"><div class="panorama"></div><div class="wrap hero-content"><div class="eyebrow"><span class="pulse" aria-hidden="true"></span> Автомаркет · Россия</div><h1>Найдите свой<br>автомобиль<span>.</span></h1>
+{% if demo %}<div class="slide-control"><button type="button" data-slide="-1" aria-label="Назад">{{icon('left')}}</button><div id="progress" aria-hidden="true"><i></i><i></i><i></i></div><button type="button" data-slide="1" aria-label="Вперёд">{{icon('right')}}</button></div>
+<a href="/offer/5" id="feature"><span>Audi R8 V10 plus</span>{{icon('arrow')}}</a>{% else %}<a class="button accent" href="/catalog">Каталог моделей {{icon('arrow')}}</a>{% endif %}</div></section>
+{% endif %}
+<main id="main" class="wrap">
+{% if mode=='search' and selection %}
+<nav class="crumb" aria-label="Путь к разделу">
+  {% for crumb in selection.crumbs %}{% if loop.last %}<span aria-current="page">{{crumb.name}}</span>{% else %}<a href="{{crumb.path}}">{{crumb.name}}</a> / {% endif %}{% endfor %}
+</nav>
+<h1>{{selection.heading}}</h1>
+{% if filtered %}<p><a class="chip" href="{{selection.path}}">Сбросить фильтры</a></p>
+{% elif results.count %}<p class="muted">Цена: {{selection.low|price}}{% if selection.high != selection.low %} – {{selection.high|price}}{% endif %} ₽</p>{% endif %}
+{% if selection.filters.city %}<p><a class="chip" href="{{selection.country}}">По всей России {{icon('arrow')}}</a></p>{% endif %}
+{% endif %}
+{% if mode=='home' or mode=='search' %}
+<section class="finder" aria-label="Поиск и фильтры"><nav class="categories" aria-label="Категории">{% for cat in cats %}<a href="/category/{{cat.slug}}" data-cat="{{cat.slug}}">{{icon(cat.slug)}}{{cat.title}}</a>{% endfor %}</nav><div id="filters"></div></section>
+<div id="ads"></div><div class="results-head"><h2>{% if mode=='home' %}Свежие объявления{% else %}Результаты поиска{% endif %} <small>{{results.count}}</small></h2><div class="row" id="sort"></div></div>
+{% elif mode=='offer' %}
+<nav class="crumb" aria-label="Путь к объявлению"><a href="/">Главная</a> / <a href="/category/{{entry.category}}">Объявления</a> / {% for link in offer_links %}<a href="{{link.path}}">{{link.name}}</a> / {% endfor %}<span aria-current="page">{{entry.title}}</span></nav>
+<div class="detail"><section><div class="gallery"><img src="{{image(entry,'large')}}" alt="{{entry.title}}"></div><div class="thumbnails"></div><div class="panel"><h2>Характеристики</h2><dl>{% if entry.year %}<dt>Год выпуска</dt><dd>{{entry.year}}</dd>{% endif %}{% if entry.km is not none %}<dt>Пробег</dt><dd>{{entry.km|price}} км</dd>{% endif %}{% for key,value in entry.attrs|items %}<dt>{{key}}</dt><dd>{{value}}</dd>{% endfor %}</dl><h2>Описание</h2><p class="prose">{{entry.description}}</p></div></section>
+<aside class="panel offer-summary"><div class="eyebrow">№ {{entry.id}} · {{entry.city}}</div><h1>{{entry.title}} {% if entry.year %}· {{entry.year}}{% endif %}</h1><h2 class="offer-price">{{entry.price|price}} ₽</h2>
+{% if entry.promoted %}<p class="offer-badge"><span class="tag">Платное продвижение</span></p>{% endif %}{% if entry.highlighted %}<p class="offer-badge"><span class="tag">Выделенное объявление</span></p>{% endif %}<div class="offer-seller-block">{% if entry.company %}<a class="seller" href="/company/{{entry.company}}">{{entry.seller}} {{icon('arrow')}}</a>{% else %}<b class="seller">{{entry.seller}}</b>{% endif %}</div><div id="actions"></div></aside></div><h2>Похожие объявления</h2>
+{% elif mode=='company' %}<section class="panel"><div class="eyebrow">Организация · {{entry.id}}</div><h1>{{entry.name}}</h1><p class="prose">{{entry.profile.about}}</p><div id="company"></div></section><h2>В наличии</h2>
+{% elif mode=='page' %}<article class="panel narrow"><h1>{{entry.title}}</h1><div class="prose">{{entry.body}}</div></article>
+{% else %}<section id="screen"><div class="loading">Загрузка…</div></section>{% endif %}
+{% if results %}<section class="cards" aria-label="Объявления">{% for item in results.items %}{% if mode!='offer' or loop.index<=4 %}{{card(item)}}{% endif %}{% else %}<div class="empty">Объявлений пока нет. Попробуйте изменить фильтры.</div>{% endfor %}</section>
+{% if mode=='search' and selection %}<template id="pagination"></template>{% endif %}
+<nav {% if mode=='search' and selection %}class="row pagination-row"{% else %}id="pagination"{% endif %} aria-label="Страницы объявлений">
+  {% if pager.prev %}<a class="button" rel="prev" href="{{pager.prev}}">Назад</a>{% endif %}
+  {% if pager.next %}<a class="button" rel="next" href="{{pager.next}}">Дальше</a>{% endif %}
+</nav>{% endif %}
+{% if selection.groups %}
+<section class="panel" aria-label="Подборки по объявлениям">
+  {% if mode!='search' %}<h2><a href="{{selection.path}}">{{selection.heading}} {{icon('arrow')}}</a></h2>{% endif %}
+  {% for group in selection.groups %}
+  <h3>{{group.title}}</h3><nav class="row selection-links" aria-label="{{group.title}}">
+    {% for link in group.links %}<a class="chip" href="{{link.path}}">{{link.name}} <small class="muted">{{link.total}}</small></a>{% endfor %}
+  </nav>
+  {% endfor %}
+</section>
+{% endif %}
+</main>
+<footer><div class="wrap footer-inner"><div class="footer-brand"><b>{{site_name}}</b>{% if demo %}<span>Демо · без реальных сделок</span>{% endif %}</div><nav class="footer-links" aria-label="Навигация подвала"><a href="/billing">Тарифы</a>{% for page in menu %}<a href="/page/{{page.slug}}">{{page.title}}</a>{% endfor %}<a href="/credits">Источники</a></nav><div class="footer-legal"><a href="https://vehiclesdb.com">Vehicle data by VehiclesDB</a></div></div></footer>
+<nav class="bottom mobile" aria-label="Нижняя навигация"><a href="/">{{icon('search')}}Поиск</a><a href="/favorites">{{icon('heart')}}Избранное</a><a href="/sell">{{icon('plus')}}Подать</a><a href="/messages">{{icon('chat')}}Диалоги</a><a href="/account">{{icon('person')}}Кабинет</a></nav>
+<dialog aria-modal="true"></dialog><div id="toast" role="status" aria-live="polite"></div>{% if metrika %}<noscript><div><img src="https://mc.yandex.ru/watch/{{metrika}}" style="position:absolute;left:-9999px" alt=""></div></noscript>{% endif %}</body></html>

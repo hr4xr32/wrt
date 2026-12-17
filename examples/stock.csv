@@ -1,0 +1,3 @@
+external,category,title,city,price,stock,make,model,year,km
+stock-001,cars,Toyota Camry,Тула,2450000,1,Toyota,Camry,2020,72000
+stock-002,cars,Lada Vesta,Тула,980000,1,Lada,Vesta,2019,84500

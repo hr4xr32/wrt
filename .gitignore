@@ -1,0 +1,10 @@
+/target/
+.env
+.env.*
+!.env.example
+*.zip
+__pycache__/
+node_modules/
+*.log
+/storage/
+/.venv/

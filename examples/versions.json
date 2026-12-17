@@ -1,0 +1,12 @@
+[
+  {
+    "kind": "car",
+    "make": "Пример",
+    "model": "Грань",
+    "aliases": "Gran Example",
+    "versions": [
+      {"code":"g1-16","generation":"I","body_index":"G1","year_from":2018,"year_to":2020,"trim":"База","fuel":"Бензин","liters":1.6,"hp":110,"gearbox":"Механика"},
+      {"code":"g1-16-c","generation":"I","body_index":"G1","restyling":"2021","year_from":2021,"trim":"Комфорт","drive":"Передний","gearbox":"Автомат"}
+    ]
+  }
+]

@@ -1,0 +1,62 @@
+services:
+  db:
+    image: postgres:16-bookworm
+    environment:
+      POSTGRES_USER: takt
+      POSTGRES_DB: takt
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?run tools/setup.sh first}
+    volumes:
+      - database:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U takt -d takt"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  app:
+    build: .
+    environment:
+      DATABASE_URL: postgres://takt:${POSTGRES_PASSWORD}@db/takt
+      PUBLIC_URL: ${PUBLIC_URL:-http://localhost:8080}
+      DEMO_MODE: ${DEMO_MODE:-true}
+      ADMIN_PHONE: ${ADMIN_PHONE:-}
+      SMS_RU_KEY: ${SMS_RU_KEY:-}
+      SMS_PER_PEER_10M: ${SMS_PER_PEER_10M:-12}
+      SMS_DAILY_BUDGET: ${SMS_DAILY_BUDGET:-500}
+      INVENTORY_SYNC_SOURCES: '${INVENTORY_SYNC_SOURCES:-[]}'
+      PAYMENT_PROVIDER: ${PAYMENT_PROVIDER:-off}
+      YOOKASSA_SHOP: ${YOOKASSA_SHOP:-}
+      YOOKASSA_KEY: ${YOOKASSA_KEY:-}
+      GEO_PROVIDER: ${GEO_PROVIDER:-off}
+      GEO_KEY: ${GEO_KEY:-}
+      SMS_PROVIDER: ${SMS_PROVIDER:-sms_ru}
+      MTS_EXOLVE_KEY: ${MTS_EXOLVE_KEY:-}
+      MTS_EXOLVE_NUMBER: ${MTS_EXOLVE_NUMBER:-}
+      TBANK_TERMINAL_KEY: ${TBANK_TERMINAL_KEY:-}
+      TBANK_PASSWORD: ${TBANK_PASSWORD:-}
+      CLOUDPAYMENTS_PUBLIC_ID: ${CLOUDPAYMENTS_PUBLIC_ID:-}
+      CLOUDPAYMENTS_API_SECRET: ${CLOUDPAYMENTS_API_SECRET:-}
+      REDIS_URL: ${REDIS_URL:-}
+      SEARCH_ENGINE: ${SEARCH_ENGINE:-postgres}
+      MEILISEARCH_URL: ${MEILISEARCH_URL:-}
+      MEILISEARCH_KEY: ${MEILISEARCH_KEY:-}
+      OPENSEARCH_URL: ${OPENSEARCH_URL:-}
+      OPENSEARCH_USER: ${OPENSEARCH_USER:-}
+      OPENSEARCH_PASSWORD: ${OPENSEARCH_PASSWORD:-}
+      EMAIL_PROVIDER: ${EMAIL_PROVIDER:-off}
+      EMAIL_WEBHOOK_URL: ${EMAIL_WEBHOOK_URL:-}
+      EMAIL_API_KEY: ${EMAIL_API_KEY:-}
+      EMAIL_FROM: ${EMAIL_FROM:-noreply@takt.local}
+      VAPID_PUBLIC_KEY: ${VAPID_PUBLIC_KEY:-}
+      PUSH_WEBHOOK_URL: ${PUSH_WEBHOOK_URL:-}
+      PUSH_API_KEY: ${PUSH_API_KEY:-}
+      VK_CLIENT_ID: ${VK_CLIENT_ID:-}
+      VK_CLIENT_SECRET: ${VK_CLIENT_SECRET:-}
+      YANDEX_CLIENT_ID: ${YANDEX_CLIENT_ID:-}
+      YANDEX_CLIENT_SECRET: ${YANDEX_CLIENT_SECRET:-}
+    ports:
+      - "127.0.0.1:8080:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+volumes:
+  database:

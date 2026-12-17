@@ -1,0 +1,4 @@
+[
+  {"external":"stock-001","category":"cars","title":"Toyota Camry","city":"Тула","price":2400000,"stock":0,"make":"Toyota","model":"Camry","year":2020,"km":72100},
+  {"external":"stock-003","category":"parts","title":"Фильтр","city":"Тула","price":1600,"stock":7,"attrs":{"Артикул":"DEMO-014","Раздел":"Расходники"}}
+]

@@ -1,0 +1,204 @@
+make,model,code,generation,body_index,restyling,designation,trim,engine,fuel,liters,hp,gearbox,gears,drive,body,year_from,year_to
+Lada,Vesta,vesta-16-mt,I,GFL11,,1.6 MT,Comfort,ВАЗ-21129,Бензин,1.6,106,Механика,5,Передний,Седан,2015,2022
+Lada,Vesta,vesta-18-amt,I,GFL32,,1.8 AMT,Luxe,ВАЗ-21179,Бензин,1.8,122,Робот,5,Передний,Седан,2016,2022
+Lada,Vesta,vesta-ng-16-mt,I,GFL11,NG,1.6 MT NG,Life,ВАЗ-21129,Бензин,1.6,106,Механика,5,Передний,Седан,2023,2026
+Lada,Vesta,vesta-ng-18-cvt,I,GFL33,NG,1.8 EVO CVT,Techno,ВАЗ-21179 EVO,Бензин,1.8,122,Вариатор,,Передний,Универсал,2024,2026
+Lada,Granta,granta-16-8v,I,2190,FL,1.6 8V MT,Classic,ВАЗ-11182,Бензин,1.6,90,Механика,5,Передний,Седан,2018,2026
+Lada,Granta,granta-16-16v,I,2191,FL,1.6 16V MT,Club,ВАЗ-21127,Бензин,1.6,106,Механика,5,Передний,Лифтбек,2018,2026
+Lada,Granta,granta-16-at,I,2190,FL,1.6 4AT,Comfort,ВАЗ-21126,Бензин,1.6,98,Автомат,4,Передний,Седан,2018,2024
+Lada,Niva Legend,niva-21214,I,21214,,1.7 MT 4x4,Classic,ВАЗ-21214,Бензин,1.7,83,Механика,5,Полный,Внедорожник,1994,2026
+Lada,Niva Legend,niva-urban,I,21214,Urban,1.7 MT Urban,Urban,ВАЗ-21214,Бензин,1.7,83,Механика,5,Полный,Внедорожник,2014,2026
+Lada,Niva Travel,niva-travel-17,I,2123,,1.7 MT 4x4,Comfort Off-Road,ВАЗ-2123,Бензин,1.7,80,Механика,5,Полный,Внедорожник,2020,2026
+Lada,Largus,largus-16-8v,I,KS0Y5,FL,1.6 8V MT,Classic,ВАЗ-11182,Бензин,1.6,90,Механика,5,Передний,Универсал,2021,2026
+Lada,Largus,largus-16-16v,I,KS035,FL,1.6 16V MT,Comfort,ВАЗ-21129,Бензин,1.6,106,Механика,5,Передний,Универсал,2021,2026
+Lada,Aura,aura-18-cvt,I,GFL-L,,1.8 EVO CVT,Status,ВАЗ-21179 EVO,Бензин,1.8,122,Вариатор,,Передний,Седан,2024,2026
+Lada,Priora,priora-16-16v,I,2170,FL,1.6 16V MT,Norma,ВАЗ-21126,Бензин,1.6,98,Механика,5,Передний,Седан,2007,2018
+Lada,Kalina,kalina2-16-at,II,2192,,1.6 4AT,Luxe,ВАЗ-21126,Бензин,1.6,98,Автомат,4,Передний,Хэтчбек,2013,2018
+УАЗ,Патриот,patriot-27-mt,I,3163,2019,2.7 MT 4x4,Base Икар,ЗМЗ-409051,Бензин,2.7,150,Механика,5,Полный,Внедорожник,2019,2026
+УАЗ,Патриот,patriot-27-at,I,3163,2019,2.7 6AT 4x4,Luxe Премиум,ЗМЗ-409051,Бензин,2.7,150,Автомат,6,Полный,Внедорожник,2019,2022
+УАЗ,Хантер,hunter-27-mt,I,315195,,2.7 MT 4x4,Classic,ЗМЗ-40906,Бензин,2.7,135,Механика,5,Полный,Внедорожник,2003,2026
+ГАЗ,Соболь NN,sobol-nn-25d,I,A21R22,,2.5D 6MT,Комби,GAZ G21A,Дизель,2.5,150,Механика,6,Задний,Минивэн,2022,2026
+Москвич,3,moskvich3-15t-mt,I,JS4,,1.5T 6MT,Стандарт,HFC4GB2.4D,Бензин,1.5,136,Механика,6,Передний,Кроссовер,2022,2026
+Москвич,3,moskvich3-15t-cvt,I,JS4,,1.5T CVT,Комфорт,HFC4GB2.4D,Бензин,1.5,136,Вариатор,,Передний,Кроссовер,2022,2026
+Москвич,6,moskvich6-15t-dct,I,A5 Plus,,1.5T 6DCT,Бизнес,HFC4GC1.6E,Бензин,1.5,174,Робот,6,Передний,Лифтбек,2023,2026
+Haval,Jolion,jolion-15t-2wd,I,B01,FL,1.5T 7DCT 2WD,Elite,GW4G15K,Бензин,1.5,143,Робот,7,Передний,Кроссовер,2021,2026
+Haval,Jolion,jolion-15t-4wd,I,B01,FL,1.5T 7DCT 4WD,Tech+,GW4B15D,Бензин,1.5,150,Робот,7,Полный,Кроссовер,2021,2026
+Haval,F7,f7-15t-2wd,I,F7,FL,1.5T 7DCT 2WD,Elite,GW4B15,Бензин,1.5,150,Робот,7,Передний,Кроссовер,2019,2024
+Haval,F7,f7-20t-4wd,II,F7 II,,2.0T 7DCT 4WD,Tech Plus,GW4N20,Бензин,2.0,192,Робот,7,Полный,Кроссовер,2024,2026
+Haval,Dargo,dargo-20t-4wd,I,B06,,2.0T 7DCT 4WD,Premium,GW4N20,Бензин,2.0,192,Робот,7,Полный,Кроссовер,2022,2026
+Haval,M6,m6-15t-dct,II,M6 Plus,,1.5T 7DCT,Базовая,GW4G15F,Бензин,1.5,143,Робот,7,Передний,Кроссовер,2023,2026
+Haval,H9,h9-20t-8at,II,H9 II,,2.0T 8AT 4WD,Premium,GW4C20B,Бензин,2.0,218,Автомат,8,Полный,Внедорожник,2024,2026
+Haval,H9,h9-24d-9at,II,H9 II,,2.4D 9AT 4WD,Premium,GW4D24,Дизель,2.4,184,Автомат,9,Полный,Внедорожник,2024,2026
+Geely,Coolray,coolray-15t-dct,I,SX11,,1.5T 7DCT,Flagship,JLH-3G15TD,Бензин,1.5,150,Робот,7,Передний,Кроссовер,2020,2024
+Geely,Coolray,coolray-fl-15t,I,SX11,FL,1.5T 4-cyl 7DCT,Exclusive,BHE15-EFZ,Бензин,1.5,147,Робот,7,Передний,Кроссовер,2023,2026
+Geely,Monjaro,monjaro-20t-8at,I,KX11,,2.0T 8AT 4WD,Exclusive,JLH-4G20TDB,Бензин,2.0,238,Автомат,8,Полный,Кроссовер,2022,2026
+Geely,Tugella,tugella-20t-238,I,FY11,FL,2.0T 8AT 4WD,Flagship Sport,JLH-4G20TDB,Бензин,2.0,238,Автомат,8,Полный,Кроссовер,2020,2025
+Geely,Atlas Pro,atlaspro-15t-4wd,I,NL-3B,,1.5T MHEV 7DCT 4WD,Flagship+,JLH-3G15TD,Гибрид,1.5,177,Робот,7,Полный,Кроссовер,2021,2025
+Geely,Emgrand,emgrand-15-6at,IV,SS11,,1.5 6AT,Flagship,BHE15-AFD,Бензин,1.5,122,Автомат,6,Передний,Седан,2023,2026
+Belgee,X50,belgee-x50-15t,I,SX11,,1.5T 7DCT,Prestige,JLH-3G15TD,Бензин,1.5,150,Робот,7,Передний,Кроссовер,2023,2026
+Belgee,X70,belgee-x70-15t,I,NL-3B,,1.5T 7DCT 4WD,Style,JLH-3G15TD,Гибрид,1.5,177,Робот,7,Полный,Кроссовер,2024,2026
+Chery,Tiggo 4 Pro,tiggo4pro-15-cvt,I,T19,Pro,1.5 CVT,Action,SQRE4G15C,Бензин,1.5,113,Вариатор,,Передний,Кроссовер,2022,2026
+Chery,Tiggo 4 Pro,tiggo4pro-15t-cvt,I,T19,Pro,1.5T CVT,Style,SQRE4T15C,Бензин,1.5,147,Вариатор,,Передний,Кроссовер,2022,2026
+Chery,Tiggo 7 Pro Max,tiggo7pm-15t-cvt,I,T1E,Pro Max,1.5T CVT 2WD,Prestige,SQRE4T15C,Бензин,1.5,147,Вариатор,,Передний,Кроссовер,2023,2026
+Chery,Tiggo 7 Pro Max,tiggo7pm-16t-4wd,I,T1E,Pro Max,1.6T 7DCT 4WD,Ultra,SQRF4J16,Бензин,1.6,150,Робот,7,Полный,Кроссовер,2023,2026
+Chery,Tiggo 8 Pro Max,tiggo8pm-20t-4wd,I,T1D,Pro Max,2.0T 7DCT 4WD,Ultimate,SQRF4J20,Бензин,2.0,197,Робот,7,Полный,Кроссовер,2022,2026
+Chery,Arrizo 8,arrizo8-16t-dct,I,M1E,,1.6T 7DCT,Ultimate,SQRF4J16,Бензин,1.6,186,Робот,7,Передний,Седан,2023,2026
+Omoda,C5,omoda-c5-15t-cvt,I,T19C,,1.5T CVT 2WD,Lifestyle,SQRE4T15C,Бензин,1.5,147,Вариатор,,Передний,Кроссовер,2022,2026
+Omoda,C5,omoda-c5-16t-4wd,I,T19C,,1.6T 7DCT 4WD,Supreme,SQRF4J16,Бензин,1.6,150,Робот,7,Полный,Кроссовер,2023,2026
+Jaecoo,J7,jaecoo-j7-16t-4wd,I,T1EJ,,1.6T 7DCT 4WD,Supreme,SQRF4J16,Бензин,1.6,186,Робот,7,Полный,Кроссовер,2023,2026
+Jaecoo,J8,jaecoo-j8-20t-4wd,I,T28,,2.0T 7DCT 4WD,Supreme-V,SQRF4J20,Бензин,2.0,249,Робот,7,Полный,Кроссовер,2024,2026
+Exeed,LX,exeed-lx-16t-4wd,I,T1C,FL,1.6T 7DCT 4WD,Premium,SQRF4J16,Бензин,1.6,150,Робот,7,Полный,Кроссовер,2022,2026
+Exeed,TXL,exeed-txl-20t-8at,I,M32T,FL2,2.0T 8AT 4WD,Flagship,SQRF4J20,Бензин,2.0,197,Автомат,8,Полный,Кроссовер,2024,2026
+Exeed,VX,exeed-vx-20t-8at,I,M36T,FL,2.0T 8AT 4WD,President,SQRF4J20,Бензин,2.0,249,Автомат,8,Полный,Внедорожник,2023,2026
+Exeed,RX,exeed-rx-20t-8at,I,M38T,,2.0T 8AT 4WD,Flagship,SQRF4J20,Бензин,2.0,249,Автомат,8,Полный,Кроссовер,2023,2026
+Changan,CS55 Plus,cs55p-15t-dct,II,S202,,1.5T 7DCT,Tech,JL473ZQ7,Бензин,1.5,181,Робот,7,Передний,Кроссовер,2022,2026
+Changan,Uni-K,unik-20t-8at,I,S203,,2.0T 8AT 4WD,Tech,JL486ZQ5,Бензин,2.0,226,Автомат,8,Полный,Кроссовер,2022,2026
+Changan,Uni-V,univ-15t-dct,I,C281,,1.5T 7DCT,DLX,JL473ZQ7,Бензин,1.5,181,Робот,7,Передний,Лифтбек,2023,2026
+Tank,300,tank300-20t-8at,I,P01,,2.0T 8AT 4WD,City Premium,E20CB,Бензин,2.0,220,Автомат,8,Полный,Внедорожник,2022,2026
+Tank,500,tank500-30t-9at,I,P03,,3.0 V6 9AT 4WD,Premium,E30Z,Бензин,3.0,299,Автомат,9,Полный,Внедорожник,2023,2026
+Jetour,Dashing,dashing-16t-dct,I,X-1,,1.6T 7DCT,Luxury,SQRF4J16,Бензин,1.6,190,Робот,7,Передний,Кроссовер,2023,2026
+Jetour,T2,jetour-t2-20t-4wd,I,T2,,2.0T 7DCT 4WD,Expedition,SQRF4J20,Бензин,2.0,245,Робот,7,Полный,Внедорожник,2024,2026
+Li Auto,L7,li-l7-max,I,X03,,1.5T EREV 4WD,Max,L2E15M + 2EM,Гибрид,1.5,449,Редуктор,,Полный,Кроссовер,2023,2026
+Li Auto,L9,li-l9-ultra,I,X01,,1.5T EREV 4WD,Ultra,L2E15M + 2EM,Гибрид,1.5,449,Редуктор,,Полный,Внедорожник,2022,2026
+Zeekr,001,zeekr-001-you,I,DC1E,FL,Dual Motor 100 kWh,YOU,2x Electric,Электро,,789,Редуктор,,Полный,Лифтбек,2023,2026
+Voyah,Free,voyah-free-evr,I,H97,Sport,1.5T EVR 4WD,Sport Edition,DFMC15TP1 + 2EM,Гибрид,1.5,490,Редуктор,,Полный,Кроссовер,2023,2026
+GAC,GS8,gac-gs8-20t-8at,II,A88,,2.0T 8AT 4WD,GX Premium,4B20J1,Бензин,2.0,231,Автомат,8,Полный,Внедорожник,2023,2026
+Kia,Rio,kia-rio-4-16-6at,IV,FB,FL,1.6 6AT,Prestige,G4FG,Бензин,1.6,123,Автомат,6,Передний,Седан,2017,2023
+Kia,Rio,kia-rio-4-14-6mt,IV,FB,,1.4 6MT,Comfort,G4LC,Бензин,1.4,100,Механика,6,Передний,Седан,2017,2022
+Kia,Sportage,kia-sportage-4-20,IV,QL,FL,2.0 6AT 4WD,Luxe,G4NA,Бензин,2.0,150,Автомат,6,Полный,Кроссовер,2016,2022
+Kia,Sportage,kia-sportage-5-25,V,NQ5,,2.5 8AT 4WD,Prestige,G4KN,Бензин,2.5,190,Автомат,8,Полный,Кроссовер,2022,2026
+Kia,K5,kia-k5-25-8at,III,DL3,,2.5 8AT,GT Line+,G4KN,Бензин,2.5,194,Автомат,8,Передний,Седан,2020,2026
+Hyundai,Solaris,solaris-2-16-6at,II,HCR,FL,1.6 6AT,Elegance,G4FG,Бензин,1.6,123,Автомат,6,Передний,Седан,2017,2023
+Hyundai,Creta,creta-2-20-4wd,II,SU2r,,2.0 6AT 4WD,Lifestyle,G4NA,Бензин,2.0,150,Автомат,6,Полный,Кроссовер,2021,2023
+Hyundai,Tucson,tucson-4-20d-8at,IV,NX4,,2.0D 8AT 4WD,Prestige,D4HD,Дизель,2.0,186,Автомат,8,Полный,Кроссовер,2021,2026
+Hyundai,Santa Fe,santafe-4-22d-8dct,IV,TM,FL,2.2D 8DCT 4WD,High-Tech,D4HE,Дизель,2.2,199,Робот,8,Полный,Кроссовер,2020,2024
+Toyota,Camry,camry-xv50-25,VII,XV50,FL,2.5 6AT,Элеганс Плюс,2AR-FE,Бензин,2.5,181,Автомат,6,Передний,Седан,2014,2018
+Toyota,Camry,camry-xv70-25-8at,XV70,XV70,FL,2.5 8AT,Престиж Safety,A25A-FKS,Бензин,2.5,200,Автомат,8,Передний,Седан,2021,2024
+Toyota,Camry,camry-xv70-35-8at,XV70,XV70,,3.5 V6 8AT,Executive Safety,2GR-FKS,Бензин,3.5,249,Автомат,8,Передний,Седан,2018,2024
+Toyota,RAV4,rav4-xa50-20-cvt,V,XA50,,2.0 CVT 4WD,Комфорт,M20A-FKS,Бензин,2.0,149,Вариатор,,Полный,Кроссовер,2019,2026
+Toyota,RAV4,rav4-xa50-25-8at,V,XA50,,2.5 8AT 4WD,Престиж Safety,A25A-FKS,Бензин,2.5,199,Автомат,8,Полный,Кроссовер,2019,2026
+Toyota,Land Cruiser,lc200-45d-6at,200,J200,FL2,4.5D V8 6AT 4WD,Executive Lounge,1VD-FTV,Дизель,4.5,249,Автомат,6,Полный,Внедорожник,2015,2021
+Toyota,Land Cruiser,lc300-33d-10at,300,J300,,3.3D V6 10AT 4WD,GR Sport,F33A-FTV,Дизель,3.3,299,Автомат,10,Полный,Внедорожник,2021,2026
+Toyota,Corolla,corolla-e210-16,XII,E210,,1.6 CVT,Престиж,1ZR-FE,Бензин,1.6,122,Вариатор,,Передний,Седан,2019,2025
+Volkswagen,Polo,polo-liftback-16,VI,CK4,,1.6 6AT,Respect,CWVA,Бензин,1.6,110,Автомат,6,Передний,Лифтбек,2020,2023
+Volkswagen,Polo,polo-liftback-14t,VI,CK4,,1.4 TSI 7DSG,Exclusive,CZCA,Бензин,1.4,125,Робот,7,Передний,Лифтбек,2020,2023
+Volkswagen,Tiguan,tiguan-2-14t-dsg,II,AD1,FL,1.4 TSI 6DSG 4Motion,Status,CZDA,Бензин,1.4,150,Робот,6,Полный,Кроссовер,2017,2023
+Volkswagen,Tiguan,tiguan-2-20t-dsg,II,AD1,FL,2.0 TSI 7DSG 4Motion,R-Line,CZPA,Бензин,2.0,180,Робот,7,Полный,Кроссовер,2017,2023
+Volkswagen,Passat,passat-b8-14t,B8,3G2,FL,1.4 TSI 7DSG,Business,CZDA,Бензин,1.4,150,Робот,7,Передний,Седан,2015,2023
+Skoda,Octavia,octavia-a7-14t,III,A7,FL,1.4 TSI 7DSG,Style,CZDA,Бензин,1.4,150,Робот,7,Передний,Лифтбек,2017,2020
+Skoda,Octavia,octavia-a8-14t-8at,IV,A8,,1.4 TSI 8AT,Style Plus,DJKA,Бензин,1.4,150,Автомат,8,Передний,Лифтбек,2020,2024
+Skoda,Rapid,rapid-2-16-6at,II,NK3,,1.6 6AT,Ambition,CWVA,Бензин,1.6,110,Автомат,6,Передний,Лифтбек,2020,2023
+Skoda,Kodiaq,kodiaq-1-20t-dsg,I,NS7,FL,2.0 TSI 7DSG 4x4,Style,CZPA,Бензин,2.0,180,Робот,7,Полный,Кроссовер,2017,2024
+Skoda,Kodiaq,kodiaq-1-20d-dsg,I,NS7,FL,2.0 TDI 7DSG 4x4,Laurin & Klement,DBGC,Дизель,2.0,150,Робот,7,Полный,Кроссовер,2017,2024
+BMW,3 Series,bmw-g20-320d,VII,G20,,320d xDrive 8AT,M Sport,B47D20,Дизель,2.0,190,Автомат,8,Полный,Седан,2019,2026
+BMW,5 Series,bmw-g30-520d,VII,G30,LCI,520d xDrive 8AT,M Sport Plus,B47D20,Дизель,2.0,190,Автомат,8,Полный,Седан,2017,2023
+BMW,5 Series,bmw-g30-530d,VII,G30,LCI,530d xDrive 8AT,M Sport Pro,B57D30,Дизель,3.0,249,Автомат,8,Полный,Седан,2017,2023
+BMW,X5,bmw-g05-30d,IV,G05,LCI,xDrive30d 8AT,M Sport Pro,B57D30,Дизель,3.0,249,Автомат,8,Полный,Внедорожник,2018,2026
+BMW,X5,bmw-g05-40i,IV,G05,LCI,xDrive40i 8AT,M Sport,B58B30,Бензин,3.0,340,Автомат,8,Полный,Внедорожник,2018,2026
+Mercedes-Benz,E-Class,mb-w213-e200,V,W213,FL,E 200 4MATIC 9AT,AMG Line,M264,Бензин,2.0,197,Автомат,9,Полный,Седан,2016,2023
+Mercedes-Benz,E-Class,mb-w213-e220d,V,W213,FL,E 220 d 4MATIC 9AT,Avantgarde,OM654,Дизель,2.0,194,Автомат,9,Полный,Седан,2016,2023
+Mercedes-Benz,GLE,mb-v167-300d,II,V167,,GLE 300 d 4MATIC 9AT,Sport,OM654,Дизель,2.0,245,Автомат,9,Полный,Внедорожник,2019,2026
+Audi,A4,audi-b9-40tfsi,V,B9,FL,40 TFSI S tronic,S line,DLVB,Бензин,2.0,190,Робот,7,Передний,Седан,2019,2025
+Audi,A6,audi-c8-45tfsi,V,C8,,45 TFSI quattro S tronic,Design,DKNA,Бензин,2.0,245,Робот,7,Полный,Седан,2018,2026
+Audi,Q7,audi-4m-45tdi,II,4M,FL,45 TDI quattro tiptronic,S line,CVMD,Дизель,3.0,249,Автомат,8,Полный,Внедорожник,2019,2026
+Renault,Duster,duster-2-15d,II,HM,,1.5 dCi 6MT 4x4,Drive,K9K,Дизель,1.5,109,Механика,6,Полный,Кроссовер,2021,2023
+Renault,Duster,duster-2-13t-cvt,II,HM,,1.3 TCe CVT 4x4,Style,H5Ht,Бензин,1.3,150,Вариатор,,Полный,Кроссовер,2021,2023
+Renault,Logan,logan-2-16-8v,II,L52,FL,1.6 8V 5MT,Life,K7M,Бензин,1.6,82,Механика,5,Передний,Седан,2014,2023
+Nissan,Qashqai,qashqai-j11-20,II,J11,FL,2.0 CVT 4WD,QE+,MR20DD,Бензин,2.0,144,Вариатор,,Полный,Кроссовер,2014,2022
+Nissan,X-Trail,xtrail-t32-25,III,T32,FL,2.5 CVT 4WD,LE Top,QR25DE,Бензин,2.5,171,Вариатор,,Полный,Кроссовер,2015,2022
+Mazda,CX-5,cx5-kf-20-6at,II,KF,FL,2.0 6AT 4WD,Supreme,PE-VPS,Бензин,2.0,150,Автомат,6,Полный,Кроссовер,2017,2025
+Mazda,CX-5,cx5-kf-25-6at,II,KF,FL,2.5 6AT 4WD,Executive,PY-VPS,Бензин,2.5,194,Автомат,6,Полный,Кроссовер,2017,2025
+Mitsubishi,Outlander,outlander-3-24,III,GF,FL3,2.4 CVT 4WD,Ultimate,4J12,Бензин,2.4,167,Вариатор,,Полный,Кроссовер,2018,2023
+Mitsubishi,Pajero Sport,pajero-sport-3-24d,III,KS,FL,2.4D 8AT 4WD,Ultimate,4N15,Дизель,2.4,181,Автомат,8,Полный,Внедорожник,2016,2025
+Subaru,Forester,forester-sk-25,V,SK,,2.5 CVT 4WD,Premium ES,FB25,Бензин,2.5,185,Вариатор,,Полный,Кроссовер,2018,2025
+Ford,Focus,focus-3-16-ps,III,DYB,FL,1.6 PowerShift,Titanium,PNDA,Бензин,1.6,125,Робот,6,Передний,Хэтчбек,2011,2019
+Lada,Granta,granta-fl-16-8v-mt,I,2190,FL,1.6 8V MT,Classic,ВАЗ-11182,Бензин,1.6,90,Механика,5,Передний,Седан,2021,2026
+Lada,Granta,granta-fl-16-16v-mt,I,2190,FL,1.6 16V MT,Club,ВАЗ-21127,Бензин,1.6,106,Механика,5,Передний,Лифтбек,2022,2026
+Lada,Granta,granta-cross-16-mt,I,2194,Cross,1.6 MT,Quest,ВАЗ-11182,Бензин,1.6,90,Механика,5,Передний,Универсал,2019,2026
+Lada,Largus,largus-fl-16-8v,I,R90,FL,1.6 8V MT,Classic,ВАЗ-11182,Бензин,1.6,90,Механика,5,Передний,Универсал,2021,2026
+Lada,Largus,largus-cross-16-16v,I,R90,Cross,1.6 16V MT,Comfort,ВАЗ-21129,Бензин,1.6,106,Механика,5,Передний,Универсал,2021,2026
+Lada,Niva Legend,niva-legend-17-3d,I,21214,,1.7 4WD MT,Classic,ВАЗ-21214,Бензин,1.7,83,Механика,5,Полный,Внедорожник,2021,2026
+Lada,Niva Legend,niva-legend-urban,I,21214,Urban,1.7 4WD MT,Urban,ВАЗ-21214,Бензин,1.7,83,Механика,5,Полный,Внедорожник,2021,2026
+Lada,Niva Travel,niva-travel-17-mt,I,2123,,1.7 4WD MT,Comfort,ВАЗ-2123,Бензин,1.7,80,Механика,5,Полный,Внедорожник,2021,2026
+Lada,Iskra,iskra-16-mt,I,XJO,,1.6 16V MT,Life,ВАЗ-21129,Бензин,1.6,106,Механика,6,Передний,Седан,2025,2026
+UAZ,Pickup,pickup-27-mt,I,23632,FL,2.7 4WD MT,Base,ЗМЗ-409051,Бензин,2.7,150,Механика,5,Полный,Пикап,2019,2026
+GAZ,Sobol NN,sobol-nn-25d-mt,I,A21R,,2.5d MT,Комби,G 2.5,Дизель,2.5,150,Механика,6,Задний,Фургон,2023,2026
+GAZ,Sobol NN,sobol-nn-4wd-25d,I,A21R,4WD,2.5d 4WD MT,Комби 4x4,G 2.5,Дизель,2.5,150,Механика,6,Полный,Фургон,2024,2026
+Moskvich,3,moskvich-3-15t-mt,I,JS4,,1.5T MT,Стандарт Плюс,HFC4GB2.4D,Бензин,1.5,136,Механика,6,Передний,Кроссовер,2022,2026
+Moskvich,3,moskvich-3-15t-cvt,I,JS4,,1.5T CVT,Комфорт,HFC4GB2.4D,Бензин,1.5,136,Вариатор,,Передний,Кроссовер,2022,2026
+Moskvich,6,moskvich-6-15t-dct,I,J7,,1.5T DCT,Бизнес,HFC4GC1.6E,Бензин,1.5,174,Робот,6,Передний,Лифтбек,2023,2026
+Haval,Jolion,jolion-fl-15t-4wd-dct,I,B01,FL,1.5T 4WD DCT,Tech+,GW4B15D,Бензин,1.5,150,Робот,7,Полный,Кроссовер,2024,2026
+Haval,M6,m6-15t-mt,I,M6 Plus,,1.5T MT,Base,GW4G15F,Бензин,1.5,143,Механика,6,Передний,Кроссовер,2023,2026
+Haval,F7,f7-ii-20t-4wd-dct,II,B07,,2.0T 4WD DCT,Tech Plus,GW4N20,Бензин,2.0,192,Робот,7,Полный,Кроссовер,2024,2026
+Haval,Dargo,dargo-x-20t-4wd,I,B06,X,2.0T 4WD DCT,Premium,GW4N20,Бензин,2.0,192,Робот,7,Полный,Кроссовер,2023,2026
+Haval,H3,h3-15t-4wd-dct,I,B26,,1.5T 4WD DCT,Tech+,GW4B15D,Бензин,1.5,177,Робот,7,Полный,Кроссовер,2024,2026
+Haval,H5,h5-20t-4wd-at,II,P04,,2.0T 4WD AT,Premium,GW4C20B,Бензин,2.0,200,Автомат,8,Полный,Внедорожник,2024,2026
+Haval,H9,h9-ii-20t-4wd-at,II,P11,,2.0T 4WD AT,Premium,GW4C20B,Бензин,2.0,218,Автомат,8,Полный,Внедорожник,2024,2026
+Haval,H9,h9-ii-24d-4wd-at,II,P11,,2.4d 4WD AT,Premium,GW4D24,Дизель,2.4,184,Автомат,9,Полный,Внедорожник,2024,2026
+Geely,Monjaro,monjaro-20t-4wd-8at,I,KX11,,2.0T 4WD 8AT,Exclusive,JLH-4G20TDB,Бензин,2.0,238,Автомат,8,Полный,Кроссовер,2023,2026
+Geely,Coolray,coolray-fl-15t-dct,I,SX11,FL,1.5T DCT,Flagship,BHE15-EFZ,Бензин,1.5,147,Робот,7,Передний,Кроссовер,2023,2026
+Geely,Atlas,atlas-ii-20t-4wd-8at,II,FX11,,2.0T 4WD 8AT,Flagship Sport,JLH-4G20TDJ,Бензин,2.0,200,Автомат,8,Полный,Кроссовер,2024,2026
+Geely,Preface,preface-20t-dct,I,FS11,,2.0T DCT,Flagship,JLH-4G20TDJ,Бензин,2.0,200,Робот,7,Передний,Седан,2024,2026
+Belgee,X50,x50-15t-dct,I,SX11,,1.5T DCT,Prestige,JLH-3G15TD,Бензин,1.5,150,Робот,7,Передний,Кроссовер,2023,2026
+Belgee,X70,x70-15t-4wd-dct,I,NL-3,,1.5T 4WD DCT,Prestige+,JLH-3G15TD,Бензин,1.5,177,Робот,7,Полный,Кроссовер,2024,2026
+Omoda,C5,c5-16t-4wd-dct,I,T19C,,1.6T 4WD DCT,Supreme,SQRF4J16,Бензин,1.6,150,Робот,7,Полный,Кроссовер,2023,2026
+Omoda,S5,s5-15t-cvt,I,M1D,,1.5T CVT,Ultra,SQRE4T15C,Бензин,1.5,147,Вариатор,,Передний,Седан,2023,2026
+Jaecoo,J7,j7-16t-4wd-dct,I,T1EJ,,1.6T 4WD DCT,Supreme,SQRF4J16,Бензин,1.6,186,Робот,7,Полный,Кроссовер,2023,2026
+Jaecoo,J8,j8-20t-4wd-dct,I,T28,,2.0T 4WD DCT,Supreme-V,SQRF4J20C,Бензин,2.0,249,Робот,7,Полный,Кроссовер,2024,2026
+Exeed,LX,lx-fl-16t-4wd,I,T1C,FL,1.6T 4WD DCT,Premium AWD,SQRF4J16,Бензин,1.6,150,Робот,7,Полный,Кроссовер,2024,2026
+Exeed,TXL,txl-fl-20t-4wd-8at,I,M32T,FL2,2.0T 4WD 8AT,Flagship,SQRF4J20,Бензин,2.0,197,Автомат,8,Полный,Кроссовер,2024,2026
+Exeed,VX,vx-fl-20t-4wd-8at,I,M36T,FL,2.0T 4WD 8AT,President,SQRF4J20,Бензин,2.0,249,Автомат,8,Полный,Внедорожник,2024,2026
+Exeed,RX,rx-20t-4wd-8at,I,M38T,,2.0T 4WD 8AT,Flagship,SQRF4J20C,Бензин,2.0,249,Автомат,8,Полный,Кроссовер,2024,2026
+Changan,CS55 Plus,cs55plus-15t-dct,II,S202,,1.5T DCT,Tech,JL473ZQ7,Бензин,1.5,181,Робот,7,Передний,Кроссовер,2022,2026
+Changan,UNI-K,unik-20t-4wd-8at,I,S302,,2.0T 4WD 8AT,Tech,JL486ZQ5,Бензин,2.0,226,Автомат,8,Полный,Кроссовер,2022,2026
+Changan,CS75 Plus,cs75plus-20t-8at,III,S201,,2.0T 8AT,Tech,JL486ZQ5,Бензин,2.0,232,Автомат,8,Передний,Кроссовер,2023,2026
+Tank,300,tank300-20t-4wd-8at,I,P01,,2.0T 4WD 8AT,City Premium,E20CB,Бензин,2.0,220,Автомат,8,Полный,Внедорожник,2023,2026
+Tank,500,tank500-30t-4wd-9at,I,P05,,3.0 V6 4WD 9AT,Premium,E30Z,Бензин,3.0,299,Автомат,9,Полный,Внедорожник,2023,2026
+Tank,700,tank700-30t-phev,I,P07,,3.0 Hi4-T 4WD 9AT,Edition One,E30Z+EV,Гибрид,3.0,517,Автомат,9,Полный,Внедорожник,2024,2026
+Jetour,T2,t2-20t-4wd-dct,I,T-1,,2.0T 4WD DCT,Expedition,SQRF4J20,Бензин,2.0,245,Робот,7,Полный,Внедорожник,2024,2026
+Li Auto,L7,l7-15t-erev-max,I,X03,,1.5T EREV 4WD,Max,L2E15M,Гибрид,1.5,449,Автомат,1,Полный,Кроссовер,2023,2026
+Li Auto,L9,l9-15t-erev-ultra,I,X01,,1.5T EREV 4WD,Ultra,L2E15M,Гибрид,1.5,449,Автомат,1,Полный,Внедорожник,2023,2026
+Zeekr,001,zeekr001-awd-100,I,DC1E,FL,EV AWD 100 kWh,You,Dual Motor,Электро,,789,Автомат,1,Полный,Лифтбек,2024,2026
+Voyah,Free,voyah-free-evr-sport,I,H97,FL,1.5T EVR 4WD,Sport Edition,C15TDR,Гибрид,1.5,490,Автомат,1,Полный,Кроссовер,2023,2026
+GAC,GS8,gs8-ii-20t-4wd-8at,II,A58,,2.0T 4WD 8AT,GX Premium,4B20J1,Бензин,2.0,231,Автомат,8,Полный,Внедорожник,2023,2026
+Kia,Rio,rio-iv-16-6at,IV,FB,FL,1.6 6AT,Prestige,G4FG,Бензин,1.6,123,Автомат,6,Передний,Седан,2020,2023
+Kia,K5,k5-dl3-25-8at,III,DL3,,2.5 GDI 8AT,GT Line+,G4KN,Бензин,2.5,194,Автомат,8,Передний,Седан,2020,2024
+Kia,Sportage,sportage-nq5-20-6at,V,NQ5,,2.0 4WD 6AT,Prestige,G4NM,Бензин,2.0,150,Автомат,6,Полный,Кроссовер,2022,2026
+Kia,Sorento,sorento-mq4-22d-dct,IV,MQ4,,2.2d 4WD DCT,Premium+,D4HE,Дизель,2.2,199,Робот,8,Полный,Кроссовер,2020,2025
+Hyundai,Solaris,solaris-ii-16-6at,II,HC,FL,1.6 6AT,Elegance,G4FG,Бензин,1.6,123,Автомат,6,Передний,Седан,2020,2024
+Hyundai,Creta,creta-ii-20-4wd-6at,II,SU2r,,2.0 4WD 6AT,Prestige,G4NA,Бензин,2.0,150,Автомат,6,Полный,Кроссовер,2021,2024
+Hyundai,Tucson,tucson-nx4-20d-8at,IV,NX4,,2.0d 4WD 8AT,High-Tech,D4HD,Дизель,2.0,186,Автомат,8,Полный,Кроссовер,2021,2026
+Hyundai,Santa Fe,santafe-tm-22d-dct,IV,TM,FL,2.2d 4WD DCT,Calligraphy,D4HE,Дизель,2.2,199,Робот,8,Полный,Кроссовер,2021,2024
+Toyota,RAV4,rav4-xa50-20-4wd-cvt,V,XA50,,2.0 4WD CVT,Prestige,M20A-FKS,Бензин,2.0,149,Вариатор,,Полный,Кроссовер,2019,2025
+Toyota,RAV4,rav4-xa50-25-4wd-8at,V,XA50,,2.5 4WD 8AT,Prestige Safety,A25A-FKS,Бензин,2.5,199,Автомат,8,Полный,Кроссовер,2019,2025
+Toyota,Land Cruiser 300,lc300-33d-4wd-10at,I,J300,,3.3d 4WD 10AT,GR Sport,F33A-FTV,Дизель,3.3,299,Автомат,10,Полный,Внедорожник,2021,2026
+Toyota,Land Cruiser Prado,prado-150-28d-6at,IV,J150,FL2,2.8d 4WD 6AT,Elegance,1GD-FTV,Дизель,2.8,200,Автомат,6,Полный,Внедорожник,2020,2024
+Toyota,Land Cruiser Prado,prado-250-28d-8at,V,J250,,2.8d 4WD 8AT,First Edition,1GD-FTV,Дизель,2.8,204,Автомат,8,Полный,Внедорожник,2024,2026
+Lexus,RX,rx-al20-350-8at,IV,AL20,FL,350 3.5 4WD 8AT,F Sport,2GR-FKS,Бензин,3.5,301,Автомат,8,Полный,Кроссовер,2019,2023
+Lexus,LX,lx-600-35t-10at,IV,J310,,600 3.5T 4WD 10AT,Luxury,V35A-FTS,Бензин,3.5,415,Автомат,10,Полный,Внедорожник,2022,2026
+Volkswagen,Polo,polo-vi-16-6at,VI,CK,,1.6 6AT,Exclusive,CWVA,Бензин,1.6,110,Автомат,6,Передний,Лифтбек,2020,2023
+Volkswagen,Tiguan,tiguan-ii-20t-4wd-dsg,II,AD1,FL,2.0 TSI 4Motion DSG,R-Line,CZPA,Бензин,2.0,180,Робот,7,Полный,Кроссовер,2021,2024
+Volkswagen,Touareg,touareg-iii-30d-8at,III,CR,,3.0 TDI 4Motion 8AT,R-Line,CVMD,Дизель,3.0,249,Автомат,8,Полный,Внедорожник,2018,2025
+Skoda,Rapid,rapid-ii-16-6at,II,NH3,,1.6 6AT,Style,CWVA,Бензин,1.6,110,Автомат,6,Передний,Лифтбек,2020,2023
+Skoda,Kodiaq,kodiaq-i-20d-4wd-dsg,I,NS7,FL,2.0 TDI 4x4 DSG,Style,DBGC,Дизель,2.0,150,Робот,7,Полный,Кроссовер,2021,2024
+BMW,3 Series,bmw3-g20-320d-xdrive,VII,G20,,320d xDrive 8AT,M Sport,B47D20,Дизель,2.0,190,Автомат,8,Полный,Седан,2019,2024
+BMW,5 Series,bmw5-g30-530d-xdrive,VII,G30,LCI,530d xDrive 8AT,M Sport Plus,B57D30,Дизель,3.0,249,Автомат,8,Полный,Седан,2020,2024
+BMW,X3,bmwx3-g01-30d-xdrive,III,G01,LCI,30d xDrive 8AT,M Sport,B57D30,Дизель,3.0,249,Автомат,8,Полный,Кроссовер,2021,2025
+BMW,X5,bmwx5-g05-30d-xdrive,IV,G05,LCI,30d xDrive 8AT,M Sport Pro,B57D30,Дизель,3.0,298,Автомат,8,Полный,Кроссовер,2023,2026
+Mercedes-Benz,E-Class,mb-e-w213-220d-4m,V,W213,FL,E 220 d 4MATIC 9AT,AMG Line,OM654,Дизель,2.0,194,Автомат,9,Полный,Седан,2020,2024
+Mercedes-Benz,GLC,mb-glc-x253-220d-4m,I,X253,FL,220 d 4MATIC 9AT,Sport,OM654,Дизель,2.0,194,Автомат,9,Полный,Кроссовер,2019,2023
+Mercedes-Benz,GLE,mb-gle-v167-400d-4m,IV,V167,,400 d 4MATIC 9AT,AMG Line,OM656,Дизель,2.9,330,Автомат,9,Полный,Кроссовер,2019,2025
+Audi,Q5,audi-q5-fy-45tfsi,II,FY,FL,45 TFSI quattro S tronic,S line,DKNA,Бензин,2.0,249,Робот,7,Полный,Кроссовер,2021,2025
+Audi,Q7,audi-q7-4m-45tdi,II,4M,FL,45 TDI quattro tiptronic,S line,CVMD,Дизель,3.0,249,Автомат,8,Полный,Внедорожник,2020,2025
+Renault,Duster,duster-ii-13t-4wd-cvt,II,HM,,1.3 TCe 4WD CVT,Style,H5Ht,Бензин,1.3,150,Вариатор,,Полный,Кроссовер,2021,2023
+Renault,Arkana,arkana-13t-4wd-cvt,I,LJC,,1.3 TCe 4WD CVT,Prime,H5Ht,Бензин,1.3,150,Вариатор,,Полный,Кроссовер,2019,2023
+Nissan,Qashqai,qashqai-j11-20-4wd-cvt,II,J11,FL,2.0 4WD CVT,LE Top,MR20DD,Бензин,2.0,144,Вариатор,,Полный,Кроссовер,2019,2023
+Nissan,X-Trail,xtrail-t32-25-4wd-cvt,III,T32,FL,2.5 4WD CVT,LE Yandex,QR25DE,Бензин,2.5,171,Вариатор,,Полный,Кроссовер,2018,2023
+Mazda,CX-5,cx5-kf-25-4wd-6at,II,KF,FL,2.5 4WD 6AT,Supreme,PY-VPS,Бензин,2.5,194,Автомат,6,Полный,Кроссовер,2021,2025
+Mitsubishi,Outlander,outlander-iii-24-4wd,III,GF,FL3,2.4 4WD CVT,Ultimate,4B12,Бензин,2.4,167,Вариатор,,Полный,Кроссовер,2019,2023
+Mitsubishi,Pajero Sport,pajerosport-iii-24d-8at,III,KS,FL,2.4d 4WD 8AT,Ultimate,4N15,Дизель,2.4,181,Автомат,8,Полный,Внедорожник,2021,2025
+Subaru,Forester,forester-sk-25-4wd-cvt,V,SK,FL,2.5 4WD CVT,Premium ES,FB25,Бензин,2.5,185,Вариатор,,Полный,Кроссовер,2021,2025
+Volvo,XC60,xc60-ii-d4-4wd-8at,II,SPA,,D4 2.0d AWD 8AT,Inscription,D4204T14,Дизель,2.0,190,Автомат,8,Полный,Кроссовер,2018,2023
+Volvo,XC90,xc90-ii-d5-4wd-8at,II,SPA,FL,D5 2.0d AWD 8AT,Inscription,D4204T23,Дизель,2.0,235,Автомат,8,Полный,Внедорожник,2019,2024
+Land Rover,Defender,defender-l663-d250,II,L663,,110 D250 3.0d 4WD 8AT,SE,AJ20D6,Дизель,3.0,249,Автомат,8,Полный,Внедорожник,2020,2026
+Porsche,Cayenne,cayenne-e3-30t-8at,III,9YA,FL,3.0T AWD 8AT,Base,EA839,Бензин,3.0,353,Автомат,8,Полный,Кроссовер,2023,2026

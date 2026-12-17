@@ -304,6 +304,8 @@ export function marks() {
       try {
         const remove = node.classList.contains('selected')
         await api('mark', { kind, id, remove })
+        state.saved = state.saved.filter(item => item.kind !== kind || item.listing !== +id)
+        if (!remove) state.saved.push({kind,listing:+id})
         node.classList.toggle('selected', !remove)
         node.setAttribute('aria-pressed', String(!remove))
         if (remove && ['favorites', 'compare'].includes(page.mode)) location.reload()

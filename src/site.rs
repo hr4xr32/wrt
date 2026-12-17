@@ -202,7 +202,11 @@ pub(super) async fn page(
     let canonical = format!("{origin}{path}");
     let mode = match parts.as_slice() {
         [""] => {
-            filters = json!({"category":"cars"});
+            let default = cats
+                .iter()
+                .filter(|cat| cat["parent_slug"].is_null())
+                .min_by_key(|cat| cat["slug"] != "cars");
+            filters = json!({"category":default.map(|cat|cat.text("slug")).unwrap_or("")});
             results = catalog::search(&app.db, &filters).await?;
             "home"
         }
@@ -324,18 +328,17 @@ pub(super) async fn page(
         selection = Some(landing::browse(&app.db, cars, &[]).await?);
     }
     let current = category(filters.text("category")).ok();
-    let controls = if matches!(mode, "home" | "search") {
-        forms::controls(current.unwrap_or(&Data::Null))
-    } else {
-        Vec::new()
-    };
-    let advanced = controls.iter().any(|field| field["place"] == "extra");
-    let alternative = filters.text("category") == "cars"
-        && ["make", "model", "f_Поколение"].iter().all(|key| {
-            controls.iter().any(|field| {
-                field.text("key") == *key && field["place"] == "basic" && field["kind"] == "text"
-            })
-        });
+    let mut panels = Vec::new();
+    if matches!(mode, "home" | "search") {
+        panels.push(forms::panel(current.unwrap_or(&Data::Null), &filters));
+    }
+    if mode == "home" {
+        for cat in &cats {
+            if cat["parent_slug"].is_null() && cat["slug"] != filters["category"] {
+                panels.push(forms::panel(cat, &json!({"category":cat["slug"]})));
+            }
+        }
+    }
     let search_links = current.map(landing::category_links).unwrap_or_default();
     let branch_query = {
         let mut branch_query = url::form_urlencoded::Serializer::new(String::new());
@@ -391,7 +394,7 @@ pub(super) async fn page(
         .unwrap()
         .render(context! {
             mode, entry, results, title, description, indexed, canonical, cats, menu, payload, slides,
-            selection, offer_links, pager, site_name, metrika, current, controls, advanced, alternative, compatibility, filters, search_links, branch_query,
+            selection, offer_links, pager, site_name, metrika, current, panels, compatibility, filters, search_links, branch_query,
             demo => app.demo, filtered => uri.query().is_some(),
             schema => (!schema.is_null()).then(|| schema.to_string().replace('<', "\\u003c")),
         });

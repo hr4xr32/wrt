@@ -1,4 +1,4 @@
-//! Category controls shared by server-rendered search, CMS configuration and listing validation.
+//! `controls` defines category fields for the CMS and listing validation; `panel` prepares a search tab for SSR.
 use super::*;
 
 pub(super) fn controls(info: &Data) -> Vec<Data> {
@@ -104,6 +104,18 @@ pub(super) fn controls(info: &Data) -> Vec<Data> {
             .unwrap_or(first.len())
     });
     controls
+}
+
+pub(super) fn panel(info: &Data, filters: &Data) -> Data {
+    let fields = controls(info);
+    let advanced = fields.iter().any(|field| field["place"] == "extra");
+    let alternative = filters.text("category") == "cars"
+        && ["make", "model", "f_Поколение"].iter().all(|key| {
+            fields.iter().any(|field| {
+                field.text("key") == *key && field["place"] == "basic" && field["kind"] == "text"
+            })
+        });
+    json!({"filters":filters,"root":info.text("root_slug"),"fields":fields,"advanced":advanced,"alternative":alternative})
 }
 
 pub(super) fn validate(info: &Data) -> Result<()> {

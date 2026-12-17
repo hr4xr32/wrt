@@ -80,6 +80,49 @@ def responsive_header(page):
     assert page.locator('.categories a[aria-label] svg').count()>=8
 
 
+def search_tabs(page):
+    pending=[]
+    delayed=[]
+    def delay_tires(route):
+        query=route.request.post_data_json
+        if query.get('category')=='tires' and not query.get('count_only'):
+            delayed.append(route)
+        else:
+            route.continue_()
+    page.route('**/api/search',delay_tires)
+    page.route('**/api/init', pending.append)
+    with page.expect_request('**/api/init'):
+        page.goto(origin+'/')
+    page.click('[data-cat=tires]')
+    assert page.url == origin+'/' and page.input_value('#finder [name=category]')=='tires'
+    pending.pop().continue_()
+    page.wait_for_selector('#expand:enabled')
+    page.unroute('**/api/init')
+    page.select_option('[name="f_Вид"]','Диски')
+    page.fill('#finder [name=min]','5000')
+    page.click('[data-cat=special]')
+    page.locator('.cards article').filter(has_text='Komatsu').wait_for()
+    with page.expect_response('**/api/search'):
+        delayed.pop().continue_()
+    page.unroute('**/api/search')
+    assert 'Komatsu' in page.inner_text('.cards')
+    assert not page.input_value('#finder [name=min]') and not page.locator('#tire-calc-btn').count()
+    page.select_option('[name="f_Вид"]','Экскаватор')
+    page.press('[data-cat=special]','ArrowRight')
+    assert page.get_attribute('[role=tab][aria-selected=true]','data-cat')=='parts'
+    page.press('[data-cat=parts]','ArrowRight')
+    page.locator('.cards article').filter(has_text='Continental').wait_for()
+    assert page.input_value('#finder [name=min]')=='5000' and page.input_value('[name="f_Вид"]')=='Диски'
+    page.click('.reset-filters')
+    assert not page.input_value('#finder [name=min]') and page.input_value('[name=category]')=='tires'
+    page.click('[data-cat=special]')
+    assert page.input_value('[name="f_Вид"]')=='Экскаватор'
+    assert page.url==origin+'/' and page.locator('#finder').count()==1
+    page.click('.search-actions .accent')
+    page.wait_for_url('**/search?**')
+    assert 'category=special' in page.url and 'min=' not in page.url and not page.locator('.categories').count()
+
+
 def storefront(page):
     visit(page,'/','#finder')
     assert page.locator('.finder .categories').count()==1
@@ -104,6 +147,7 @@ with sync_playwright() as runner:
     guest.set_default_timeout(5000)
     stable_layout(guest)
     responsive_header(guest)
+    search_tabs(guest)
     guest.close()
     phone=login(browser,'70000000009')
     phone.click('#sections')
@@ -121,7 +165,7 @@ with sync_playwright() as runner:
     phone.locator('.feature:visible').press('ArrowLeft')
     assert phone.locator('.feature:focus').get_attribute('href')==first
     assert phone.locator('.panorama.current img').get_attribute('src')==first_photo
-    assert phone.locator('.categories [aria-current]').get_attribute('href')=='/category/cars'
+    assert phone.locator('.categories [aria-selected=true]').get_attribute('href')=='/category/cars'
     assert phone.locator('.categories a').evaluate_all('links=>links.every(link=>!link.innerText.trim() && link.ariaLabel && link.offsetHeight>=44)')
     filters=phone.locator('#expand').bounding_box()
     search=phone.locator('.search-actions .accent').bounding_box()

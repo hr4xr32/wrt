@@ -1,5 +1,5 @@
 {% macro icon(name) %}<svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#{{ name }}"/></svg>{% endmacro %}
-{% macro search_field(field, details) %}
+{% macro search_field(field, details, filters, alternative) %}
 {% set key=field.key %}{% set value=filters[key] or '' %}
 {% set label=field.label %}{% set kind=field.kind %}
 <div class="criterion kind-{{kind}}{% if key in ['f_Коробка','f_Двигатель'] and not details %} short{% endif %}{% if key=='q' and details %} wide{% endif %}" data-field="{{key}}">
@@ -113,24 +113,30 @@
   <a href="/category/{{cat.slug}}" data-cat="{{cat.slug}}" title="{{cat.title}}" aria-label="{{cat.title}}" {% if current and cat.slug==current.root_slug %}class="active" aria-current="page"{% endif %}>{{icon(cat.slug if cat.slug in ['cars','moto','commercial','special','parts','tires','services','water'] else 'grid')}}</a>
 {% endfor %}</nav>
 {% endif %}
+{% for panel in panels %}
+{% set filters=panel.filters %}
+{% if not loop.first %}<template data-panel="{{panel.root}}">{% endif %}
 <div id="filters">
-  <form id="finder" action="/search" method="get" data-root="{{current.root_slug or ''}}">
+  <form id="finder" action="/search" method="get" data-root="{{panel.root}}">
     <input type="hidden" name="category" value="{{filters.category or ''}}">
     {% if filters.sort %}<input type="hidden" data-fallback name="sort" value="{{filters.sort}}">{% endif %}
     {% for key in ['radius','lat','lon','company'] if filters[key] %}<input type="hidden" name="{{key}}" value="{{filters[key]}}">{% endfor %}
-    <div class="search-grid basic">{% for field in controls if field.place=='basic' %}{{search_field(field,false)}}{% endfor %}</div>
-    <div id="advanced" class="search-grid extra" hidden>{% for field in controls if field.place=='extra' %}{{search_field(field,true)}}{% endfor %}</div>
+    <div class="search-grid basic">{% for field in panel.fields if field.place=='basic' %}{{search_field(field,false,filters,panel.alternative)}}{% endfor %}</div>
+    <div id="advanced" class="search-grid extra" hidden>{% for field in panel.fields if field.place=='extra' %}{{search_field(field,true,filters,panel.alternative)}}{% endfor %}</div>
     <div class="search-actions">
       <div class="search-tools">
         <a href="{{'/category/' ~ current.slug if current and mode!='home' else '/'}}" class="reset-filters">Сбросить</a>
         <button type="button" id="save-search" title="Сохранить поиск" aria-label="Сохранить поиск" disabled>{{icon('heart')}}</button>
       </div>
-      <button type="button" id="expand" aria-expanded="false" aria-controls="advanced" {% if not advanced and not filters.fits and not (current and current.root_slug in ['parts','tires']) %}hidden{% endif %} disabled><span>Расширенный поиск</span>{{icon('down')}}</button>
+      <button type="button" id="expand" aria-expanded="false" aria-controls="advanced" {% if not panel.advanced and not filters.fits and panel.root not in ['parts','tires'] %}hidden{% endif %} disabled><span>Расширенный поиск</span>{{icon('down')}}</button>
       <button class="button accent" type="submit"><span aria-live="polite">Показать объявления</span></button>
     </div>
   </form>
-  {% if current and current.root_slug=='tires' %}<button type="button" class="chip" id="tire-calc-btn">Шинно-дисковый калькулятор (PCD / ET / DIA)</button>{% endif %}
-</div></section>
+  {% if panel.root=='tires' %}<button type="button" class="chip" id="tire-calc-btn">Шинно-дисковый калькулятор (PCD / ET / DIA)</button>{% endif %}
+</div>
+{% if not loop.first %}</template>{% endif %}
+{% endfor %}
+</section>
 <div id="ads"></div><div class="results-head"><h2>{% if mode=='home' %}Сейчас в продаже{% else %}Результаты поиска{% endif %} <small>{{results.count|price}}</small></h2>
   <div class="row" id="sort">
     <div class="sorting">{{icon('sort')}}<select name="sort" aria-label="Сортировка" disabled>

@@ -1,4 +1,4 @@
-/** app.js starts storefront navigation before loading account-specific filters and buyer actions. */
+/** Storefront for app.js: category panels, cached catalog choices, results and buyer actions. */
 import { versions } from './versions.js'
 import {
   find,
@@ -81,6 +81,17 @@ function carousel() {
   click('[data-slide]', (node) => change(+node.dataset.slide))
   gestures(find('.hero'), change)
 }
+const choiceCache = new Map()
+function loadChoices(query) {
+  const key = JSON.stringify(query)
+  if (!choiceCache.has(key)) {
+    if (choiceCache.size >= 40) choiceCache.delete(choiceCache.keys().next().value)
+    const pending = api('models',query).catch(() => { choiceCache.delete(key); return null })
+    choiceCache.set(key,pending)
+  }
+  return choiceCache.get(key)
+}
+
 export function suggest(root, alternative = false) {
   const make = alternative ? root.elements.alt_make : root.elements.make
   const model = alternative ? root.elements.alt_model : root.elements.model
@@ -105,9 +116,8 @@ export function suggest(root, alternative = false) {
   popup.className = 'choices'
   popup.setAttribute('role', 'listbox')
   popup.hidden = true
-  let owner, timer, request = 0, selected = -1
+  let owner, request = 0, selected = -1
   function close() {
-    clearTimeout(timer)
     request++
     popup.hidden = true
     owner?.setAttribute('aria-expanded', 'false')
@@ -138,26 +148,65 @@ export function suggest(root, alternative = false) {
   }
   window.visualViewport?.addEventListener('resize',position)
   window.addEventListener('scroll',position,{passive:true})
-  function lookup(field, delay = 0) {
+  function source() {
+    const slug = root.elements.category.value
+    return {choices:true,category:slug,root:root.dataset.root || category(slug)?.root_slug}
+  }
+  function generations() {
+    return {...source(),make:make.value.trim(),model:model.value.trim()}
+  }
+  async function options(field) {
+    const term = field.value.trim().toLowerCase()
+    const query = source()
+    let names, complete = true
+    if (field === generation()) {
+      Object.assign(query,generations())
+      names = await loadChoices(query)
+      complete = names?.length < 120
+    } else {
+      const directory = await loadChoices({...query,directory:true})
+      if (!directory) return null
+      complete = directory.complete
+      const brands = Object.keys(directory.brands)
+      if (field === make) names = brands
+      else {
+        query.make = make.value.trim()
+        const brand = brands.find(name => name.toLowerCase() === query.make.toLowerCase())
+        if (!brand) return loadChoices({...query,q:term})
+        names = directory.brands[brand]
+      }
+    }
+    if (!names) return null
+    const matches = names.filter(name => name.toLowerCase().includes(term))
+    if (!complete || (term && !matches.length && /[^a-z0-9 ]/i.test(term))) return loadChoices({...query,q:term})
+    return matches.slice(0,120)
+  }
+  async function lookup(field) {
+    if (document.activeElement !== field) return
     close()
     owner = field
     const serial = request
-    const slug = root.elements.category.value
-    const query = {choices:true, category:slug, root:root.dataset.root || category(slug)?.root_slug, q:field.value.trim()}
-    if (field !== make) query.make = make.value.trim()
-    if (field === generation()) query.model = model.value.trim()
-    timer = setTimeout(async () => {
-      const rows = await api('models', query).catch(() => [])
-      if (request !== serial || !rows.length || document.activeElement !== field) return
-      field.parentElement.append(popup)
-      popup.innerHTML = rows.map((name, index) => `<div id="${popup.id}-${index}" role="option">${esc(name)}</div>`).join('')
+    field.parentElement.append(popup)
+    const show = content => {
+      popup.innerHTML = content
       popup.hidden = false
+      popup.scrollTop = 0
       position()
-      field.setAttribute('aria-expanded', 'true')
-    }, delay)
+      field.setAttribute('aria-expanded','true')
+    }
+    const loading = setTimeout(() => {
+      if (request === serial) show('<small role="status">Загружаем список…</small>')
+    },90)
+    const rows = await options(field)
+    clearTimeout(loading)
+    if (request !== serial || document.activeElement !== field) return
+    if (rows === null) return show('<small role="status">Список недоступен. Введите вручную.</small>')
+    if (!rows.length) return close()
+    show(rows.map((name,index) => `<div id="${popup.id}-${index}" role="option">${esc(name)}</div>`).join(''))
   }
   function connect() {
     refresh()
+    if (make && !make.disabled) loadChoices({...source(),directory:true})
     for (const field of [make, model, generation()]) {
       if (!field || field.tagName !== 'INPUT' || field.hasAttribute('aria-controls')) continue
       field.autocomplete = 'off'
@@ -169,13 +218,17 @@ export function suggest(root, alternative = false) {
       field.addEventListener('focus', () => lookup(field))
       field.addEventListener('click', () => { if (popup.hidden) lookup(field) })
       field.addEventListener('blur', close)
-      field.addEventListener('input', () => { refresh(field); lookup(field, 180) })
+      field.addEventListener('input', () => { refresh(field); lookup(field) })
+      if (field === model) field.addEventListener('change', () => {
+        if (generation() && !generation().disabled) loadChoices(generations())
+      })
       field.addEventListener('keydown', event => {
         if (event.key === 'Escape' && !popup.hidden) { event.stopPropagation(); close(); return }
         if (event.key === 'Enter' && selected >= 0) { event.preventDefault(); choose(popup.children[selected]); return }
         if (!['ArrowDown','ArrowUp'].includes(event.key)) return
         event.preventDefault()
         if (popup.hidden) return lookup(field)
+        if (!popup.querySelector('[role=option]')) return
         const count = popup.children.length
         selected = (selected + (event.key === 'ArrowDown' ? 1 : -1) + count) % count
         const current = popup.children[selected]
@@ -188,13 +241,8 @@ export function suggest(root, alternative = false) {
   connect()
   return connect
 }
-export function storefront() {
-  if (page.mode === 'home') carousel()
-  const filters = page.filters
-  const city = find('#city')
-  city.textContent = filters.city || 'Вся Россия'
-  city.parentElement.title = `Выбрать город: ${city.textContent}`
-  find('#sort a').href = path('/map', filters)
+function bindChoices() {
+  find('#filters').dataset.bound = 'true'
   const finder = find('#finder')
   suggest(finder)
   const addCar = find('#add-car')
@@ -218,6 +266,98 @@ export function storefront() {
       finder.dispatchEvent(new Event('input'))
     })
   }
+  if (page.mode === 'home') {
+    click('.reset-filters', (link,event) => {
+      event.preventDefault()
+      finder.reset()
+      finder.elements.make?.dispatchEvent(new Event('input',{bubbles:true}))
+      for (const field of all('.interval input',finder)) field.setCustomValidity('')
+      for (const field of all('select',finder)) field.dispatchEvent(new Event('input'))
+      finder.dispatchEvent(new Event('input'))
+    })
+  }
+}
+
+function categoryTabs() {
+  const tabs = all('.categories [data-cat]')
+  const panels = new Map(all('template[data-panel]').map(node => [node.dataset.panel,node.content.firstElementChild]))
+  panels.set(page.filters.category,find('#filters'))
+  const cards = find('.cards')
+  const count = find('.results-head h2 small')
+  const listings = new Map([[page.filters.category,Promise.resolve(page.results)]])
+  async function showCategory(slug) {
+    if (!listings.has(slug)) listings.set(slug,api('search',{category:slug}))
+    cards.setAttribute('aria-busy','true')
+    try {
+      const results = await listings.get(slug)
+      if (page.filters.category !== slug) return
+      page.results = results
+      count.textContent = results.count.toLocaleString('ru')
+      cards.innerHTML = results.items.map(card).join('') || empty('В этом разделе пока нет объявлений')
+      pagination(page.filters,results.count)
+      marks()
+    } catch {
+      listings.delete(slug)
+      if (page.filters.category !== slug) return
+      count.textContent = ''
+      cards.innerHTML = empty('Не удалось загрузить объявления. Нажмите «Показать объявления», чтобы повторить поиск.')
+      find('#pagination').replaceChildren()
+    } finally {
+      if (page.filters.category === slug) cards.removeAttribute('aria-busy')
+    }
+  }
+  find('.categories').setAttribute('role','tablist')
+  function activate(tab) {
+    const slug = tab.dataset.cat
+    const panel = panels.get(slug)
+    if (!panel) return
+    for (const link of tabs) {
+      const active = link === tab
+      link.classList.toggle('active',active)
+      link.tabIndex = active ? 0 : -1
+      link.setAttribute('aria-selected',String(active))
+      link.removeAttribute('aria-current')
+    }
+    panel.setAttribute('role','tabpanel')
+    panel.setAttribute('aria-labelledby',tab.id)
+    if (panel.isConnected) return
+    find('#filters').replaceWith(panel)
+    page.filters = {category:slug}
+    find('#sort a').href = path('/map',page.filters)
+    if (!panel.dataset.bound) bindChoices()
+    if (state.categories) bindFinder()
+    showCategory(slug)
+  }
+  tabs.forEach((tab,index) => {
+    tab.id = 'tab-' + tab.dataset.cat
+    tab.setAttribute('role','tab')
+    tab.setAttribute('aria-controls','filters')
+    tab.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
+      event.preventDefault()
+      activate(tab)
+    })
+    tab.addEventListener('keydown', event => {
+      const next = {ArrowLeft:index-1,ArrowRight:index+1,Home:0,End:tabs.length-1,' ':index}[event.key]
+      if (next === undefined) return
+      event.preventDefault()
+      const target = tabs[(next+tabs.length)%tabs.length]
+      target.focus()
+      activate(target)
+    })
+  })
+  const selected = tabs.find(tab => tab.dataset.cat === page.filters.category)
+  if (selected) activate(selected)
+}
+
+export function storefront() {
+  if (page.mode === 'home') { carousel(); categoryTabs() }
+  const filters = page.filters
+  const city = find('#city')
+  city.textContent = filters.city || 'Вся Россия'
+  city.parentElement.title = `Выбрать город: ${city.textContent}`
+  find('#sort a').href = path('/map', filters)
+  bindChoices()
   function layout(mode) {
     find('.cards').classList.toggle('list-view', mode === 'list')
     all('[data-view]').forEach(node => node.setAttribute('aria-pressed', String(node.dataset.view === mode)))
@@ -243,7 +383,16 @@ export function storefront() {
   }
 }
 
-export function market() {
+function searchQuery(finder) {
+  const data = { ...values(finder), sort: find('[name=sort]').value }
+  if (!data.fits) for (const key of ['fits_year', 'fits_axle', 'fits_engine']) delete data[key]
+  return Object.fromEntries(Object.entries(data).filter(([,value]) => value !== ''))
+}
+
+function bindFinder() {
+  const panel = find('#filters')
+  if (panel.dataset.ready) return
+  panel.dataset.ready = 'true'
   all('#finder [data-fallback]').forEach(node => node.remove())
   const filters = page.filters, cat = category(filters.category)
   const finder = find('#finder'), extra = find('#advanced'), toggle = find('#expand')
@@ -300,18 +449,14 @@ export function market() {
     const garage = Object.fromEntries((state.garage || []).map((model) => [model.id, `${model.make} ${model.model}`]))
     if (filters.fits && !Object.hasOwn(garage, filters.fits)) garage[filters.fits] = `Модель № ${filters.fits}`
     find('#finder').insertAdjacentHTML('afterbegin', `<div class="row">${select('fits', 'Совместимость', garage, filters.fits, 'Все модели')}<a href="/catalog" class="chip">Выбрать из каталога</a></div>`)
-    on('#finder [name=fits]', 'change', () => find('#finder').requestSubmit())
+    on('#finder [name=fits]', 'change', () => finder.requestSubmit())
   }
   if (isProduct(filters.category))
     extra.insertAdjacentHTML(
       'afterbegin',
       '<a class="ghost" href="/catalog">Подобрать по автомобилю</a>',
     )
-  const query = () => {
-    const data = { ...values(find('#finder')), sort: find('[name=sort]').value }
-    if (!data.fits) for (const key of ['fits_year', 'fits_axle', 'fits_engine']) delete data[key]
-    return Object.fromEntries(Object.entries(data).filter(([,value]) => value !== ''))
-  }
+  const query = () => searchQuery(finder)
   function expand(open) {
     extra.hidden = !open
     toggle.setAttribute('aria-expanded', String(open))
@@ -340,6 +485,7 @@ export function market() {
     pair.addEventListener('input', checkBounds)
   }
   let timer, version = 0
+  const countLabel = find('.search-actions .accent span',finder)
   on('#finder', 'input', () => {
     clearTimeout(timer)
     const request = ++version
@@ -347,10 +493,10 @@ export function market() {
       try {
         const result = await api('search', { ...query(), count_only: true })
         if (request !== version) return
-        find('.search-actions .accent span').textContent = result.count ? `Показать · ${result.count.toLocaleString('ru')}` : 'Нет объявлений'
+        countLabel.textContent = result.count ? `Показать · ${result.count.toLocaleString('ru')}` : 'Нет объявлений'
       } catch {
         if (request !== version) return
-        find('.search-actions .accent span').textContent = 'Показать объявления'
+        countLabel.textContent = 'Показать объявления'
       }
     }, 320)
   })
@@ -363,23 +509,34 @@ export function market() {
     )
     location.assign(url)
   })
-  on('[name=sort]', 'change', () => { if (finder.reportValidity()) location.assign(path('/search', query())) })
-  find('[name=sort]').disabled = false
   click('#save-search', async () => {
     if (!finder.reportValidity() || !requireLogin()) return
     await api('subscribe', { filters: query() })
     toast('Поиск сохранён в кабинете')
   })
+}
+
+export function market() {
+  bindFinder()
+  on('[name=sort]', 'change', () => {
+    const finder = find('#finder')
+    if (finder.reportValidity()) location.assign(path('/search', searchQuery(finder)))
+  })
+  find('[name=sort]').disabled = false
   find('#ads').innerHTML = state.ads
     .map(
       (ad) =>
         `<a class="banner" href="/ad/${ad.id}" target="_blank" rel="sponsored nofollow noopener"><strong>${esc(ad.title)}</strong><small>Реклама · ${esc(ad.sponsor)} · erid: ${esc(ad.erid)}</small></a>`,
     )
     .join('')
+  pagination(page.filters,page.results.count)
+}
+
+function pagination(filters,count) {
   const offset = Number(filters.offset || 0)
   find('#pagination').innerHTML = [-24, 24]
     .map((delta) =>
-      offset + delta >= 0 && (offset + delta < page.results.count || delta < 0)
+      offset + delta >= 0 && (offset + delta < count || delta < 0)
         ? `<a class="button" href="${esc(path('/search', { ...filters, offset: offset + delta }))}">${delta > 0 ? 'Дальше' : 'Назад'}</a>`
         : '',
     )

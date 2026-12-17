@@ -626,8 +626,9 @@ dialog {
   color: var(--muted);
 }
 
-.categories a:hover { background: var(--surface); color: var(--ink) }
+.categories a:not(.active):hover { background: var(--surface); color: var(--ink) }
 .categories .active { background: var(--ink); color: var(--lime) }
+.home .cards[aria-busy=true] { opacity: .55 }
 .categories .icon { width: 34px; height: 26px; transition: transform 180ms var(--ease-icon) }
 @media (prefers-reduced-motion: no-preference) {
   .categories a:is(:hover,:focus-visible) .icon { transform: translateY(-2px) }
@@ -712,6 +713,7 @@ dialog {
 .choices [role=option] { display: flex; align-items: center; min-height: 44px; padding: 8px 10px; cursor: pointer; overflow-wrap: anywhere; border-radius: 8px; color: var(--ink) }
 .choices [role=option]:is(:hover,[aria-selected=true]) { background: var(--soft) }
 .choices.above { inset-block: auto calc(100% + 6px) }
+.choices [role=status] { display: block; padding: 10px; color: var(--muted); overflow-wrap: anywhere }
 .search-actions { margin-block-start: 18px; align-items: center }
 .search-tools, .search-tools > *, #expand { display: flex; align-items: center; gap: 8px; font-weight: 650; color: var(--muted); font-size: 14px }
 .search-tools > *, #expand { min-width: 44px; min-height: 44px; justify-content: center }
@@ -740,6 +742,7 @@ dialog {
   .search-grid :is(.kind-color,.kind-seller) { grid-column: 1 / -1 }
   .basic .criterion:is([data-field=make],[data-field=model],[data-field=f_Привод],.kind-check) { grid-column: span 1 }
   #other-car .criterion:not(:last-child) { grid-column: span 1 }
+  #finder[data-root=tires] .basic .criterion:is([data-field=f_Вид],[data-field=f_Сезон],[data-field=f_Ширина],[data-field=f_Профиль],[data-field="f_Диаметр R"]) { grid-column: span 1 }
   .search-actions { grid-template-columns: auto 1fr; margin-top: 10px; gap: 8px }
   #expand { justify-content: end; gap: 4px }
   .search-actions .accent { grid-column: 1 / -1; min-height: 50px }

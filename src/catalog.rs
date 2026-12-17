@@ -1,4 +1,5 @@
-//! Catalog ingestion, name normalization and public reads for SSR and the API.
+//! Catalog ingestion and normalization for SSR and the API. `models` serves catalog pages,
+//! category directories and dependent suggestions for search and listing forms.
 use super::*;
 use std::collections::HashMap;
 
@@ -286,6 +287,27 @@ pub(super) async fn models(app: &App, data: &Data) -> Result<Data> {
         };
         let make = data.text("make");
         let model = data.text("model");
+        if data.flag("directory") {
+            let pairs: Vec<(String, String)> = sqlx::query_as(
+                "SELECT make,model FROM models WHERE approved AND kind=ANY($1) AND make<>''
+                 UNION SELECT make,model FROM public_offers
+                 WHERE make<>'' AND ($2='' OR category IN (SELECT category_tree($2)))
+                 ORDER BY 1,2 LIMIT 10001",
+            )
+            .bind(kinds)
+            .bind(data.text("category"))
+            .fetch_all(&app.db)
+            .await?;
+            let mut directory = std::collections::BTreeMap::<String, Vec<String>>::new();
+            let complete = pairs.len() <= 10000;
+            for (brand, name) in pairs.into_iter().take(10000) {
+                let names = directory.entry(brand).or_default();
+                if !name.is_empty() {
+                    names.push(name);
+                }
+            }
+            return Ok(json!({"brands":directory,"complete":complete}));
+        }
         let choices:Vec<String>=scalar("WITH options AS (
             SELECT CASE WHEN $1='' THEN entry.make WHEN $2='' THEN entry.model ELSE version.details->>'generation' END AS choice
             FROM models entry LEFT JOIN vehicle_versions version ON $2<>'' AND version.model_id=entry.id AND version.enabled

@@ -98,6 +98,9 @@ def test_product(admin):
 def test_forms(admin):
     seller, moderator = Client(9), Client(2)
     choices = dict(choices=True, root='cars', category='cars')
+    directory = seller.call('models',directory=True,**choices)
+    assert directory['complete'] and 'M5' in directory['brands']['BMW']
+    assert 'Camry' in directory['brands']['Toyota'] and 'Camry' not in directory['brands']['BMW']
     assert 'Camry' in seller.call('models', make='Тойота', q='Cam', **choices)
     assert 'XV70' in seller.call('models', make='Toyota', model='Camry', **choices)
     both = dict(category='cars',make='BMW',model='M5',alt_make='Audi',alt_model='R8')
